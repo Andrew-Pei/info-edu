@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第12周 · 字符与 ASCII · 初一C++</title>
+<style>
+  :root { --bg:#fff; --fg:#1a1a1a; --muted:#888; --accent:#2563eb; --line:#e5e5e5; --soft:#f7f7f8; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { height:100%; background:var(--bg); color:var(--fg); }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif; overflow:hidden; }
+  .slide { position:absolute; inset:0; display:none; flex-direction:column; justify-content:center; padding:8vh 12vw; }
+  .slide.active { display:flex; }
+  .slide > * { animation:fadein .35s ease both; }
+  @keyframes fadein { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+  .kicker { font-size:1rem; letter-spacing:.25em; color:var(--muted); text-transform:uppercase; margin-bottom:2.2rem; }
+  h1 { font-size:3.4rem; font-weight:700; line-height:1.25; }
+  h2 { font-size:2.4rem; font-weight:700; line-height:1.3; margin-bottom:2.4rem; }
+  h1 .a,h2 .a { color:var(--accent); }
+  ul.points { list-style:none; }
+  ul.points li { font-size:1.35rem; line-height:1.7; margin-bottom:1.2rem; padding-left:1.8em; position:relative; }
+  ul.points li::before { content:""; position:absolute; left:0; top:.7em; width:.55em; height:.55em; background:var(--accent); border-radius:50%; }
+  ul.points li b { color:var(--accent); font-weight:600; }
+  .box { margin-top:2.4rem; padding:1.6rem 2rem; background:var(--soft); border-left:3px solid var(--accent); font-size:1.2rem; color:#444; line-height:1.8; max-width:44em; }
+  .box .lb { display:block; font-size:.85rem; letter-spacing:.2em; color:var(--accent); margin-bottom:.5rem; font-weight:600; }
+  pre { font-family:"JetBrains Mono","Cascadia Code",Consolas,monospace; background:var(--soft); border:1px solid var(--line); padding:1.2rem 1.5rem; line-height:1.75; font-size:1.05rem; border-radius:6px; white-space:pre-wrap; }
+  .codebox { position:relative; margin-top:1.8rem; max-width:44em; }
+  .codebox pre { margin-top:0; }
+  .codebox .copybtn { position:absolute; top:.55rem; right:.55rem; font-size:.78rem; padding:.3rem .7rem; border:1px solid var(--line); background:var(--bg); color:var(--muted); border-radius:5px; cursor:pointer; opacity:0; transition:opacity .2s; letter-spacing:.05em; }
+  .codebox:hover .copybtn { opacity:1; }
+  .codebox .copybtn:hover { color:var(--accent); border-color:var(--accent); }
+  .week { font-size:.95rem; letter-spacing:.3em; color:var(--accent); font-weight:600; margin-bottom:1.2rem; }
+  .rule { width:4rem; height:4px; background:var(--accent); margin-bottom:2.4rem; }
+  .sub { margin-top:2.4rem; font-size:1.15rem; color:var(--muted); letter-spacing:.1em; }
+  #progress { position:fixed; top:0; left:0; height:3px; background:var(--accent); transition:width .3s; z-index:10; }
+  #pager { position:fixed; bottom:2rem; right:2.4rem; font-size:.85rem; color:var(--muted); letter-spacing:.1em; z-index:10; }
+  #nav { position:fixed; bottom:1.6rem; left:2.4rem; z-index:10; display:flex; gap:.6rem; }
+  #nav button { width:2.6rem; height:2.6rem; border:1px solid var(--line); background:var(--bg); color:var(--fg); font-size:1.1rem; cursor:pointer; border-radius:50%; }
+  #nav button:hover { border-color:var(--accent); color:var(--accent); }
+  @media (max-width:900px){ .slide{padding:6vh 7vw} h1{font-size:2.2rem} h2{font-size:1.8rem} ul.points li{font-size:1.1rem} }
+</style>
+<link rel="stylesheet" href="../assets/presentation-enhancements.css?v=2">
+</head>
+<body>
+<div id="progress"></div>
+<div id="pager"></div>
+<div id="nav"><button id="prev">←</button><button id="next">→</button></div>
+<section class="slide cover"><div class="rule"></div><h1>字符与 ASCII</h1><div class="sub">初一信息科技 · C++ 编程入门 · 第 12 周 / 16 周</div></section>
+<section class="slide"><div class="kicker">上节回顾</div><h2>上节课，我们学会了</h2><ul class="points"><li>最值 = 打擂台</li><li>冒泡排序：相邻比较、交换</li><li>交换必须借临时变量</li></ul></section>
+<section class="slide"><div class="kicker">本节目标</div><h2>今天的三件事</h2><ul class="points"><li>认识 char 类型</li><li>理解 ASCII 码</li><li>会做字符运算与判断</li></ul></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>字符用单引号</h2><ul class="points"><li><code>char c = 'A';</code> 一个 char 只存<b>一个</b>字符</li><li>单引号是字符，双引号是整段文字</li><li><code>'A'</code> 和 <code>"A"</code> 类型不同，别混用</li></ul></section>
+<section class="slide has-figure"><div class="kicker">知识讲解</div><h2>字符其实是整数</h2><ul class="points"><li>内存里每个字符都对应一个 <b>ASCII 码</b></li><li><code>'A'</code> 是 65，<code>'B'</code> 是 66……依次加 1</li><li><code>'a'</code> 是 97，<code>'0'</code> 是 48</li><li>所以字符也能参与加减和比较</li></ul><pre>char c = 'A';
+cout &lt;&lt; c;       // A
+cout &lt;&lt; (int)c;  // 65</pre><figure class="figure"><img src="../assets/img/w12-ascii.png" alt="字符背后其实是一个整数" width="1100" decoding="async"><figcaption>字符背后其实是一个整数</figcaption></figure></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>大小写相差 32</h2><ul class="points"><li>小写字母比对应的大写字母大 32</li><li><code>'a' - 'A'</code> 等于 32</li><li>小写转大写：<code>c = c - 32;</code></li><li>大写转小写：<code>c = c + 32;</code></li></ul><pre>char c = 'd';
+c = c - 32;   // 'D'
+cout &lt;&lt; c;</pre></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>字符运算：'A' + 1 是 'B'</h2><ul class="points"><li>字符加一个整数，得到后面第几个字符</li><li>例：<code>'A' + 2</code> 就是 <code>'C'</code></li><li>加减后记得存回 char 变量再输出</li></ul></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>读入与输出字符</h2><ul class="points"><li><code>cin &gt;&gt; c</code> 读一个字符（会跳过空格和换行）</li><li><code>cout &lt;&lt; c</code> 原样输出</li><li>要读整行、含空格，需要用别的办法，本课先不涉及</li></ul><pre>char c;
+cin &gt;&gt; c;
+cout &lt;&lt; c;</pre></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>判断字符类型</h2><ul class="points"><li>大写字母：<code>c &gt;= 'A' &amp;&amp; c &lt;= 'Z'</code></li><li>小写字母：<code>c &gt;= 'a' &amp;&amp; c &lt;= 'z'</code></li><li>数字字符：<code>c &gt;= '0' &amp;&amp; c &lt;= '9'</code></li><li>比较的就是 ASCII 码大小</li></ul></section>
+<section class="slide"><div class="kicker">课堂练习</div><h2>动手：练起来</h2><ul class="points"><li>输入一个小写字母，输出它的大写</li><li>输入一个字符，判断是大写、小写、数字还是其他</li><li>输入一个字母，输出它的 ASCII 码</li></ul><div class="box"><span class="lb">提示</span>小写转大写用 <code>c - 32</code>；判断类型用 &amp;&amp; 组合两个边界。</div></section>
+<section class="slide"><div class="kicker">本周小结</div><h2>记住这三句</h2><ul class="points"><li>char 存单个字符，用单引号</li><li>字符本质是 ASCII 整数</li><li>大小写差 32，字符能比较</li></ul><div class="box"><span class="lb">下节预告</span>第 13 周《函数基础》</div></section>
+<script>
+  const slides=document.querySelectorAll('.slide'); let cur=0;
+  const pager=document.getElementById('pager'), bar=document.getElementById('progress');
+  function show(i){ cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+    pager.textContent=(cur+1)+' / '+slides.length;
+    bar.style.width=((cur+1)/slides.length*100)+'%'; }
+  document.getElementById('next').onclick=e=>{e.stopPropagation();show(cur+1);};
+  document.getElementById('prev').onclick=e=>{e.stopPropagation();show(cur-1);};
+  document.addEventListener('keydown',e=>{
+    if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();show(cur+1);}
+    if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();show(cur-1);}
+    if(e.key==='Home')show(0); if(e.key==='End')show(slides.length-1); });
+  document.addEventListener('keydown',e=>{
+    if(e.key.toLowerCase()!=='f') return;
+    if(document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen?.();
+  });
+  document.addEventListener('click',e=>{ if(e.target.closest('#nav'))return; show(cur+1); });
+  // 滑轮翻页（带节流）
+  let wheelLock=false;
+  document.addEventListener('wheel',e=>{
+    if(wheelLock || Math.abs(e.deltaY)<20) return;
+    wheelLock=true; setTimeout(()=>wheelLock=false,450);
+    if(e.deltaY>0) show(cur+1); else show(cur-1);
+  },{passive:true});
+  // 代码块右上角复制按钮
+  document.querySelectorAll('pre').forEach(pre=>{
+    const box=document.createElement('div'); box.className='codebox';
+    pre.parentNode.insertBefore(box,pre); box.appendChild(pre);
+    const btn=document.createElement('button'); btn.className='copybtn'; btn.textContent='复制';
+    btn.onclick=e=>{ e.stopPropagation();
+      navigator.clipboard.writeText(pre.textContent).then(()=>{
+        btn.textContent='已复制'; setTimeout(()=>btn.textContent='复制',1500);
+      }); };
+    box.appendChild(btn);
+  });
+  show(0);
+</script>
+<script src="../assets/presentation-enhancements.js?v=2"></script>
+</body>
+</html>
