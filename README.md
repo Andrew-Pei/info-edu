@@ -16,7 +16,6 @@
 | [cpp-oj](cpp-oj/) | C++ 在线评测 OJ | 浏览器内 C++ 判题，支持班级名单登录与教师端查看全班成绩。 |
 | [python-learning](python-learning/) | Python 基础学习网站 | 语法、数据类型、控制结构、函数与算法练习的自学站点。 |
 | [typing-speed-test](typing-speed-test/) | TypeMaster Pro 打字测试 | 信息课课堂用在线打字速度测试小工具。 |
-| [chasing-the-stars](chasing-the-stars/) | 逐梦星河 · 望远镜的辉煌足迹 | 信息科技天文专题课件：望远镜发展史。 |
 
 ## 说明
 
