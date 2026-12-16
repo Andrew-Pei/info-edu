@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>信息科技 · 课件总仓</title>
+<style>
+  :root { --accent: #4f8cff; --bg: #0d1117; --panel: #161b22; --line: #262d38; --text: #e6edf3; --muted: #8b949e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: radial-gradient(900px 500px at 15% -10%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%), var(--bg); color: var(--text); font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; min-height: 100vh; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 56px 24px 48px; }
+  header { margin-bottom: 36px; }
+  h1 { margin: 0 0 10px; font-size: 32px; letter-spacing: .5px; }
+  h1 span { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); margin-right: 12px; vertical-align: middle; }
+  .sub { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+  .count { display: inline-block; margin-top: 14px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  a.card { display: flex; flex-direction: column; gap: 8px; padding: 20px 20px 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; text-decoration: none; color: inherit; transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
+  a.card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .name { font-size: 17px; font-weight: 650; line-height: 1.4; }
+  .name::after { content: " →"; color: var(--accent); opacity: 0; transition: opacity .15s ease; }
+  a.card:hover .name::after { opacity: 1; }
+  .desc { font-size: 13px; color: var(--muted); line-height: 1.65; flex: 1; }
+  .path { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11px; color: color-mix(in srgb, var(--accent) 75%, #fff); opacity: .85; }
+  footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.8; }
+  footer code { color: var(--text); opacity: .8; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1><span></span>信息科技 · 课件总仓</h1>
+    <p class="sub">初一信息科技课：Python / C++ 16 周课件与配套在线评测</p>
+    <div class="count">共 7 个课件 / 项目</div>
+  </header>
+  <main class="grid">
+    <a class="card" href="./python-ppt/">
+      <div class="name">Python 编程入门（16 周）</div>
+      <div class="desc">每周一讲的互动 HTML 课件，空格/方向键逐步显示，可离线使用。</div>
+      <div class="path">python-ppt/</div>
+    </a>
+    <a class="card" href="./cpp-ppt/">
+      <div class="name">C++ 编程入门（16 周）</div>
+      <div class="desc">与 Python 版同一套框架的 C++ 课件，含总览与每周页面。</div>
+      <div class="path">cpp-ppt/</div>
+    </a>
+    <a class="card" href="./python-oj/">
+      <div class="name">Python 在线评测 OJ</div>
+      <div class="desc">浏览器内 Skulpt 判题，无需服务器，含 16 周题库与成绩记录。</div>
+      <div class="path">python-oj/</div>
+    </a>
+    <a class="card" href="./cpp-oj/">
+      <div class="name">C++ 在线评测 OJ</div>
+      <div class="desc">浏览器内 C++ 判题，支持班级名单登录与教师端查看全班成绩。</div>
+      <div class="path">cpp-oj/</div>
+    </a>
+    <a class="card" href="./python-learning/">
+      <div class="name">Python 基础学习网站</div>
+      <div class="desc">语法、数据类型、控制结构、函数与算法练习的自学站点。</div>
+      <div class="path">python-learning/</div>
+    </a>
+    <a class="card" href="./typing-speed-test/">
+      <div class="name">TypeMaster Pro 打字测试</div>
+      <div class="desc">信息课课堂用在线打字速度测试小工具。</div>
+      <div class="path">typing-speed-test/</div>
+    </a>
+    <a class="card" href="./chasing-the-stars/">
+      <div class="name">逐梦星河 · 望远镜的辉煌足迹</div>
+      <div class="desc">信息科技天文专题课件：望远镜发展史。</div>
+      <div class="path">chasing-the-stars/</div>
+    </a>
+  </main>
+  <footer>
+    各子目录保持原仓库结构，可单独双击其中的 <code>index.html</code> 离线使用。<br>
+    本站为 GitHub Pages 单站点，子路径即原仓库地址；各原仓库继续保留历史版本。
+  </footer>
+</div>
+</body>
+</html>
