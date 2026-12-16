@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>for 循环与 range · 初一Python</title>
+<style>
+  :root { --bg:#fff; --fg:#1a1a1a; --muted:#888; --accent:#2563eb; --line:#e5e5e5; --soft:#f7f7f8; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { height:100%; background:var(--bg); color:var(--fg); }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif; overflow:hidden; }
+  .slide { position:absolute; inset:0; display:none; flex-direction:column; justify-content:center; padding:8vh 12vw; }
+  .slide.active { display:flex; }
+  .slide > * { animation:fadein .35s ease both; }
+  @keyframes fadein { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+  .kicker { font-size:1rem; letter-spacing:.25em; color:var(--muted); text-transform:uppercase; margin-bottom:2.2rem; }
+  h1 { font-size:3.4rem; font-weight:700; line-height:1.25; }
+  h2 { font-size:2.4rem; font-weight:700; line-height:1.3; margin-bottom:2.4rem; }
+  h1 .a,h2 .a { color:var(--accent); }
+  ul.points { list-style:none; }
+  ul.points li { font-size:1.35rem; line-height:1.7; margin-bottom:1.2rem; padding-left:1.8em; position:relative; }
+  ul.points li::before { content:""; position:absolute; left:0; top:.7em; width:.55em; height:.55em; background:var(--accent); border-radius:50%; }
+  ul.points li b { color:var(--accent); font-weight:600; }
+  .box { margin-top:2.4rem; padding:1.6rem 2rem; background:var(--soft); border-left:3px solid var(--accent); font-size:1.2rem; color:#444; line-height:1.8; max-width:44em; }
+  .box .lb { display:block; font-size:.85rem; letter-spacing:.2em; color:var(--accent); margin-bottom:.5rem; font-weight:600; }
+  pre { font-family:"JetBrains Mono","Cascadia Code",Consolas,monospace; background:var(--soft); border:1px solid var(--line); padding:1.2rem 1.5rem; line-height:1.75; font-size:1.05rem; border-radius:6px; white-space:pre-wrap; }
+  .codebox { position:relative; margin-top:1.8rem; max-width:44em; }
+  .codebox pre { margin-top:0; }
+  .codebox .copybtn { position:absolute; top:.55rem; right:.55rem; font-size:.78rem; padding:.3rem .7rem; border:1px solid var(--line); background:var(--bg); color:var(--muted); border-radius:5px; cursor:pointer; opacity:0; transition:opacity .2s; letter-spacing:.05em; }
+  .codebox:hover .copybtn { opacity:1; }
+  .codebox .copybtn:hover { color:var(--accent); border-color:var(--accent); }
+  .week { font-size:.95rem; letter-spacing:.3em; color:var(--accent); font-weight:600; margin-bottom:1.2rem; }
+  .rule { width:4rem; height:4px; background:var(--accent); margin-bottom:2.4rem; }
+  .sub { margin-top:2.4rem; font-size:1.15rem; color:var(--muted); letter-spacing:.1em; }
+  #progress { position:fixed; top:0; left:0; height:3px; background:var(--accent); transition:width .3s; z-index:10; }
+  #pager { position:fixed; bottom:2rem; right:2.4rem; font-size:.85rem; color:var(--muted); letter-spacing:.1em; z-index:10; }
+  #nav { position:fixed; bottom:1.6rem; left:2.4rem; z-index:10; display:flex; gap:.6rem; }
+  #nav button { width:2.6rem; height:2.6rem; border:1px solid var(--line); background:var(--bg); color:var(--fg); font-size:1.1rem; cursor:pointer; border-radius:50%; }
+  #nav button:hover { border-color:var(--accent); color:var(--accent); }
+  @media (max-width:900px){ .slide{padding:6vh 7vw} h1{font-size:2.2rem} h2{font-size:1.8rem} ul.points li{font-size:1.1rem} }
+</style>
+<link rel="stylesheet" href="../assets/presentation-enhancements.css?v=2">
+</head>
+<body>
+<div id="progress"></div>
+<div id="pager"></div>
+<div id="nav"><button id="prev">←</button><button id="next">→</button></div>
+<section class="slide cover"><div class="rule"></div><h1>for 循环与 range<br><span class="a">让机器重复做事</span></h1><div class="sub">初一信息科技 · Python 编程入门 · 第 6 周 / 16 周</div></section>
+<section class="slide"><div class="kicker">本节目标</div><h2>今天的三件事</h2><ul class="points"><li>理解循环的意义</li><li>掌握 range 的三种写法</li><li>用累加、累乘解决求和与阶乘</li></ul></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>为什么需要循环</h2><ul class="points"><li>输出 1 到 100，总不能写 100 行 print</li><li>循环让一段代码<b>重复执行</b></li><li>把「重复」交给计算机，人只写规则</li></ul></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>range 的三种写法</h2><ul class="points"><li><code>range(n)</code>：0 到 n-1</li><li><code>range(a, b)</code>：a 到 b-1，不含 b</li><li><code>range(a, b, 2)</code>：再加一个步长</li></ul><pre>for i in range(3):
+    print(i)      # 0 1 2
+for i in range(1, 4):
+    print(i)      # 1 2 3
+for i in range(1, 10, 2):
+    print(i)      # 1 3 5 7 9</pre></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>累加器模式</h2><ul class="points"><li>循环前把 s 设为 0</li><li>循环里把每个数加到 s 上</li><li>循环结束后 s 就是总和</li></ul><pre>n = int(input())
+s = 0
+for i in range(1, n + 1):
+    s = s + i
+print(s)</pre></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>累乘求阶乘</h2><ul class="points"><li>累乘的初值必须是 <b>1</b>，不能是 0</li><li>5! = 1 × 2 × 3 × 4 × 5 = 120</li><li>模式不变，只把 + 换成 *</li></ul><pre>n = int(input())
+r = 1
+for i in range(1, n + 1):
+    r = r * i
+print(r)</pre></section>
+<section class="slide"><div class="kicker">课堂练习</div><h2>动手：练起来</h2><ul class="points"><li>完成 OJ 第 6 周全部题目</li><li>编程：1 到 n 求和、n 的阶乘</li><li>挑战：偶数和、平方和</li></ul><div class="box"><span class="lb">易错点</span>range(1, n) 少了最后一个数，求和要写 range(1, n + 1)。</div></section>
+<section class="slide"><div class="kicker">本周小结</div><h2>记住这三句</h2><ul class="points"><li>for 负责重复，range 提供数字</li><li>range 含头不含尾</li><li>求和初值 0，求积初值 1</li></ul><div class="box"><span class="lb">下节预告</span>第 7 周《while 循环》：不知道次数也能循环</div></section>
+<script>
+  const slides=document.querySelectorAll('.slide'); let cur=0;
+  const pager=document.getElementById('pager'), bar=document.getElementById('progress');
+  function show(i){ cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+    pager.textContent=(cur+1)+' / '+slides.length;
+    bar.style.width=((cur+1)/slides.length*100)+'%'; }
+  document.getElementById('next').onclick=e=>{e.stopPropagation();show(cur+1);};
+  document.getElementById('prev').onclick=e=>{e.stopPropagation();show(cur-1);};
+  document.addEventListener('keydown',e=>{
+    if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();show(cur+1);}
+    if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();show(cur-1);}
+    if(e.key==='Home')show(0); if(e.key==='End')show(slides.length-1); });
+  document.addEventListener('keydown',e=>{
+    if(e.key.toLowerCase()!=='f') return;
+    if(document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen?.();
+  });
+  document.addEventListener('click',e=>{ if(e.target.closest('#nav'))return; show(cur+1); });
+  let wheelLock=false;
+  document.addEventListener('wheel',e=>{
+    if(wheelLock || Math.abs(e.deltaY)<20) return;
+    wheelLock=true; setTimeout(()=>wheelLock=false,450);
+    if(e.deltaY>0) show(cur+1); else show(cur-1);
+  },{passive:true});
+  document.querySelectorAll('pre').forEach(pre=>{
+    const box=document.createElement('div'); box.className='codebox';
+    pre.parentNode.insertBefore(box,pre); box.appendChild(pre);
+    const btn=document.createElement('button'); btn.className='copybtn'; btn.textContent='复制';
+    btn.onclick=e=>{ e.stopPropagation();
+      navigator.clipboard.writeText(pre.textContent).then(()=>{
+        btn.textContent='已复制'; setTimeout(()=>btn.textContent='复制',1500);
+      }); };
+    box.appendChild(btn);
+  });
+  show(0);
+</script>
+<script src="../assets/presentation-enhancements.js?v=2"></script>
+</body>
+</html>

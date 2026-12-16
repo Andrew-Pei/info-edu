@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>初一信息科技 · Python 编程入门 · 16周课程</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --muted: #888888;
+    --accent: #2563eb;
+    --line: #e5e5e5;
+    --soft: #f7f7f8;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; background: var(--bg); color: var(--fg); }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    overflow: hidden;
+  }
+  .slide {
+    position: absolute; inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8vh 12vw;
+  }
+  .slide.active { display: flex; }
+  .slide * { animation: fadein .35s ease both; }
+  @keyframes fadein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .kicker {
+    font-size: 1rem; letter-spacing: .25em; color: var(--muted);
+    text-transform: uppercase; margin-bottom: 2.2rem;
+  }
+  h1 { font-size: 3.6rem; font-weight: 700; line-height: 1.25; }
+  h2 { font-size: 2.6rem; font-weight: 700; line-height: 1.3; margin-bottom: 2.4rem; }
+  h1 .accent, h2 .accent { color: var(--accent); }
+  p.lead { font-size: 1.35rem; color: #555; line-height: 1.9; max-width: 46em; }
+
+  ul.points { list-style: none; }
+  ul.points li {
+    font-size: 1.4rem; line-height: 1.7; margin-bottom: 1.3rem;
+    padding-left: 1.8em; position: relative;
+  }
+  ul.points li::before {
+    content: ""; position: absolute; left: 0; top: .72em;
+    width: .55em; height: .55em; background: var(--accent); border-radius: 50%;
+  }
+  ul.points li b { color: var(--accent); font-weight: 600; }
+
+  .box {
+    margin-top: 2.6rem; padding: 1.6rem 2rem;
+    background: var(--soft); border-left: 3px solid var(--accent);
+    font-size: 1.2rem; color: #444; line-height: 1.8; max-width: 42em;
+  }
+  .box .label {
+    display: block; font-size: .85rem; letter-spacing: .2em;
+    color: var(--accent); margin-bottom: .5rem; font-weight: 600;
+  }
+  code, pre {
+    font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+    background: var(--soft); padding: .15em .45em; border-radius: 4px; font-size: .92em;
+  }
+  pre {
+    padding: 1.2rem 1.5rem; line-height: 1.7;
+    max-width: 40em; border: 1px solid var(--line);
+  }
+  .codebox { position: relative; margin-top: 1.6rem; max-width: 40em; }
+  .codebox pre { margin-top: 0; }
+  .codebox .copybtn {
+    position: absolute; top: .55rem; right: .55rem; font-size: .78rem;
+    padding: .3rem .7rem; border: 1px solid var(--line); background: var(--bg);
+    color: var(--muted); border-radius: 5px; cursor: pointer; opacity: 0;
+    transition: opacity .2s; letter-spacing: .05em;
+  }
+  .codebox:hover .copybtn { opacity: 1; }
+  .codebox .copybtn:hover { color: var(--accent); border-color: var(--accent); }
+  .week {
+    font-size: .95rem; letter-spacing: .3em; color: var(--accent);
+    font-weight: 600; margin-bottom: 1.2rem;
+  }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 3rem; margin-top: 1rem; }
+  .grid li { margin-bottom: 0; }
+
+  .cover { align-items: flex-start; }
+  .cover .rule { width: 4rem; height: 4px; background: var(--accent); margin-bottom: 2.4rem; }
+  .cover .sub { margin-top: 2.6rem; font-size: 1.15rem; color: var(--muted); letter-spacing: .1em; }
+
+  .toc { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin-top: .5rem; }
+  .toc .cell { border-top: 2px solid var(--line); padding-top: .9rem; }
+  .toc .cell .w { font-size: .8rem; color: var(--accent); letter-spacing: .15em; }
+  .toc .cell .t { font-size: 1.05rem; margin-top: .35rem; line-height: 1.5; }
+  .toc .cell.phase { border-top-color: var(--accent); }
+  .toc .cell.phase .w { color: var(--accent); font-weight: 700; }
+
+  .end { align-items: flex-start; }
+
+  #progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--accent); transition: width .3s ease; z-index: 10; }
+  #pager {
+    position: fixed; bottom: 2rem; right: 2.4rem; font-size: .85rem;
+    color: var(--muted); letter-spacing: .1em; z-index: 10; user-select: none;
+  }
+  #nav {
+    position: fixed; bottom: 1.6rem; left: 2.4rem; z-index: 10; display: flex; gap: .6rem;
+  }
+  #nav button {
+    width: 2.6rem; height: 2.6rem; border: 1px solid var(--line); background: var(--bg);
+    color: var(--fg); font-size: 1.1rem; cursor: pointer; border-radius: 50%; transition: all .2s;
+  }
+  #nav button:hover { border-color: var(--accent); color: var(--accent); }
+
+  @media (max-width: 900px) {
+    .slide { padding: 6vh 7vw; }
+    h1 { font-size: 2.4rem; } h2 { font-size: 1.9rem; }
+    ul.points li { font-size: 1.15rem; }
+    .toc { grid-template-columns: repeat(2, 1fr); }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+<link rel="stylesheet" href="../assets/presentation-enhancements.css?v=2">
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="pager">1 / 1</div>
+<div id="nav">
+  <button id="prev" aria-label="上一页">←</button>
+  <button id="next" aria-label="下一页">→</button>
+</div>
+
+<section class="slide cover">
+  <div class="rule"></div>
+  <h1>Python 编程入门<br><span class="accent">从 print 开始</span></h1>
+  <div class="sub">初一信息科技 · 一学期 16 周 · 配套在线 OJ</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">课程地图</div>
+  <h2>四个阶段，一条主线</h2>
+  <div class="toc">
+    <div class="cell phase"><div class="w">第 1–3 周</div><div class="t">入门：输出、变量、输入与运算</div></div>
+    <div class="cell phase"><div class="w">第 4–5 周</div><div class="t">分支：让程序学会做选择</div></div>
+    <div class="cell phase"><div class="w">第 6–9 周</div><div class="t">循环：重复执行与图形打印</div></div>
+    <div class="cell phase"><div class="w">第 10–15 周</div><div class="t">数据与项目：列表、字符串、函数、字典</div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="week">第 1 周</div>
+  <h2>初识编程与 Python</h2>
+  <ul class="points">
+    <li>什么是程序：告诉计算机<b>一步步怎么做</b></li>
+    <li>Python 语法简洁，是入门与 AI 时代的主力语言</li>
+    <li>第一条指令 print()，注释用 #</li>
+    <li>缩进是语法的一部分，不能乱</li>
+  </ul>
+  <div class="box"><span class="label">动手环节</span>print("你好，Python")</div>
+</section>
+
+<section class="slide">
+  <div class="week">第 2 周</div>
+  <h2>变量与输入</h2>
+  <ul class="points">
+    <li>变量是<b>给数据起的名字</b>，= 是赋值</li>
+    <li>input() 读到的永远是字符串</li>
+    <li>int() 转换后才能参与计算</li>
+    <li>f-string 把变量嵌进文字；a, b = b, a 一行交换</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="week">第 3 周</div>
+  <h2>运算与表达式</h2>
+  <ul class="points">
+    <li>算术运算：<code>+ - * /</code></li>
+    <li>整除 <code>//</code>、取余 <code>%</code>、乘方 <code>**</code></li>
+    <li>/ 的结果一定是浮点数</li>
+    <li>拆数字、秒数换算都靠 // 和 % 配合</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="week">第 4 周</div>
+  <h2>分支结构 if / else</h2>
+  <ul class="points">
+    <li>if 条件成立才执行缩进块</li>
+    <li>else 处理不成立的情况</li>
+    <li>比较运算符：<code>&gt; &lt; &gt;= &lt;= == !=</code></li>
+    <li>常见错误：== 写成 =、漏冒号、缩进不一致</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="week">第 5 周</div>
+  <h2>多分支与逻辑运算</h2>
+  <ul class="points">
+    <li>elif 从上往下依次判断，只走第一个成立的分支</li>
+    <li>范围条件要从大到小排好</li>
+    <li>逻辑运算：<code>and</code>、<code>or</code>、<code>not</code></li>
+    <li>经典问题：成绩等级、闰年、三角形</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="week">第 6 周</div>
+  <h2>for 循环与 range</h2>
+  <ul class="points">
+    <li>为什么需要循环：重复的事交给机器</li>
+    <li>range 三要素：<code>range(n)</code>、<code>range(a, b)</code>、步长</li>
+    <li>range 含头不含尾</li>
+    <li>累加器模式：<code>s = s + i</code></li>
+  </ul>
+  <div class="box"><span class="label">动手环节</span>for i in range(1, n + 1):
+    s = s + i</div>
+</section>
+
+<section class="slide">
+  <div class="week">第 7 周</div>
+  <h2>while 循环</h2>
+  <ul class="points">
+    <li>while 条件成立就一直执行</li>
+    <li>循环体里必须让条件变化，否则死循环</li>
+    <li><code>break</code> 跳出循环，<code>continue</code> 跳过本轮</li>
+    <li>不知道次数时用 while</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="week">第 8 周</div>
+  <h2>期中测评</h2>
+  <ul class="points">
+    <li>范围：第 1–7 周全部内容</li>
+    <li>题型：选择、判断、读程序、编程</li>
+    <li>总分 100 分，在 OJ 上限时完成</li>
+    <li>读程序题先在草稿纸跟踪变量</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="week">第 9 周</div>
+  <h2>循环嵌套与图案</h2>
+  <ul class="points">
+    <li><code>end=""</code> 输出后不换行</li>
+    <li>外层管行，内层管列</li>
+    <li>找规律：第 i 行几个空格、几颗星</li>
+    <li>字符串乘整数可以重复</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="week">第 10 周</div>
+  <h2>列表基础</h2>
+  <ul class="points">
+    <li>列表用 <code>[ ]</code> 一次存多个数据</li>
+    <li>下标从 <b>0</b> 开始，<code>len(a)</code> 求长度</li>
+    <li><code>append(x)</code> 末尾添加</li>
+    <li><code>for x in a</code> 遍历每个元素</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="week">第 11 周</div>
+  <h2>列表应用：最值与排序</h2>
+  <ul class="points">
+    <li><code>max</code> / <code>min</code> / <code>sum</code> 现成可用</li>
+    <li><code>sorted(a)</code> 返回新列表，<code>a.sort()</code> 原地排序</li>
+    <li>查找：依次比较，找到记录下标</li>
+    <li>冒泡排序：相邻比较、大的后移</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="week">第 12 周</div>
+  <h2>字符串：切片与方法</h2>
+  <ul class="points">
+    <li>字符串是字符的序列，下标从 0 开始</li>
+    <li>切片 <code>s[a:b]</code> 含头不含尾，<code>s[::-1]</code> 反序</li>
+    <li><code>upper</code> / <code>count</code> / <code>replace</code> 等常用方法</li>
+    <li>字符串不可修改，方法返回新串</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="week">第 13 周</div>
+  <h2>函数：def 与 return</h2>
+  <ul class="points">
+    <li>函数是<b>有名字的代码块</b></li>
+    <li>参数递材料，return 交回结果</li>
+    <li>没有 return 的函数返回 None</li>
+    <li>递归：函数调用自己，必须有结束条件</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="week">第 14 周</div>
+  <h2>字典与综合应用</h2>
+  <ul class="points">
+    <li>字典用 <code>{键: 值}</code> 成对存放，键唯一</li>
+    <li>增改查：<code>d[键] = 值</code></li>
+    <li><code>d.get(键, 默认值)</code> 安全取值</li>
+    <li>频次统计：<code>d[x] = d.get(x, 0) + 1</code></li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="week">第 15 周</div>
+  <h2>综合项目</h2>
+  <ul class="points">
+    <li>先拆解：输入什么、输出什么、怎么处理</li>
+    <li>完数：真因数之和等于自身</li>
+    <li>计算器：if / elif 按运算符分流</li>
+    <li>图形题：找行号与空格、星号的关系</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="week">第 16 周</div>
+  <h2>期末测评</h2>
+  <ul class="points">
+    <li>范围：第 1–15 周全部内容</li>
+    <li>题型：选择、判断、读程序、编程</li>
+    <li>总分 100 分，在 OJ 上完成</li>
+    <li>先保正确，再求速度</li>
+  </ul>
+</section>
+
+<section class="slide end">
+  <div class="rule" style="width:4rem;height:4px;background:var(--accent);margin-bottom:2.4rem;"></div>
+  <h1>16 周后，<br><span class="accent">你写的代码替你说话。</span></h1>
+  <p class="lead" style="margin-top:2rem;">每一周都动手，每一次都运行成功一次。</p>
+</section>
+
+<script>
+  const slides=document.querySelectorAll('.slide'); let cur=0;
+  const pager=document.getElementById('pager'), bar=document.getElementById('progress');
+  function show(i){ cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+    pager.textContent=(cur+1)+' / '+slides.length;
+    bar.style.width=((cur+1)/slides.length*100)+'%'; }
+  document.getElementById('next').onclick=e=>{e.stopPropagation();show(cur+1);};
+  document.getElementById('prev').onclick=e=>{e.stopPropagation();show(cur-1);};
+  document.addEventListener('keydown',e=>{
+    if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();show(cur+1);}
+    if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();show(cur-1);}
+    if(e.key==='Home')show(0); if(e.key==='End')show(slides.length-1); });
+  document.addEventListener('keydown',e=>{
+    if(e.key.toLowerCase()!=='f') return;
+    if(document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen?.();
+  });
+  document.addEventListener('click',e=>{ if(e.target.closest('#nav'))return; show(cur+1); });
+  let wheelLock=false;
+  document.addEventListener('wheel',e=>{
+    if(wheelLock || Math.abs(e.deltaY)<20) return;
+    wheelLock=true; setTimeout(()=>wheelLock=false,450);
+    if(e.deltaY>0) show(cur+1); else show(cur-1);
+  },{passive:true});
+  document.querySelectorAll('pre').forEach(pre=>{
+    const box=document.createElement('div'); box.className='codebox';
+    pre.parentNode.insertBefore(box,pre); box.appendChild(pre);
+    const btn=document.createElement('button'); btn.className='copybtn'; btn.textContent='复制';
+    btn.onclick=e=>{ e.stopPropagation();
+      navigator.clipboard.writeText(pre.textContent).then(()=>{
+        btn.textContent='已复制'; setTimeout(()=>btn.textContent='复制',1500);
+      }); };
+    box.appendChild(btn);
+  });
+  show(0);
+</script>
+<script src="../assets/presentation-enhancements.js?v=2"></script>
+</body>
+</html>
