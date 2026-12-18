@@ -419,7 +419,12 @@
       });
       html += '</div>';
     } else if (Store.settings.showExpected && res.expected !== undefined) {
-      html += '<div class="expected-line">答案 <code>' + esc(String(res.expected).replace(/\n/g, ' / ')) + '</code></div>';
+      var expText = String(res.expected);
+      if (/\n/.test(expText)) {
+        html += '<div class="expected-line">答案<pre>' + esc(expText) + '</pre></div>';
+      } else {
+        html += '<div class="expected-line">答案 <code>' + esc(expText) + '</code></div>';
+      }
     }
     if (res.error) html += '<div class="err-box">' + esc(res.error) + '</div>';
     var ana = window.OJAnswers.get(p.id).analysis;
