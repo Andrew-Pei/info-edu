@@ -53,29 +53,29 @@
 <div id="pager"></div>
 <div id="nav"><button id="prev">←</button><button id="next">→</button></div>
 
-<section class="slide cover"><div class="rule"></div><h1>走进<span class="a">信息竞赛</span><br>从第一行代码开始</h1><div class="sub">初一信息竞赛入门 · 第 1 课 · 选拔班</div></section>
+<section class="slide cover"><div class="rule"></div><h1>走进<span class="a">信息竞赛</span><br>写出第一个 C++ 程序</h1><div class="sub">初一信息竞赛入门 · 第 1 课 · 选拔班</div></section>
 
-<section class="slide"><div class="kicker">开场</div><h2>为什么要学信息竞赛</h2><ul class="points"><li>五大学科竞赛之一，也是唯一一个<b>用计算机解题</b>的竞赛</li><li>每年都有初中生站上 NOI 赛场拿奖、进集训队、保送清北</li><li>真正带走的，是"把复杂问题拆成一步步"的能力</li></ul><div class="box gold"><span class="lb">今天先不谈那么远</span>先把第一行代码跑起来，亲手让电脑按你的想法做事——这本身就是件很酷的事。</div></section>
+<section class="slide"><div class="kicker">为什么学</div><h2>为什么要学信息竞赛</h2><ul class="points"><li>信息竞赛和数学、物理、化学、生物并称<b>五大学科竞赛</b>，比的是用程序解决问题</li><li>一路打到全国赛 NOI，进入国家集训队可以拿到<b>保送</b>资格<small>全国每年大约 50 个名额</small></li><li>对多数同学更实在的收获是：提前熟悉编程，以后学数学、物理，或者自己写个小工具都用得上</li></ul><div class="box gold"><span class="lb">第一次课</span>保送的事先放一边。今天的目标很具体：让电脑按你的意思，在屏幕上输出一行字。</div></section>
 
-<section class="slide has-figure"><div class="kicker">赛事与题型</div><h2>比赛怎么比，考什么</h2><ul class="points"><li>路线：<b>CSP-J → CSP-S → 省选 → NOI</b>，最强者走向 IOI</li><li>每一级都分<b>初赛</b>和<b>复赛</b>两关</li><li>初赛：单选、判断、读程序、完善程序——<b>全是选择题</b></li><li>复赛：<b>编程题</b>，要上机写代码；CSP-S 及以后基本都是编程</li></ul><figure class="figure"><img src="../assets/img/w01-path.svg" alt="CSP-J 到 IOI 的竞赛晋级路线" decoding="async"><figcaption>晋级路线：CSP-J → CSP-S → 省选 → NOI → IOI</figcaption></figure></section>
+<section class="slide has-figure"><div class="kicker">赛事与题型</div><h2>比赛怎么比，考什么</h2><ul class="points"><li>路线：<b>CSP-J → CSP-S → 省选 → NOI</b>，再往上是国家队选拔、IOI 国际赛<small>CSP-J 是入门级，CSP-S 是提高级，NOI 是全国青少年信息学奥林匹克竞赛</small></li><li>每一级都先考<b>初赛</b>，再考<b>复赛</b></li><li>初赛不用上机，考单选、判断、读程序写结果、完善程序，都是<b>选择题</b></li><li>复赛要<b>上机编程</b>，交一段完整代码；CSP-S 及以后基本都是编程题</li></ul><figure class="figure"><img src="../assets/img/w01-path.svg" alt="CSP-J 到 IOI 的竞赛晋级路线" decoding="async"><figcaption>晋级路线：CSP-J → CSP-S → 省选 → NOI → IOI</figcaption></figure></section>
 
-<section class="slide has-figure"><div class="kicker">竞赛规则</div><h2>竞赛编程，和平时不太一样</h2><ul class="points"><li>题目只给<b>输入格式</b>和<b>输出要求</b>，不告诉你怎么写</li><li>程序从<b>标准输入</b>读数据，把答案写到<b>标准输出</b></li><li>输出不能有多余文字——多写"答案是"三个字都算错</li><li>评测机用多组数据跑你的程序，全过才算满分</li></ul><figure class="figure"><img src="../assets/img/w01-prog.png" alt="读题、写程序、提交、评测的流程" decoding="async"><figcaption>竞赛流程：读题 → 写程序 → 提交 → 评测</figcaption></figure></section>
+<section class="slide has-figure"><div class="kicker">竞赛规则</div><h2>竞赛编程和平时写代码不一样</h2><ul class="points"><li>题目只说<b>输入什么、要输出什么</b>，不给思路，怎么算自己写</li><li>程序从<b>标准输入</b>读数据，把答案写到<b>标准输出</b>，没有输入框也没有弹窗</li><li>输出不能多写一个字。要你输出 7，你就只输出 7，加一句"答案是"都判错</li><li>评测机拿多组数据分别跑你的程序，<b>全过</b>才算满分<small>错一个测试点，这道题就是 0 分</small></li></ul><figure class="figure"><img src="../assets/img/w01-prog.png" alt="读题、写程序、提交、评测的流程" decoding="async"><figcaption>竞赛流程：读题 → 写程序 → 提交 → 评测</figcaption></figure></section>
 
-<section class="slide"><div class="kicker">本节目标</div><h2>这节课，只学会三件事</h2><ul class="points"><li>认识 C++ 程序的<b>固定框架</b></li><li>用 <code>cout</code> 把内容<b>输出</b>到屏幕</li><li>照着框架写出第一个程序，并让它跑起来</li></ul><div class="box"><span class="lb">别贪多</span>一两节课只盯住这三件事。框架熟了、能输入输出了，后面的变量、算法才接得上。</div></section>
+<section class="slide"><div class="kicker">本节目标</div><h2>这节课，先把第一个程序跑起来</h2><ul class="points"><li>认识 C++ 程序的<b>固定框架</b>，能照着默写出来</li><li>学会用 <code>cout</code> 把一行字输出到屏幕</li><li>在 Dev-C++ 里独立写出第一个程序，编译并运行</li></ul><div class="box"><span class="lb">课堂要求</span>这节课不赶进度。下课前，每个人都要能默写出框架，并让它运行成功。</div></section>
 
-<section class="slide"><div class="kicker">知识讲解</div><h2>第一个程序，逐行看</h2><pre>#include &lt;bits/stdc++.h&gt;
+<section class="slide"><div class="kicker">第一个程序</div><h2>第一个程序，逐行看</h2><pre>#include &lt;bits/stdc++.h&gt;
 using namespace std;
 
 int main() {
     cout &lt;&lt; "Hello, OI!" &lt;&lt; endl;
     return 0;
-}</pre><ul class="points" style="margin-top:.8rem"><li>第一行先照着写，它把要用的东西都准备好了<small>开头几行不用急着弄懂，抄熟了自然就明白了</small></li><li><code>using namespace std;</code> 和 <code>int main()</code> 都是固定写法</li><li>程序从 main 的大括号里开始执行</li><li><code>cout &lt;&lt; ... &lt;&lt; endl;</code>：显示引号里的内容并换行，末尾要有分号</li></ul></section>
+}</pre><ul class="points" style="margin-top:.8rem"><li><code>#include &lt;bits/stdc++.h&gt;</code> 是万能头文件，暂时不用懂意思，先照抄<small>它相当于提前把常用的工具都搬进来</small></li><li><code>using namespace std;</code> 和 <code>int main()</code> 也是固定写法，每个程序都这样开头</li><li>程序从 <code>main()</code> 的一对花括号里开始，一行一行往下执行</li><li><code>cout &lt;&lt; "Hello, OI!" &lt;&lt; endl;</code>：把双引号里的内容打印到屏幕，<code>endl</code> 表示换行，句末要有分号</li><li><code>return 0;</code> 表示程序正常结束，先照着写</li></ul></section>
 
-<section class="slide"><div class="kicker">记框架</div><h2>这个"壳"，先照着抄</h2><ul class="points"><li>前两行 + main 的大括号，是<b>固定套路</b>，每个程序都长这样</li><li>要电脑做的事，写在 main 的大括号里面</li><li>一条语句写完，记得打分号 <code>;</code></li><li>引号、分号、尖括号都用<b>英文半角</b>，中文符号一定报错</li></ul><div class="box"><span class="lb">打个比方</span>就像写作文先学格式，代码框架先照抄。抄着抄着，你就记住它了——这是所有程序员的第一课。</div></section>
+<section class="slide"><div class="kicker">代码框架</div><h2>框架不长，先照着抄几遍</h2><ul class="points"><li>开头两行、<code>int main()</code> 带一对花括号、结尾 <code>return 0;</code>，是固定套路</li><li>要让电脑做的事，写在 <code>main()</code> 的花括号里面</li><li>每条语句用分号 <code>;</code> 结尾，漏了编译会报错</li><li>引号、分号、尖括号都用<b>英文半角</b>，写成中文符号一定报错</li></ul><div class="box gold"><span class="lb">最容易错</span>敲代码前先看输入法是不是英文。编译报错时先查两处：引号是不是中文的，上一行末尾是不是漏了分号。</div></section>
 
-<section class="slide"><div class="kicker">课堂挑战</div><h2>三关，闯一闯</h2><ul class="points"><li><b>第一关</b>：让屏幕输出 <code>Hello, OI!</code>，先跑通它</li><li><b>第二关</b>：改成输出你的名字，再加一句你想说的话</li><li><b>第三关</b>：只用 cout，输出下面这个三行的星号塔</li></ul><pre>*&#10;**&#10;***</pre><div class="box gold"><span class="lb">过关</span>三关都跑通后，去配套 OJ 做第 1 关的题，争取全部通过。</div></section>
+<section class="slide"><div class="kicker">课堂练习</div><h2>动手写三个程序</h2><ul class="points"><li><b>1.</b> 把示例程序敲进 Dev-C++，运行，屏幕上出现 <code>Hello, OI!</code></li><li><b>2.</b> 改引号里的内容：第一行输出你的名字，第二行输出一句你想说的话<small>写两条 cout，每条各占一行</small></li><li><b>3.</b> 只用 <code>cout</code>，输出下面这个三行的星号塔</li></ul><pre>*&#10;**&#10;***</pre><div class="box gold"><span class="lb">做完以后</span>打开配套 OJ，做第 1 课的题目。编程题提交后会逐个测试点给出结果，全部通过才算过。</div></section>
 
-<section class="slide"><div class="kicker">本课小结</div><h2>带走三句话</h2><ul class="points"><li>信息竞赛分初赛（选择题）和复赛（编程题）</li><li>每个 C++ 程序都有固定框架，先照着抄</li><li><code>cout &lt;&lt; 内容 &lt;&lt; endl;</code> 输出一行；输出只给答案，多一个字都算错</li></ul><div class="box"><span class="lb">下节预告</span>第 2 课《变量与输入输出》：让程序读懂输入的数据，写出竞赛第一道经典题 A+B。</div></section>
+<section class="slide"><div class="kicker">本课小结</div><h2>下课之前，记住这几点</h2><ul class="points"><li>信息竞赛分初赛（选择题）和复赛（编程题），复赛要上机</li><li>每个 C++ 程序都用同一个框架，先照抄，再往 <code>main()</code> 里填内容</li><li><code>cout &lt;&lt; 内容 &lt;&lt; endl;</code> 输出一行；只输出答案，多一个字都算错</li></ul><div class="box"><span class="lb">下节课</span>第 2 课《变量与输入输出》：让程序读入数据，写出竞赛第一道经典题 A+B。课后作业：把框架默写一遍。</div></section>
 
 <script>
   const slides=document.querySelectorAll('.slide'); let cur=0;
