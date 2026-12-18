@@ -31,8 +31,8 @@ function assert(name, cond, extra) {
 (async function () {
   console.log('\n[1] 答案数据解码');
   assert(`${problems.length} 题答案均已加载`, problems.every(p => !!A.get(p.id).analysis));
-  assert('选择题答案可读', A.get('c1-1').answer === 0);
-  assert('编程题期望输出可读', A.outs('c2-7').length === 4 && A.outs('c2-7')[0] === '8\n', JSON.stringify(A.outs('c2-7')));
+  assert('选择题答案可读', A.get('c1-1').answer === 3);
+  assert('编程题期望输出可读', A.outs('c2-7').length === 8 && A.outs('c2-7')[0] === '8\n', JSON.stringify(A.outs('c2-7')));
   assert('题库文件不含明文答案', !fs.readFileSync(path.join(ROOT, 'js/data.js'), 'utf8').includes('"answer"'));
 
   console.log('\n[2] 编程题：标准答案应全部 AC 满分');
@@ -62,6 +62,13 @@ function assert(name, cond, extra) {
   r = await J.judgeCode(p2, '#include <iostream>\nusing namespace std;\nint main(){ cout<<unknownVar<<endl; return 0; }');
   assert('运行期错误 → CE/RE', r.status === 'CE' || r.status === 'RE', r.status);
 
+  console.log('\n[3.5] 图形题：严格逐字比对');
+  const pA2 = byId['c1-a2'];
+  r = await J.judgeCode(pA2, '#include <iostream>\nusing namespace std;\nint main(){cout<<"*"<<endl;cout<<"***"<<endl;cout<<"*****"<<endl;cout<<"*******"<<endl;return 0;}');
+  assert('等腰三角形丢掉前导空格 → WA 0 分', r.status === 'WA' && r.score === 0, r.status + ' ' + r.score);
+  r = await J.judgeCode(pA2, solutions['c1-a2']);
+  assert('等腰三角形标准答案 → AC 满分', r.status === 'AC' && r.score === pA2.points, r.status + ' ' + r.score);
+
   console.log('\n[4] 输出比对容错');
   assert('行尾空格忽略', J.compareOutput('8  \n', '8\n'));
   assert('末尾空行忽略', J.compareOutput('8\n\n\n', '8'));
@@ -69,14 +76,18 @@ function assert(name, cond, extra) {
   assert('多词逐词比较', J.compareOutput('3 1 3.5\n', '3 1 3.50\n'));
   assert('错误值不通过', !J.compareOutput('9\n', '8\n'));
   assert('少一行不通过', !J.compareOutput('*\n**\n', '*\n**\n***\n'));
+  assert('严格模式：逐字相同通过', J.compareOutput('  *  \n', '  *\n', true));
+  assert('严格模式：丢掉前导空格不通过', !J.compareOutput('*\n', '  *\n', true));
+  assert('严格模式：中间空格数不同不通过', !J.compareOutput('* *\n', '*  *\n', true));
+  assert('普通数值题仍忽略多余空格', J.compareOutput('8   15\n', '8 15\n'));
 
   console.log('\n[5] 客观题判题');
-  assert('单选正确', J.checkAnswer(byId['c1-1'], '0').pass);
-  assert('单选错误', !J.checkAnswer(byId['c1-1'], '1').pass);
+  assert('单选正确', J.checkAnswer(byId['c1-1'], '3').pass);
+  assert('单选错误', !J.checkAnswer(byId['c1-1'], '0').pass);
   assert('判断正确', J.checkAnswer(byId['c1-3'], 'true').pass);
   assert('判断错误', !J.checkAnswer(byId['c1-3'], 'false').pass);
-  assert('读程序答案正确', J.checkAnswer(byId['c1-5'], 'Hello\nOI').pass);
-  assert('读程序答案错误', !J.checkAnswer(byId['c1-5'], 'Hello OI').pass);
+  assert('读程序答案正确', J.checkAnswer(byId['c1-5'], 'Hello OI\nHello\nOI\nHello OI').pass);
+  assert('读程序答案错误', !J.checkAnswer(byId['c1-5'], 'Hello OI\nHello OI').pass);
 
   console.log('\n[6] 直接运行 / 自测运行');
   r = await J.runCode('#include <iostream>\nusing namespace std;\nint main(){int a;cin>>a;cout<<a*2<<endl;return 0;}', '21\n');

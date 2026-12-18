@@ -26,10 +26,13 @@
       .replace(/^[ \t]*#include\s*[<"]bits\/stdc\+\+\.h[>"][ \t]*\r?\n?/gmi, UNIVERSAL_HEADER);
   }
 
-  /* 输出比对：逐行、逐词；数字按数值比较，允许 1e-6 误差 */
-  function compareOutput(actual, expected) {
+  /* 输出比对：默认逐行、逐词；数字按数值比较，允许 1e-6 误差。
+   * exact=true 时严格逐字比对（只忽略行尾空格和末尾空行）：
+   * 图形排版、固定字符串等题目的前导空格和中间空格本身就是答案的一部分。 */
+  function compareOutput(actual, expected, exact) {
     var a = normalize(actual), b = normalize(expected);
     if (a === b) return true;
+    if (exact) return false;
     var la = a.split('\n'), lb = b.split('\n');
     if (la.length !== lb.length) return false;
     for (var i = 0; i < la.length; i++) {
@@ -169,7 +172,7 @@
         if (r.status === 'CE') break;
         continue;
       }
-      var ok = compareOutput(r.output, expected);
+      var ok = compareOutput(r.output, expected, !!problem.exact);
       if (ok) passCount++;
       details.push({ index: i + 1, pass: ok, status: ok ? 'AC' : 'WA', input: t.in, expected: expected, actual: r.output, error: '' });
     }

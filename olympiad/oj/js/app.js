@@ -63,7 +63,7 @@
     return out + esc(code.slice(last));
   }
   function mdInline(s) {
-    return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
   }
   function problemById(id) { return allProblems.find(function (p) { return p.id === id; }); }
   function weekById(id) { return allWeeks.find(function (w) { return w.id === Number(id); }); }
@@ -374,7 +374,7 @@
       '<h1>' + esc(p.title) + '</h1><div class="pc-desc no-copy">' + mdInline(p.desc) + '</div>' +
       (p.figure ? '<div class="pc-figure" style="margin:1rem 0"><img src="' + esc(p.figure) + '" alt="输出形状示意" style="max-width:100%;border:1px solid var(--line,#e5e5e5);border-radius:6px;"></div>' : '') +
       (p.snippet ? '<pre class="code-block no-copy">' + hl(p.snippet) + '</pre>' : '') +
-      (p.type === 'code' ? '<div class="tips">不支持 <code>string</code> / <code>vector</code> / <code>max()</code> / <code>min()</code></div>' : '') +
+      (p.type === 'code' ? '<div class="tips">' + (p.exact ? '本题严格逐字比对：空格、缩进和标点都要和题目要求完全一致<br>' : '') + '不支持 <code>string</code> / <code>vector</code> / <code>max()</code> / <code>min()</code></div>' : '') +
       '</div>';
     var right = '<div class="answer-card">' +
       (p.type === 'code' ? editorArea(p) : '<div class="objective-area">' + answerArea(p) + '</div>') +

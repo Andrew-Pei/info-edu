@@ -13,75 +13,76 @@ window.OJ_DATA = {
       "title": "走进信息竞赛",
       "topic": "竞赛流程 · 代码框架 · 第一个程序",
       "knowledge": [
-        "信息学竞赛分初赛（单选/判断/读程序/完善程序，全是选择题）和复赛（编程题）",
-        "路线：CSP-J → CSP-S → 省选 → NOI；CSP-S 及以后基本都是编程题",
+        "信息学竞赛分初赛（不用上机，考选择题和读程序）和复赛（上机写程序）",
+        "路线：CSP-J → CSP-S → 省选 → NOI，再往上是国家队选拔、IOI 国际赛",
         "C++ 程序有固定框架：#include <bits/stdc++.h>、using namespace std;、int main()",
-        "cout << 内容 << endl; 输出并换行；语句末尾要有英文分号",
-        "输出只给答案，多一个字都会判错"
+        "程序从 main 函数开始执行；语句结尾用英文分号，代码里的符号都用英文半角",
+        "cout << 内容 << endl; 输出并换行；输出只给答案，多一个字都会判错"
       ],
       "problems": [
         {
           "id": "c1-1",
           "type": "choice",
-          "title": "程序从哪里开始",
+          "title": "程序的入口",
           "points": 10,
-          "desc": "一个标准的 C++ 程序，总是从下面哪个函数开始执行？",
+          "desc": "一个 C++ 程序从哪里开始执行？",
           "options": [
-            "main()",
-            "include()",
-            "cout()",
-            "start()"
+            "从文件里第一条能执行的语句开始",
+            "从第一次出现 cout 的地方开始",
+            "从 main 函数开始，而且 main 必须写在文件最前面",
+            "从 main 函数开始，main 写在哪个位置都可以"
           ]
         },
         {
           "id": "c1-2",
           "type": "choice",
-          "title": "初赛考什么",
+          "title": "晋级路线",
           "points": 10,
-          "desc": "信息学竞赛的初赛，题型主要是下面哪一类？",
+          "desc": "从入门一路打到全国赛，下面哪条路线的顺序是对的？",
           "options": [
-            "全是选择题（单选、判断、读程序、完善程序）",
-            "全是编程题",
-            "只考打字速度",
-            "只考面试"
+            "CSP-J → 省选 → CSP-S → NOI",
+            "CSP-J → CSP-S → 省选 → NOI",
+            "CSP-J → NOI → CSP-S → 省选",
+            "CSP-S → CSP-J → 省选 → NOI"
           ]
         },
         {
           "id": "c1-3",
           "type": "judge",
-          "title": "复赛的题型",
+          "title": "初赛和复赛",
           "points": 10,
-          "desc": "信息学竞赛的复赛（包括 CSP-J、CSP-S 的复赛）考的是编程题。"
+          "desc": "CSP-J 和 CSP-S 都分初赛、复赛：初赛不用上机，复赛要上机写程序。"
         },
         {
           "id": "c1-4",
           "type": "judge",
-          "title": "输出不能多写字",
+          "title": "多写提示语会怎样",
           "points": 10,
-          "desc": "题目只要求输出一个数字时，多写\"答案是\"三个字仍然算通过。"
+          "desc": "题目要求输出一个整数。小王在答案前面多输出了“答案是：”几个字，只要后面的数算对了，一样能通过评测。"
         },
         {
           "id": "c1-5",
           "type": "output",
-          "title": "读程序：两行输出",
+          "title": "读程序：endl 的位置",
           "points": 10,
-          "desc": "写出下面程序的运行结果（如果有两行，请分两行填写）。",
-          "snippet": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    cout << \"Hello\" << endl;\n    cout << \"OI\";\n    return 0;\n}"
+          "desc": "写出下面程序的运行结果（每一行输出都要写出来）。",
+          "snippet": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    cout << \"Hello\" << \" \" << \"OI\" << endl;\n    cout << \"Hello\" << endl << \"OI\" << endl;\n    cout << \"Hello \";\n    cout << \"OI\";\n    return 0;\n}"
         },
         {
           "id": "c1-6",
           "type": "output",
-          "title": "读程序：算一算",
+          "title": "读程序：数字和字符串",
           "points": 10,
           "desc": "写出下面程序的运行结果。",
-          "snippet": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    cout << 2026 << endl;\n    cout << 1 + 1 << endl;\n    return 0;\n}"
+          "snippet": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    cout << 1 + 2 << \"3\" << endl;\n    cout << \"1\" << 2 + 3 << endl;\n    cout << 10 - 4;\n    return 0;\n}"
         },
         {
           "id": "c1-7",
           "type": "code",
           "title": "输出问候语",
           "points": 20,
-          "desc": "不用读入任何数据，直接输出一行：Hello, OI!（末尾要换行）。",
+          "exact": true,
+          "desc": "输出一行 Hello, OI!（逗号后面有一个空格，感叹号是英文的）。\n输入格式：没有输入。\n输出格式：一行文字 Hello, OI!，末尾换行。",
           "snippet": "输出：Hello, OI!",
           "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    // 在这里输出 Hello, OI! 并换行\n\n    return 0;\n}",
           "tests": [
@@ -95,10 +96,11 @@ window.OJ_DATA = {
           "type": "code",
           "title": "打印星号塔",
           "points": 20,
-          "desc": "不用读入数据，只用 cout 输出右侧这样的 3 行星号塔，每行末尾都要换行。",
+          "exact": true,
           "figure": "img/star-tower.svg",
+          "desc": "只用 cout 输出一个 3 行的星号塔：第 1 行 1 个星号，第 2 行 2 个，第 3 行 3 个。每行末尾都要换行。\n输入格式：没有输入。\n输出格式：3 行，第 i 行有 i 个星号 *，行首没有空格。",
           "snippet": "*\n**\n***",
-          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    // 输出 3 行：*、**、***\n\n    return 0;\n}",
+          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    // 输出三行：*、**、***\n\n    return 0;\n}",
           "tests": [
             {
               "in": ""
@@ -108,11 +110,12 @@ window.OJ_DATA = {
         {
           "id": "c1-9",
           "type": "code",
-          "title": "我的竞赛名片",
+          "title": "找错：改好第一个程序",
           "points": 20,
-          "desc": "不用读入数据，输出三行：第一行 I love OI，第二行 C++ rules，第三行 2026。每行都要换行。",
-          "snippet": "输出：\nI love OI\nC++ rules\n2026",
-          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    // 输出三行，注意空格和大小写\n\n    return 0;\n}",
+          "exact": true,
+          "desc": "下面的程序想输出一行 Hello, OI!，但有 2 处错误。请在编辑器中找出并改正，然后提交。\n输入格式：没有输入。\n输出格式：一行 Hello, OI!，末尾换行。",
+          "snippet": "输出：Hello, OI!",
+          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    cout << \"Hello, OI!\" << endl\n    Return 0;\n}",
           "tests": [
             {
               "in": ""
@@ -123,11 +126,12 @@ window.OJ_DATA = {
           "id": "c1-a1",
           "type": "code",
           "adv": true,
-          "title": "输出一个方形",
+          "title": "空心方框",
           "points": 30,
-          "desc": "不用读入数据，只用 cout 输出下面这个 3 行、每行 3 个星号的方形，每行末尾换行。",
-          "snippet": "***\n***\n***",
-          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    // 三行，每行三个星号\n\n    return 0;\n}",
+          "exact": true,
+          "desc": "只用 cout 输出一个 4 行 4 列的空心方框：四周是星号，里面是空格。每行末尾换行。\n输入格式：没有输入。\n输出格式：4 行，每行正好 4 个字符。",
+          "snippet": "****\n*  *\n*  *\n****",
+          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    // 四行，中间两行的星号之间有两个空格\n\n    return 0;\n}",
           "tests": [
             {
               "in": ""
@@ -138,11 +142,12 @@ window.OJ_DATA = {
           "id": "c1-a2",
           "type": "code",
           "adv": true,
-          "title": "星号三角（进阶）",
+          "title": "等腰三角形",
           "points": 30,
-          "desc": "只用 cout 输出下面这个 4 行的星号三角形，每行末尾换行。不要读入任何数据。",
-          "snippet": "*\n**\n***\n****",
-          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    // 四行，星号个数逐行加一\n\n    return 0;\n}",
+          "exact": true,
+          "desc": "只用 cout 输出下面这个 4 行的等腰三角形，每行末尾换行。注意每行前面的空格也要原样输出。\n输入格式：没有输入。\n输出格式：4 行，第 1 行 1 个星号，往下每行多 2 个星号，并整体居中。",
+          "snippet": "   *\n  ***\n *****\n*******",
+          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    // 每行先输出空格，再输出星号\n\n    return 0;\n}",
           "tests": [
             {
               "in": ""
@@ -153,11 +158,12 @@ window.OJ_DATA = {
           "id": "c1-a3",
           "type": "code",
           "adv": true,
-          "title": "倒立的三角",
+          "title": "文字卡片边框",
           "points": 30,
-          "desc": "只用 cout 输出下面这个 4 行倒三角，每行末尾换行。",
-          "snippet": "****\n***\n**\n*",
-          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    // 四行，星号个数逐行减一\n\n    return 0;\n}",
+          "exact": true,
+          "desc": "只用 cout 输出下面这张文字卡片，边框、竖线和空格都要和样例完全一致，每行末尾换行。\n输入格式：没有输入。\n输出格式：4 行，上下是 + 和 - 组成的边框，中间两行两侧是竖线。",
+          "snippet": "+--------------+\n|  Hello, OI!  |\n|  CSP-J 2026  |\n+--------------+",
+          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    // 先数好每行的字符数再下手：边框 16 个字符，框内每行 14 个字符\n\n    return 0;\n}",
           "tests": [
             {
               "in": ""
@@ -168,11 +174,12 @@ window.OJ_DATA = {
           "id": "c1-a4",
           "type": "code",
           "adv": true,
-          "title": "菱形（对齐是关键）",
+          "title": "菱形",
           "points": 30,
-          "desc": "只用 cout 输出下面这个 5 行菱形，注意前导空格——它们也是输出的一部分，一个都不能少。",
+          "exact": true,
+          "desc": "只用 cout 输出下面这个 5 行菱形。每行前面的空格也是输出的一部分，每行末尾换行。\n输入格式：没有输入。\n输出格式：5 行，第 1 行 2 个空格加 1 个星号，第 3 行 5 个星号。",
           "snippet": "  *\n ***\n*****\n ***\n  *",
-          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    // 五行：前两行空格递减，后两行空格递增\n\n    return 0;\n}",
+          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    // 上半部分：空格从 2 个减到 0 个，星号从 1 个加到 5 个；下半部分对称回来\n\n    return 0;\n}",
           "tests": [
             {
               "in": ""
@@ -185,9 +192,10 @@ window.OJ_DATA = {
           "adv": true,
           "title": "输出带引号的句子",
           "points": 30,
-          "desc": "只用 cout 输出这一行文字（引号是半角英文双引号，必须原样输出）：He said \"Hi\"",
+          "exact": true,
+          "desc": "只用 cout 输出一行文字：He said \"Hi\"（里面的双引号也要原样输出）。\n输入格式：没有输入。\n输出格式：一行 He said \"Hi\"，末尾换行。",
           "snippet": "He said \"Hi\"",
-          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    // 字符串里的双引号要用转义序列\n\n    return 0;\n}",
+          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    // 字符串里面的双引号要写成转义形式\n\n    return 0;\n}",
           "tests": [
             {
               "in": ""
@@ -201,77 +209,77 @@ window.OJ_DATA = {
       "title": "变量与输入输出",
       "topic": "声明变量 · cin/cout · A+B 与入门题",
       "knowledge": [
-        "变量是内存中有名字的盒子，用来装数据",
-        "先声明再使用：int a; 申请一个叫 a 的整数盒子；a = 5; 把值放进去",
-        "声明是为了给数据起名、留位置，让电脑认识它；类型决定能装什么（int 整数、double 小数）",
-        "cin >> 读输入，cout << 出输出，方向相反",
-        "A+B 的套路：声明 → 读入 → 计算 → 输出"
+        "变量是内存里一块有名字的空间，用来存数据；先声明，再赋值，然后才能使用",
+        "int a; 申请一个存整数的空间 a；int a = 5; 在声明的同时存入 5",
+        "类型决定能存什么：int 存整数（约 ±21 亿），double 存小数，long long 存更大的整数",
+        "cin >> 读入数据，cout << 输出结果，方向相反",
+        "A+B 的写法：声明 → 读入 → 计算 → 输出"
       ],
       "problems": [
         {
           "id": "c2-1",
           "type": "choice",
-          "title": "声明变量",
+          "title": "刚声明的变量",
           "points": 10,
-          "desc": "语句 `int a;` 做了什么？",
+          "desc": "执行语句 `int a;` 之后，下面说法正确的是？",
           "options": [
-            "声明一个名为 a 的整型变量",
-            "把 a 的值设为 0",
-            "输出 a",
-            "定义一个函数 a"
+            "a 的值自动变成 0",
+            "a 的值自动变成 0.0",
+            "已经为 a 留好了空间，但里面还没有存值，使用前要先赋值",
+            "这行语句什么也没做，a 还不存在"
           ]
         },
         {
           "id": "c2-2",
           "type": "choice",
-          "title": "为什么要声明",
+          "title": "读入一个数",
           "points": 10,
-          "desc": "使用变量前要先声明，最主要的原因是什么？",
+          "desc": "已经声明了 `int a;`，要把输入的第一个整数存进 a，正确的写法是？",
           "options": [
-            "让电脑先知道有这个变量、给它留好位置",
-            "为了让程序跑得更快",
-            "为了让代码更好看",
-            "没有原因，可以不声明"
+            "cin >> a;",
+            "cin << a;",
+            "cout >> a;",
+            "cin >> \"a\";"
           ]
         },
         {
           "id": "c2-3",
           "type": "judge",
-          "title": "连续输入",
+          "title": "一次读两个数",
           "points": 10,
-          "desc": "`cin >> a >> b;` 可以一次读入两个数，输入时用空格或换行隔开。"
+          "desc": "执行 cin >> a >> b; 时，输入的两个数之间只能用空格隔开，不能用回车换行。"
         },
         {
           "id": "c2-4",
           "type": "judge",
-          "title": "赋值不是等于",
+          "title": "用自己更新自己",
           "points": 10,
-          "desc": "在 C++ 里，`a = 5;` 表示把 5 放进变量 a，而不是判断 a 是否等于 5。"
+          "desc": "已声明 int a = 5;，再执行 a = a + 2;，语句执行后 a 的值变成 7。"
         },
         {
           "id": "c2-5",
           "type": "output",
-          "title": "读程序：赋值覆盖",
+          "title": "读程序：交换变量",
           "points": 10,
-          "desc": "写出程序的运行结果。",
-          "snippet": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int x = 5;\n    x = 10;\n    cout << x << endl;\n    return 0;\n}"
+          "desc": "写出下面程序的运行结果（三个数之间各有一个空格）。",
+          "snippet": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int a = 3, b = 5, t;\n    t = a;\n    a = b;\n    b = t;\n    cout << a << \" \" << b << \" \" << t;\n    return 0;\n}"
         },
         {
           "id": "c2-6",
           "type": "output",
-          "title": "读程序：表达式",
+          "title": "读程序：一步步算",
           "points": 10,
-          "desc": "写出程序的运行结果（两个数之间有一个空格）。",
-          "snippet": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int a = 3, b = 5;\n    cout << a + b << \" \" << a * b;\n    return 0;\n}"
+          "desc": "写出下面程序的运行结果（两个数之间有一个空格）。",
+          "snippet": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int a = 4;\n    a = a * 3;\n    int b = a - 5;\n    a = b + a;\n    cout << a << \" \" << b;\n    return 0;\n}"
         },
         {
           "id": "c2-7",
           "type": "code",
           "title": "A + B 问题",
           "points": 20,
-          "desc": "输入两个整数 a、b（-1000 ≤ a,b ≤ 1000），输出它们的和。这是竞赛最经典的入门题。",
+          "desc": "输入两个整数 a 和 b，输出它们的和。\n输入格式：一行，两个整数 a、b，用空格隔开，-1000 ≤ a, b ≤ 1000。\n输出格式：一个整数，表示 a+b。",
           "snippet": "输入：3 5\n输出：8",
-          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int a, b;\n    cin >> a >> b;\n    // 输出 a+b\n\n    return 0;\n}",
+          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int a, b;\n    cin >> a >> b;\n    // 输出 a + b\n\n    return 0;\n}",
           "tests": [
             {
               "in": "3 5\n"
@@ -284,80 +292,29 @@ window.OJ_DATA = {
             },
             {
               "in": "100 250\n"
+            },
+            {
+              "in": "1000 1000\n"
+            },
+            {
+              "in": "-1000 -1000\n"
+            },
+            {
+              "in": "  7   8  \n"
+            },
+            {
+              "in": "12\n-30\n"
             }
           ]
         },
         {
           "id": "c2-8",
           "type": "code",
-          "title": "两倍的数",
+          "title": "长方形的周长和面积",
           "points": 20,
-          "desc": "输入一个整数 x（-1000 ≤ x ≤ 1000），输出它的 2 倍。",
-          "snippet": "输入：7\n输出：14",
-          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int x;\n    cin >> x;\n    // 输出 x 的 2 倍\n\n    return 0;\n}",
-          "tests": [
-            {
-              "in": "7\n"
-            },
-            {
-              "in": "0\n"
-            },
-            {
-              "in": "-3\n"
-            },
-            {
-              "in": "1000\n"
-            }
-          ]
-        },
-        {
-          "id": "c2-9",
-          "type": "code",
-          "title": "三个数的和",
-          "points": 20,
-          "desc": "输入三个整数 a、b、c，输出它们的和。",
-          "snippet": "输入：1 2 3\n输出：6",
-          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int a, b, c;\n    cin >> a >> b >> c;\n    // 输出三个数的和\n\n    return 0;\n}",
-          "tests": [
-            {
-              "in": "1 2 3\n"
-            },
-            {
-              "in": "10 20 30\n"
-            },
-            {
-              "in": "-1 5 -2\n"
-            }
-          ]
-        },
-        {
-          "id": "c2-10",
-          "type": "code",
-          "title": "交换输出",
-          "points": 20,
-          "desc": "输入两个整数 a、b，先输出 b，再输出 a，两个数之间用一个空格隔开。",
-          "snippet": "输入：3 8\n输出：8 3",
-          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int a, b;\n    cin >> a >> b;\n    // 先输出 b，再输出 a\n\n    return 0;\n}",
-          "tests": [
-            {
-              "in": "3 8\n"
-            },
-            {
-              "in": "0 5\n"
-            },
-            {
-              "in": "-2 -1\n"
-            }
-          ]
-        },
-        {
-          "id": "c2-11",
-          "type": "code",
-          "title": "长方形周长",
-          "points": 20,
-          "desc": "输入长方形的长 a 和宽 b（都是整数），输出它的周长。",
-          "snippet": "输入：3 5\n输出：16",
-          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int a, b;\n    cin >> a >> b;\n    // 周长 = (长 + 宽) × 2\n\n    return 0;\n}",
+          "desc": "输入长方形的长 a 和宽 b，输出它的周长和面积。\n输入格式：一行，两个整数 a、b（1 ≤ a, b ≤ 10000）。\n输出格式：两行，第一行是周长 (a+b)×2，第二行是面积 a×b。",
+          "snippet": "输入：3 5\n输出：16\n24",
+          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int a, b;\n    cin >> a >> b;\n    // 第一行输出周长，第二行输出面积\n\n    return 0;\n}",
           "tests": [
             {
               "in": "3 5\n"
@@ -367,27 +324,111 @@ window.OJ_DATA = {
             },
             {
               "in": "10 20\n"
+            },
+            {
+              "in": "100 100\n"
+            },
+            {
+              "in": "999 1000\n"
+            },
+            {
+              "in": "10000 10000\n"
+            },
+            {
+              "in": "1 10000\n"
             }
           ]
         },
         {
-          "id": "c2-a1",
+          "id": "c2-9",
           "type": "code",
-          "adv": true,
-          "title": "鸡兔同笼（趣味）",
-          "points": 30,
-          "desc": "输入总头数 h 和总脚数 f，输出兔子的只数和鸡的只数（空格隔开）。保证有解。",
-          "snippet": "输入：35 94\n输出：12 23",
-          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int h, f;\n    cin >> h >> f;\n    // 兔 4 脚、鸡 2 脚；先算兔，再用总头数减出鸡\n\n    return 0;\n}",
+          "title": "买文具",
+          "points": 20,
+          "desc": "笔记本每本 4 元，笔每支 3 元。小明买了 n 本笔记本和 m 支笔，付了一张 50 元纸币。请输出应付的金额和应找回的金额。\n输入格式：一行，两个整数 n、m（0 ≤ n, m ≤ 5）。\n输出格式：两行，第一行应付金额，第二行找零。",
+          "snippet": "输入：3 2\n输出：18\n32",
+          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int n, m;\n    cin >> n >> m;\n    // 先算总价，再算找零\n\n    return 0;\n}",
           "tests": [
             {
-              "in": "35 94\n"
+              "in": "3 2\n"
             },
             {
-              "in": "10 32\n"
+              "in": "0 0\n"
             },
             {
-              "in": "1 4\n"
+              "in": "5 5\n"
+            },
+            {
+              "in": "1 0\n"
+            },
+            {
+              "in": "0 1\n"
+            },
+            {
+              "in": "4 3\n"
+            },
+            {
+              "in": "0 5\n"
+            }
+          ]
+        },
+        {
+          "id": "c2-10",
+          "type": "code",
+          "title": "一共多少分钟",
+          "points": 20,
+          "desc": "输入小时数 h 和分钟数 m，输出一共是多少分钟。\n输入格式：一行，两个整数 h、m（0 ≤ h ≤ 24，0 ≤ m ≤ 59）。\n输出格式：一个整数，表示总分钟数。",
+          "snippet": "输入：2 30\n输出：150",
+          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int h, m;\n    cin >> h >> m;\n    // 1 小时 = 60 分钟\n\n    return 0;\n}",
+          "tests": [
+            {
+              "in": "2 30\n"
+            },
+            {
+              "in": "0 45\n"
+            },
+            {
+              "in": "10 0\n"
+            },
+            {
+              "in": "24 59\n"
+            },
+            {
+              "in": "1 1\n"
+            },
+            {
+              "in": "0 0\n"
+            },
+            {
+              "in": "5 59\n"
+            }
+          ]
+        },
+        {
+          "id": "c2-11",
+          "type": "code",
+          "title": "找错：输入输出方向",
+          "points": 20,
+          "desc": "下面的程序想读入两个整数 a、b，并输出 a + b，但程序里有几处错误。请找出并改正，然后提交。\n输入格式：一行，两个整数 a、b，-1000 ≤ a, b ≤ 1000。\n输出格式：一个整数，表示 a+b。",
+          "snippet": "输入：3 5\n输出：8",
+          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int a, b;\n    cin << a << b;\n    cout >> a + b >> endl\n    return 0;\n}",
+          "tests": [
+            {
+              "in": "3 5\n"
+            },
+            {
+              "in": "0 0\n"
+            },
+            {
+              "in": "-4 9\n"
+            },
+            {
+              "in": "100 -100\n"
+            },
+            {
+              "in": "123 456\n"
+            },
+            {
+              "in": "1000 -999\n"
             }
           ]
         },
@@ -396,7 +437,7 @@ window.OJ_DATA = {
           "type": "code",
           "title": "大数读出来（long long）",
           "points": 20,
-          "desc": "int 最大约 21 亿，装不下更大的整数。输入一个可能很大的整数 n（最大到 9×10¹⁸），原样输出它。提示：把变量声明为 long long。",
+          "desc": "int 能存的最大整数约为 21 亿（2147483647），再大的数就装不下了。输入一个整数 n（9×10¹⁸ 以内），请原样输出它。\n输入格式：一行，一个整数 n，可能是很大的正数，也可能是绝对值很大的负数。\n输出格式：一个整数 n。\n提示：把变量声明为 long long。",
           "snippet": "输入：10000000000\n输出：10000000000",
           "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    long long n;\n    cin >> n;\n    // 原样输出 n\n\n    return 0;\n}",
           "tests": [
@@ -411,15 +452,24 @@ window.OJ_DATA = {
             },
             {
               "in": "-9223372036854775807\n"
+            },
+            {
+              "in": "2147483648\n"
+            },
+            {
+              "in": "0\n"
+            },
+            {
+              "in": "9000000000000000000\n"
             }
           ]
         },
         {
           "id": "c2-13",
           "type": "code",
-          "title": "大数相乘（CSP-J 真题考点）",
+          "title": "大数相乘",
           "points": 20,
-          "desc": "输入两个整数 a、b（都在 10⁹ 以内），输出它们的乘积。注意：a*b 的结果会超过 int 范围，两个乘数都要先声明为 long long。这是 CSP-J 复赛的高频考点。",
+          "desc": "输入两个整数 a、b（|a|, |b| ≤ 10⁹），输出 a × b。\n注意：10⁹ × 10⁹ = 10¹⁸，结果超过了 int 的范围，a、b 都要声明为 long long。\n输入格式：一行，两个整数 a、b。\n输出格式：一个整数，表示 a × b。",
           "snippet": "输入：100000 100000\n输出：10000000000",
           "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    long long a, b;\n    cin >> a >> b;\n    // 输出 a * b\n\n    return 0;\n}",
           "tests": [
@@ -434,6 +484,48 @@ window.OJ_DATA = {
             },
             {
               "in": "-100000 100000\n"
+            },
+            {
+              "in": "-1000000000 -1000000000\n"
+            },
+            {
+              "in": "0 1000000000\n"
+            },
+            {
+              "in": "999999999 999999999\n"
+            }
+          ]
+        },
+        {
+          "id": "c2-a1",
+          "type": "code",
+          "adv": true,
+          "title": "鸡兔同笼",
+          "points": 30,
+          "desc": "笼子里有若干只鸡和兔，一共 h 个头、f 只脚。输入 h 和 f，输出兔子的只数和鸡的只数，中间用空格隔开。保证输入有解。\n输入格式：一行，两个整数 h、f（1 ≤ h ≤ 10000）。\n输出格式：两个整数，依次是兔子的只数、鸡的只数。",
+          "snippet": "输入：35 94\n输出：12 23",
+          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int h, f;\n    cin >> h >> f;\n    // 兔 4 只脚、鸡 2 只脚；先算兔，再用总头数减出鸡\n\n    return 0;\n}",
+          "tests": [
+            {
+              "in": "35 94\n"
+            },
+            {
+              "in": "10 32\n"
+            },
+            {
+              "in": "1 4\n"
+            },
+            {
+              "in": "5 10\n"
+            },
+            {
+              "in": "100 240\n"
+            },
+            {
+              "in": "10000 20000\n"
+            },
+            {
+              "in": "1 2\n"
             }
           ]
         },
@@ -441,20 +533,32 @@ window.OJ_DATA = {
           "id": "c2-a2",
           "type": "code",
           "adv": true,
-          "title": "找零钱",
+          "title": "和差问题",
           "points": 30,
-          "desc": "小明付了 p 元，商品价格 n 元，输出应找回多少钱。输入两个数 p 和 n（p ≥ n）。",
-          "snippet": "输入：100 37\n输出：63",
-          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int p, n;\n    cin >> p >> n;\n    // 找零 = 付款 - 价格\n\n    return 0;\n}",
+          "desc": "已知两个整数的和是 s，差是 d（大数减小数）。求这两个数，先输出较大的数，再输出较小的数，中间用空格隔开。\n输入格式：一行，两个整数 s、d（0 ≤ d ≤ s ≤ 100000），保证算出来是整数。\n输出格式：两个整数，依次是较大的数、较小的数。",
+          "snippet": "输入：20 4\n输出：12 8",
+          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int s, d;\n    cin >> s >> d;\n    // 大数 = (和 + 差) / 2，小数 = (和 - 差) / 2\n\n    return 0;\n}",
           "tests": [
             {
-              "in": "100 37\n"
+              "in": "20 4\n"
             },
             {
-              "in": "50 50\n"
+              "in": "100 0\n"
             },
             {
-              "in": "20 5\n"
+              "in": "7 1\n"
+            },
+            {
+              "in": "15 9\n"
+            },
+            {
+              "in": "0 0\n"
+            },
+            {
+              "in": "1000 200\n"
+            },
+            {
+              "in": "100000 100000\n"
             }
           ]
         },
@@ -462,20 +566,32 @@ window.OJ_DATA = {
           "id": "c2-a3",
           "type": "code",
           "adv": true,
-          "title": "三科平均分",
+          "title": "三位数的数字和",
           "points": 30,
-          "desc": "输入语文、数学、英语三科成绩（整数），输出它们的平均分（只取整数部分，丢弃余数）。",
-          "snippet": "输入：90 80 100\n输出：90",
-          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int a, b, c;\n    cin >> a >> b >> c;\n    // 先求和再除以 3；int 相除会丢掉小数\n\n    return 0;\n}",
+          "desc": "输入一个三位正整数 n，输出它的百位、十位、个位数字之和。\n输入格式：一行，一个三位整数 n（100 ≤ n ≤ 999）。\n输出格式：一个整数，表示各位数字之和。\n提示：`/` 是整除，`%` 是取余数。例如 385 / 10 = 38，385 % 10 = 5。",
+          "snippet": "输入：385\n输出：16",
+          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int n;\n    cin >> n;\n    // 分别取出百位、十位、个位\n\n    return 0;\n}",
           "tests": [
             {
-              "in": "90 80 100\n"
+              "in": "385\n"
             },
             {
-              "in": "89 78 92\n"
+              "in": "100\n"
             },
             {
-              "in": "100 100 99\n"
+              "in": "999\n"
+            },
+            {
+              "in": "123\n"
+            },
+            {
+              "in": "909\n"
+            },
+            {
+              "in": "250\n"
+            },
+            {
+              "in": "707\n"
             }
           ]
         },
@@ -483,20 +599,35 @@ window.OJ_DATA = {
           "id": "c2-a4",
           "type": "code",
           "adv": true,
-          "title": "分钟数是几",
+          "title": "秒数换算",
           "points": 30,
-          "desc": "输入小时 h 和分钟 m，输出一共是多少分钟。",
-          "snippet": "输入：2 30\n输出：150",
-          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int h, m;\n    cin >> h >> m;\n    // 1 小时 = 60 分钟\n\n    return 0;\n}",
+          "desc": "输入一个整数 s，表示一共过去了多少秒。把它换算成“小时 分钟 秒”输出，三个数用空格隔开。\n输入格式：一行，一个整数 s（0 ≤ s < 86400）。\n输出格式：三个整数 h、m、sec，依次表示小时、分钟、秒。\n提示：1 小时 = 3600 秒，1 分钟 = 60 秒，用 `/` 和 `%` 计算。",
+          "snippet": "输入：3725\n输出：1 2 5",
+          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int s;\n    cin >> s;\n    // 先算小时，剩下的秒再分给分钟和秒\n\n    return 0;\n}",
           "tests": [
             {
-              "in": "2 30\n"
+              "in": "3725\n"
             },
             {
-              "in": "0 45\n"
+              "in": "0\n"
             },
             {
-              "in": "10 0\n"
+              "in": "59\n"
+            },
+            {
+              "in": "60\n"
+            },
+            {
+              "in": "3599\n"
+            },
+            {
+              "in": "3600\n"
+            },
+            {
+              "in": "86399\n"
+            },
+            {
+              "in": "7325\n"
             }
           ]
         },
@@ -504,23 +635,32 @@ window.OJ_DATA = {
           "id": "c2-a5",
           "type": "code",
           "adv": true,
-          "title": "奇数还是偶数",
+          "title": "年龄问题",
           "points": 30,
-          "desc": "输入一个整数 n。如果 n 是偶数输出 even，是奇数输出 odd。提示：用 n % 2 判断余数。",
-          "snippet": "输入：7\n输出：odd",
-          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int n;\n    cin >> n;\n    // n % 2 == 0 表示偶数；用 if 分支输出\n\n    return 0;\n}",
+          "desc": "今年小明 a 岁，爸爸 b 岁。请问多少年后，爸爸的年龄正好是小明的 2 倍？\n输入格式：一行，两个整数 a、b（1 ≤ a ≤ 100，2a ≤ b ≤ 1000），保证答案是整数。\n输出格式：一个整数，表示年数（今年正好是 2 倍时输出 0）。",
+          "snippet": "输入：10 32\n输出：12",
+          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int a, b;\n    cin >> a >> b;\n    // 过 x 年后：b + x = 2 * (a + x)，先解出 x 的表达式\n\n    return 0;\n}",
           "tests": [
             {
-              "in": "7\n"
+              "in": "10 32\n"
             },
             {
-              "in": "8\n"
+              "in": "5 10\n"
             },
             {
-              "in": "0\n"
+              "in": "1 10\n"
             },
             {
-              "in": "-3\n"
+              "in": "20 50\n"
+            },
+            {
+              "in": "100 250\n"
+            },
+            {
+              "in": "7 16\n"
+            },
+            {
+              "in": "12 24\n"
             }
           ]
         }
