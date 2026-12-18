@@ -411,8 +411,9 @@
       res.details.forEach(function (d) {
         html += '<div class="test-item ' + (d.pass ? 'pass' : 'fail') + '" data-act="toggle-test" data-i="' + d.index + '">' +
           '<span class="ti-dot"></span><span>#' + d.index + '</span><span class="ti-status">' + d.status + '</span>' +
-          (d.error ? '<span class="ti-err">' + esc(d.error) + '</span>' : '') + '<span class="ti-more">详情</span></div>' +
+          (d.error ? '<span class="ti-err" title="' + esc(d.error) + '">' + esc(d.error) + '</span>' : '') + '<span class="ti-more">详情</span></div>' +
           '<div class="test-detail" id="td-' + d.index + '" hidden>' +
+          (d.error ? '<div class="td-err"><b>错误信息</b><pre>' + esc(d.error) + '</pre></div>' : '') +
           (d.input ? '<div><b>输入</b><pre>' + esc(d.input) + '</pre></div>' : '') +
           (Store.settings.showExpected ? '<div><b>期望输出</b><pre>' + esc(d.expected) + '</pre></div>' : '') +
           '<div><b>你的输出</b><pre>' + esc(d.actual || '（无输出）') + '</pre></div></div>';

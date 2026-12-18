@@ -205,6 +205,7 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
 .ti-more{margin-left:auto;color:var(--muted)}
 .test-detail{background:var(--soft);padding:10px 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;font-size:12px}
 .test-detail b{display:block;color:var(--muted);margin-bottom:3px;font-weight:500}
+.test-detail .td-err{grid-column:1/-1}
 .test-detail pre{background:var(--bg);border:1px solid var(--line);border-radius:2px;padding:7px 9px;margin:0;font-family:Consolas,monospace;white-space:pre-wrap;word-break:break-all;max-height:130px;overflow:auto}
 .expected-line{margin-top:10px;font-size:12.5px}
 .expected-line pre{margin:6px 0 0;padding:8px 10px;background:var(--soft);border:1px solid var(--line);border-radius:2px;font-family:Consolas,"Cascadia Code",monospace;font-size:12.5px;line-height:1.7;color:var(--ink);white-space:pre-wrap;overflow-x:auto}

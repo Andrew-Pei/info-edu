@@ -21,9 +21,21 @@
   /* 万能头兼容：课件统一用 #include <bits/stdc++.h>，浏览器解释器不认识它。
    * 提交前把它展开成解释器支持的头文件集合，学生照课件抄写即可正常运行。 */
   var UNIVERSAL_HEADER = '#include <iostream>\n#include <iomanip>\n#include <cstdio>\n#include <cmath>\n#include <cstring>\n#include <cstdlib>\n';
+  var UNIVERSAL_HEADER_RE = /^[ \t]*#include\s*[<"]bits\/stdc\+\+\.h[>"][ \t]*$/i;
+  /* 展开万能头的同时记下「展开后第几行对应原文第几行」，报错时才能把行号还原给学生。 */
+  function expandWithMap(code) {
+    var lines = String(code == null ? '' : code).replace(/\r\n?/g, '\n').split('\n');
+    var header = UNIVERSAL_HEADER.replace(/\n$/, '').split('\n');
+    var out = [], lineMap = [];
+    for (var i = 0; i < lines.length; i++) {
+      if (UNIVERSAL_HEADER_RE.test(lines[i])) {
+        for (var k = 0; k < header.length; k++) { out.push(header[k]); lineMap.push(i + 1); }
+      } else { out.push(lines[i]); lineMap.push(i + 1); }
+    }
+    return { code: out.join('\n'), lines: lines, lineMap: lineMap };
+  }
   function expandUniversalHeader(code) {
-    return String(code == null ? '' : code)
-      .replace(/^[ \t]*#include\s*[<"]bits\/stdc\+\+\.h[>"][ \t]*\r?\n?/gmi, UNIVERSAL_HEADER);
+    return expandWithMap(code).code;
   }
 
   /* 输出比对：默认逐行、逐词；数字按数值比较，允许 1e-6 误差。
@@ -63,6 +75,27 @@
     return lines.slice(0, 4).join(' / ').slice(0, 300);
   }
 
+  /* JSCPP 的解析报错对初学者没有用：万能头展开后行号整体错位，打印的片段还从 token 中间截断
+   * （例如把 Return 0 的错误报成 "line 10: << endl"）。这里把行号映射回学生原文，直接说明第几行、原句是什么。 */
+  function explainCompileError(err, originalCode) {
+    var s = String(err || '');
+    var m = /Parsing Failure:?\s*\n?\s*line\s+(\d+)\s*\(column\s+\d+\)/i.exec(s);
+    if (m && originalCode != null) {
+      var exp = expandWithMap(originalCode);
+      var origLine = exp.lineMap[Number(m[1]) - 1];
+      if (origLine && !UNIVERSAL_HEADER_RE.test(exp.lines[origLine - 1] || '')) {
+        var snippet = (exp.lines[origLine - 1] || '').trim();
+        if (snippet.length > 48) snippet = snippet.slice(0, 45) + '...';
+        return '第 ' + origLine + ' 行语法错误：' + snippet +
+          '（检查这一行和上一行：分号、括号、关键字大小写、中文标点）';
+      }
+      return '语法错误：检查 #include 和 main() 的写法，注意分号、括号和大小写';
+    }
+    if (/cannot find library/i.test(s)) return '编译错误：不支持的 #include，初学统一写 #include <bits/stdc++.h>';
+    if (/method main is not defined/i.test(s)) return '编译错误：找不到 main 函数，检查 int main() 是否写对';
+    return cleanError(s);
+  }
+
   function spawnWorker() {
     if (workerBroken || typeof Worker === 'undefined') return null;
     try {
@@ -73,7 +106,7 @@
         if (!p) return;
         delete pending[d.id];
         clearTimeout(p.timer);
-        p.resolve(d.ok ? { status: 'OK', output: d.out } : { status: classify(d.err), output: '', error: cleanError(d.err) });
+        p.resolve(d.ok ? { status: 'OK', output: d.out } : { status: classify(d.err), output: '', error: explainCompileError(d.err, p.original) });
       };
       worker.onerror = function () {
         // 本地 file:// 打开时 Worker 常被浏览器拒绝，降级到主线程同步判题
@@ -82,7 +115,7 @@
         worker = null;
         Object.keys(pending).forEach(function (k) {
           var p = pending[k]; delete pending[k]; clearTimeout(p.timer);
-          runLocal(p.code, p.input, p.timeout).then(p.resolve);
+          runLocal(p.code, p.input, p.timeout, p.original).then(p.resolve);
         });
       };
       return worker;
@@ -90,7 +123,7 @@
   }
 
   /* 主线程降级：本地 file:// 打开时 Worker 不可用 */
-  function runLocal(code, input, timeout) {
+  function runLocal(code, input, timeout, original) {
     return new Promise(function (resolve) {
       setTimeout(function () {
         var out = [];
@@ -102,17 +135,18 @@
           });
           resolve({ status: 'OK', output: out.join('') });
         } catch (err) {
-          resolve({ status: classify(err.message), output: '', error: cleanError(err.message) });
+          resolve({ status: classify(err.message), output: '', error: explainCompileError(err.message, original) });
         }
       }, 10);
     });
   }
 
   function runCode(code, input, timeout) {
+    var original = code;
     code = expandUniversalHeader(code);
     var t = timeout || 1500;
     var w = worker || spawnWorker();
-    if (!w) return runLocal(code, input, t);
+    if (!w) return runLocal(code, input, t, original);
     return new Promise(function (resolve) {
       var id = ++seq;
       var timer = setTimeout(function () {
@@ -123,12 +157,12 @@
         try { worker.terminate(); } catch (e) {}
         worker = null;
       }, t + 1200);
-      pending[id] = { resolve: resolve, timer: timer, code: code, input: input || '', timeout: t };
+      pending[id] = { resolve: resolve, timer: timer, code: code, original: original, input: input || '', timeout: t };
       try { w.postMessage({ id: id, code: code, input: input || '', timeout: t }); }
       catch (e) {
         delete pending[id]; clearTimeout(timer);
         workerBroken = true; worker = null;
-        runLocal(code, input, t).then(resolve);
+        runLocal(code, input, t, original).then(resolve);
       }
     });
   }
