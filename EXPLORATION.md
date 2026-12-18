@@ -17,7 +17,7 @@ andrew-pei.github.io/info-edu/   ← 根目录 index.html 导航页（7 张卡�
 ├── cpp-oj/                C++ 在线评测（118 题 / 2340 分）
 ├── python-learning/       Python 自学站点（8 页）
 ├── typing-speed-test/     打字速度测试（单文件 React）
-└── info-olympiad/      信息竞赛入门
+└── olympiad/      信息竞赛入门
     ├── ppt/               课件（2 课）
     └── oj/                配套 OJ（24 题 / 380 分，BigInt 内核支持 64 位 long long）
 ```
@@ -26,7 +26,7 @@ andrew-pei.github.io/info-edu/   ← 根目录 index.html 导航页（7 张卡�
 - 每个子目录原是一个独立仓库，合并时保持内部结构与相对路径不变，可单独双击 `index.html` 离线使用。
 - 唯一外部服务：Supabase（仅成绩同步，可选）；唯一 CDN 依赖：`typing-speed-test`。
 
-## 2. 课件模块（python-ppt / cpp-ppt / info-olympiad/ppt）
+## 2. 课件模块（python-ppt / cpp-ppt / olympiad/ppt）
 
 三套课件**共用完全相同**的 `assets/presentation-enhancements.js`（MD5 一致），是同一框架的三份内容实例。
 
@@ -37,11 +37,11 @@ andrew-pei.github.io/info-edu/   ← 根目录 index.html 导航页（7 张卡�
 - 可靠性处理：剪贴板 API 不可用时降级 `execCommand('copy')`；选中文本时不翻页；`MutationObserver` 同步无障碍属性与页面-step。
 - cpp-ppt 独有 `assets/img/` 课堂插图（16 张 PNG），`has-figure` 类触发两栏版式。
 
-**课程结构**：均为 16 周（Python/C++），第 8、16 周为测评；info-olympiad 目前 2 课，定位“聚焦、友好、不劝退”，代码统一用万能头 `#include <bits/stdc++.h>`。
+**课程结构**：均为 16 周（Python/C++），第 8、16 周为测评；olympiad 目前 2 课，定位“聚焦、友好、不劝退”，代码统一用万能头 `#include <bits/stdc++.h>`。
 
 ## 3. 在线评测 OJ（三套同源框架）
 
-| | python-oj | cpp-oj | info-olympiad/oj |
+| | python-oj | cpp-oj | olympiad/oj |
 |---|---|---|---|
 | 判题引擎 | Skulpt（Python 解释器） | JSCPP 2.0.9（C++ 解释器） | JSCPP 2.0.9 |
 | 题库 | 128 题 / 2160 分 | 118 题 / 2340 分 | 24 题 / 380 分 |
@@ -55,13 +55,13 @@ andrew-pei.github.io/info-edu/   ← 根目录 index.html 导航页（7 张卡�
 2. 状态分类 AC / WA / CE / TLE / RE；语法错误提前中断，剩余测试点补记同状态；按通过比例给分。
 3. Worker 超时强制终止防死循环；`file://` 下 Worker 被拒时降级主线程执行。
 4. 客观题（选择/判断/读程序/填空）直接比对 `OJAnswers`。
-5. info-olympiad 版额外做**万能头展开**：提交里的 `<bits/stdc++.h>` 判题前替换为解释器认识的头文件。
+5. olympiad 版额外做**万能头展开**：提交里的 `<bits/stdc++.h>` 判题前替换为解释器认识的头文件。
 
 **构建流程**：教师编辑 `tools/bank.source.js`（+ `adv.extra.js`/`weeks/wNN.js`）→ `node tools/build.js` → 用与网站**同一个解释器**实跑标准答案生成测试点期望输出、校验读程序题答案 → 生成 `js/data.js`（题干，已剥离答案）、`js/answers.js`（答案 Base64 打包）、`tools/answer-key.md`。有任何不一致直接报错退出。
 
 **成绩与云端**
 - 本机 `localStorage` 存成绩；Supabase 表 `oj_submissions` 以流水方式追加，每次提交一行，前端按“姓名+班级+题目 ID”取最高分。
-- python-oj / cpp-oj 共用同一 Supabase 项目（`xpnhjoktlkhonqvxpxmw.supabase.co`），独立表、互不串成绩；info-olympiad 已接入 Supabase（共用项目/表，题目 id 用 c 前缀隔离）。
+- python-oj / cpp-oj 共用同一 Supabase 项目（`xpnhjoktlkhonqvxpxmw.supabase.co`），独立表、互不串成绩；olympiad 已接入 Supabase（共用项目/表，题目 id 用 c 前缀隔离）。
 - 断网先入本机待传队列，联网补传；云端读失败重试 3 次；教师端全量拉取按 1000 行分页。
 - CSV 导出/多文件合并通道，适配机房还原卡场景；历史班级键做兼容归一化。
 
