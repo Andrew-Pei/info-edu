@@ -59,17 +59,29 @@
 
 <section class="slide"><div class="kicker">本节目标</div><h2>这节课学什么</h2><ul class="points"><li>怎么声明变量，变量在电脑里是什么样子</li><li>变量有什么用处，为什么要先声明</li><li>用 <code>cin</code> 读入数据，用 <code>cout</code> 输出结果</li><li>用上面这些写出竞赛入门题 <b>A+B</b></li></ul></section>
 
-<section class="slide has-figure"><div class="kicker">变量</div><h2>变量是内存里带名字的盒子</h2><ul class="points"><li>变量就是内存里一块<b>有名字的空间</b>，用来存数据</li><li>写 <code>int a;</code>，就是向电脑申请一块存整数的空间，取名叫 a</li><li>用 <code>a = 5;</code> 把 5 存进去</li><li>同一个变量，随时可以换成新的值</li></ul><figure class="figure"><img src="../assets/img/w02-box.png" alt="变量是贴了名字的盒子" decoding="async"><figcaption>变量 = 贴了名字、装着数据的内存盒子</figcaption></figure></section>
+<section class="slide has-figure"><div class="kicker">变量</div><h2>变量是内存里带名字的盒子</h2><ul class="points"><li>变量就是内存里一块<b>有名字的空间</b>，用来存数据</li><li>写 <code>int a;</code>，就是向电脑申请一块存整数的空间并取名叫 a，<b>刚声明时里面还没有值</b>，不会自动变成 0</li><li>用 <code>a = 5;</code> 把值存进去，赋过值以后才能拿来计算</li><li>同一个变量，随时可以换成新的值</li></ul><figure class="figure"><img src="../assets/img/w02-box.png" alt="变量是贴了名字的盒子" decoding="async"><figcaption>变量 = 贴了名字、装着数据的内存盒子</figcaption></figure></section>
 
-<section class="slide"><div class="kicker">变量</div><h2>为什么要声明变量</h2><ul class="points"><li><b>给数据起名字</b>：有了名字，后面才能反复用它来算</li><li><b>先声明，再使用</b>：电脑要先知道有这块空间，才能往里存东西</li><li><b>类型决定能存什么</b>：<code>int</code> 存整数，<code>double</code> 存小数</li><li>没声明就直接用，编译会报错</li></ul><pre>int a;        // 声明：申请一个叫 a 的整数变量
+<section class="slide"><div class="kicker">变量</div><h2>为什么要声明变量</h2><ul class="points"><li><b>给数据起名字</b>：有了名字，后面才能反复用它来算</li><li><b>先声明，再使用</b>：电脑要先知道有这块空间，才能往里存东西</li><li><b>类型决定能存什么</b>：<code>int</code> 存整数，<code>double</code> 存小数，<code>long long</code> 存更大的整数</li><li>没声明就直接用，编译会报错</li></ul><pre>int a;        // 声明：申请一个叫 a 的整数变量
 a = 5;        // 赋值：把 5 存进去
 cout &lt;&lt; a;   // 使用：把 a 里的值输出</pre></section>
 
-<section class="slide"><div class="kicker">变量</div><h2>赋值和起名的规矩</h2><ul class="points"><li><code>=</code> 是<b>赋值</b>：把右边的值存进左边的变量，不是数学里的"等于"</li><li>后赋的值会<b>覆盖</b>旧值：<code>a=5; a=10;</code> 执行完 a 是 10</li><li>名字只能用字母、数字、下划线，<b>不能以数字开头</b><small>也不能用 int、return 这类关键字</small></li><li>名字尽量一看就懂：<code>sum</code> 比 <code>a1</code> 清楚</li></ul><pre>int x = 5;
+<section class="slide"><div class="kicker">变量</div><h2>赋值和起名的规矩</h2><ul class="points"><li><code>=</code> 是<b>赋值</b>：先算右边，再把结果存进左边，不是数学里的"等于"<small><code>a = a + 2;</code> 也合法：把 a 原来的值加 2，再存回 a，相当于 a 自己加 2</small></li><li>后赋的值会<b>覆盖</b>旧值：<code>a=5; a=10;</code> 执行完 a 是 10</li><li>名字只能用字母、数字、下划线，<b>不能以数字开头</b><small>也不能用 int、return 这类关键字</small></li><li>名字尽量一看就懂：<code>sum</code> 比 <code>a1</code> 清楚</li></ul><pre>int x = 5;
 x = 10;         // 5 被换成了 10
 int y = x + 3;  // y 得到 13</pre></section>
 
-<section class="slide has-figure"><div class="kicker">输入输出</div><h2>cin：把数据读进变量</h2><ul class="points"><li><code>cin &gt;&gt; a;</code>：读一个数，存进变量 a</li><li>可以连着读多个：<code>cin &gt;&gt; a &gt;&gt; b;</code>，输入之间用空格或换行隔开</li><li>方向别记反：<b>输出用 &lt;&lt;，输入用 &gt;&gt;</b></li><li>评测时数据由评测机自动喂给程序，不用你在屏幕上敲<small>自己测试时，在运行窗口里输入数据再按回车</small></li></ul><figure class="figure"><img src="../assets/img/w02-io.png" alt="cout 输出、cin 输入" decoding="async"><figcaption>cout 往外送答案，cin 从外面收数据</figcaption></figure></section>
+<section class="slide has-figure"><div class="kicker">输入输出</div><h2>cin：把数据读进变量</h2><ul class="points"><li><code>cin &gt;&gt; a;</code>：读一个数，存进变量 a；后面只写变量名，不加引号</li><li>可以连着读多个：<code>cin &gt;&gt; a &gt;&gt; b;</code>，输入之间用空格或换行隔开</li><li>方向别记反：<b>输出用 &lt;&lt;，输入用 &gt;&gt;</b></li><li>评测时数据由评测机自动喂给程序，不用你在屏幕上敲<small>自己测试时，在运行窗口里输入数据再按回车</small></li></ul><figure class="figure"><img src="../assets/img/w02-io.png" alt="cout 输出、cin 输入" decoding="async"><figcaption>cout 往外送答案，cin 从外面收数据</figcaption></figure></section>
+
+<section class="slide"><div class="kicker">读程序</div><h2>跟着程序一步步算</h2><pre>int a = 2, b = 7, t;   // 当前值：a=2  b=7
+t = a;                 // t=2
+a = b;                 // a=7
+b = t;                 // b=2
+cout &lt;&lt; a &lt;&lt; " " &lt;&lt; b &lt;&lt; " " &lt;&lt; t;</pre><ul class="points" style="margin-top:.8rem"><li>每执行一句，就更新一次变量的值；下一句用的是<b>更新后</b>的值<small>拿草稿纸把 a、b、t 每一轮的值记下来，就不容易看乱</small></li><li>交换两个变量要借第三个变量中转：先存 a，再把 b 给 a，最后把 t 给 b<small>直接写 a = b; b = a; 不行，a 原来的值已经被盖掉了</small></li><li>t 只是中转用的，交换完它的值还在：上面程序输出 <code>7 2 2</code>，不是 <code>7 2</code></li></ul><div class="box"><span class="lb">读程序题的做法</span>从第一行开始一句一句往下推，把每个变量当时的值记在旁边，最后再看输出语句要输出哪些变量。</div></section>
+
+<section class="slide"><div class="kicker">计算与输出</div><h2>算式怎么写，多行怎么输出</h2><pre>int a, b;
+cin &gt;&gt; a &gt;&gt; b;          // 输入 4 6
+int c = (a + b) * 2;    // 先算括号：4+6=10，再乘 2，c=20
+cout &lt;&lt; c &lt;&lt; endl;      // 输出 20
+cout &lt;&lt; a * b &lt;&lt; endl;  // 输出 24</pre><ul class="points" style="margin-top:.8rem"><li>C++ 里乘号写 <code>*</code>，除号写 <code>/</code>，没有 × 和 ÷</li><li>先乘除、后加减，<b>括号最优先</b>：周长 <code>(a + b) * 2</code> 的括号不能省，省了就变成先算 <code>b * 2</code></li><li>中间结果可以先存进一个变量（像上面的 c），分两步算不容易写错<small>买文具那题可以先算总价 total，再输出 total 和 50 - total</small></li><li>要输出两行就写两条 <code>cout</code>，每条末尾加 <code>endl</code></li></ul></section>
 
 <section class="slide"><div class="kicker">第一道竞赛题</div><h2>A + B 问题</h2><ul class="points"><li>输入两个整数 a、b，输出它们的和。这是很多人做的第一道竞赛题</li><li>步骤固定：先<b>声明</b>变量，再用 <code>cin</code> 读入，最后用 <code>cout</code> 输出</li><li>输出<b>只留一个数字</b>和换行，不要打印"a+b="之类的提示</li></ul><pre>#include &lt;bits/stdc++.h&gt;
 using namespace std;
@@ -80,9 +92,15 @@ int main() {
     return 0;
 }</pre><div class="box gold"><span class="lb">上机</span>在配套 OJ 上提交 A+B，样例和隐藏测试点全部通过才算做出来。</div></section>
 
-<section class="slide"><div class="kicker">课堂练习</div><h2>上机题：从 A+B 到鸡兔同笼</h2><ul class="points"><li>先做基础题：A+B、输出两倍的数，熟悉"读入 → 计算 → 输出"</li><li>再做：交换两个数输出、求三个数的和</li><li>最后试鸡兔同笼：输入头和脚的总数，算出鸡和兔各几只</li></ul><div class="box"><span class="lb">判题标准</span>样例通过不代表做对了，要所有测试点都通过。多想一步：输入是 0 或负数时，程序还对不对？</div></section>
+<section class="slide"><div class="kicker">大数</div><h2>int 存不下的时候，用 long long</h2><ul class="points"><li><code>int</code> 一般只能存到约 <b>21 亿</b>（2147483647），再大就存不下了</li><li><code>long long</code> 能存到约 <b>9.2×10¹⁸</b>，写法只是把类型换掉：<code>long long a;</code><small>读入、输出、加减乘除的写法和 int 完全一样</small></li><li>两个大数相乘时，<b>参与相乘的两个变量都要是 long long</b><small>10 亿 × 10 亿 = 10¹⁸，已经超过 int；两个变量如果还是 int，会先按 int 算错，再存进 long long 也来不及</small></li></ul><pre>long long a, b;
+cin &gt;&gt; a &gt;&gt; b;
+cout &lt;&lt; a * b &lt;&lt; endl;</pre><div class="box gold"><span class="lb">看数据范围</span>做题前先看输入最大能到多少：接近或超过 21 亿，或者要算两个大数的乘积，就改用 long long。</div></section>
 
-<section class="slide"><div class="kicker">本课小结</div><h2>这节课要记住的</h2><ul class="points"><li>变量是内存里带名字的空间，先声明、再赋值、才能用</li><li>声明是为了给数据起名字、留位置，类型决定能存什么数据</li><li><code>cin &gt;&gt;</code> 读入，<code>cout &lt;&lt;</code> 输出，方向相反</li><li>A+B 的写法：声明 → 读入 → 计算 → 输出</li></ul><div class="box"><span class="lb">下节课</span>第 3 课《运算符与表达式》：加减乘除、整除和取余，以及竞赛里常用的枚举思路。课后作业：不看课件默写一遍 A+B，并在 OJ 上通过。</div></section>
+<section class="slide"><div class="kicker">进阶题</div><h2>整除和取余，先会用在题里</h2><ul class="points"><li>两个整数相除 <code>/</code>，结果只留整数部分；<code>%</code> 求余数<small>7 / 2 = 3，7 % 2 = 1；第 3 课会专门讲这两个运算</small></li><li><b>三位数的数字</b>：385 的百位 <code>385 / 100</code>、十位 <code>385 / 10 % 10</code>、个位 <code>385 % 10</code></li><li><b>秒数换算</b>：3725 秒 → 时 <code>3725 / 3600</code>、分 <code>3725 % 3600 / 60</code>、秒 <code>3725 % 60</code></li><li><b>鸡兔同笼</b>：假设全是鸡，兔 <code>(f - 2*h) / 2</code>，鸡 <code>h - 兔</code><small>题目要求先输出兔、再输出鸡</small></li><li><b>和差问题</b>：大数 <code>(s + d) / 2</code>，小数 <code>(s - d) / 2</code>；<b>年龄问题</b>：<code>b + x = 2 × (a + x)</code>，解得 <code>x = b - 2*a</code></li></ul><div class="box"><span class="lb">不用急着背公式</span>先把题目里的关系在草稿纸上写成一两个算式，再照着自己列的式子敲代码。</div></section>
+
+<section class="slide"><div class="kicker">课堂练习</div><h2>上机题：从 A+B 到鸡兔同笼</h2><ul class="points"><li>先做基础题：A+B、长方形的周长和面积、买文具、一共多少分钟，熟悉"读入 → 计算 → 输出"</li><li>再读程序、改错：交换变量、一步步算、找错：输入输出方向</li><li>然后挑战大数：大数读出来、大数相乘（用 long long）</li><li>最后试进阶题：鸡兔同笼、和差问题、三位数数字和、秒数换算、年龄问题</li></ul><div class="box"><span class="lb">判题标准</span>样例通过不代表做对了，要所有测试点都通过。多想一步：输入是 0 或负数时，程序还对不对？</div></section>
+
+<section class="slide"><div class="kicker">本课小结</div><h2>这节课要记住的</h2><ul class="points"><li>变量是内存里带名字的空间，先声明、再赋值、才能用；刚声明时里面还没有值</li><li>类型决定能存什么：<code>int</code> 存整数，<code>double</code> 存小数，更大的整数用 <code>long long</code></li><li><code>=</code> 先算右边再存回左边，<code>a = a + 2;</code> 就是让 a 自己加 2</li><li><code>cin &gt;&gt;</code> 读入，<code>cout &lt;&lt;</code> 输出，方向相反；算式里先乘除后加减，括号优先</li><li>A+B 的写法：声明 → 读入 → 计算 → 输出；读程序题就一行行跟着变量走</li></ul><div class="box"><span class="lb">下节课</span>第 3 课《运算符与表达式》：系统讲整除和取余、枚举思路，接上今天进阶题里的数字和、秒数换算。课后作业：不看课件默写一遍 A+B，并在 OJ 上通过。</div></section>
 
 <script>
   const slides=document.querySelectorAll('.slide'); let cur=0;
