@@ -69,13 +69,20 @@ using namespace std;
 int main() {
     cout &lt;&lt; "Hello, OI!" &lt;&lt; endl;
     return 0;
-}</pre><ul class="points" style="margin-top:.8rem"><li><code>#include &lt;bits/stdc++.h&gt;</code> 是万能头文件，暂时不用懂意思，先照抄<small>它相当于提前把常用的工具都搬进来</small></li><li><code>using namespace std;</code> 和 <code>int main()</code> 也是固定写法，每个程序都这样开头</li><li>程序从 <code>main()</code> 的一对花括号里开始，一行一行往下执行</li><li><code>cout &lt;&lt; "Hello, OI!" &lt;&lt; endl;</code>：把双引号里的内容打印到屏幕，<code>endl</code> 表示换行，句末要有分号</li><li><code>return 0;</code> 表示程序正常结束，先照着写</li></ul></section>
+}</pre><ul class="points" style="margin-top:.8rem"><li><code>#include &lt;bits/stdc++.h&gt;</code> 是万能头文件，暂时不用懂意思，先照抄<small>它相当于提前把常用的工具都搬进来</small></li><li><code>using namespace std;</code> 和 <code>int main()</code> 也是固定写法；程序从 <code>main</code> 开始执行，<code>main</code> 写在其他函数前面或后面都可以<small>初学阶段统一写在最前面</small></li><li>程序从 <code>main()</code> 的一对花括号里开始，一行一行往下执行</li><li><code>cout &lt;&lt; "Hello, OI!" &lt;&lt; endl;</code>：把双引号里的内容打印到屏幕，<code>endl</code> 表示换行，句末要有分号</li><li><code>return 0;</code> 表示程序正常结束，先照着写</li></ul></section>
 
 <section class="slide"><div class="kicker">代码框架</div><h2>框架不长，先照着抄几遍</h2><ul class="points"><li>开头两行、<code>int main()</code> 带一对花括号、结尾 <code>return 0;</code>，是固定套路</li><li>要让电脑做的事，写在 <code>main()</code> 的花括号里面</li><li>每条语句用分号 <code>;</code> 结尾，漏了编译会报错</li><li>引号、分号、尖括号都用<b>英文半角</b>，写成中文符号一定报错</li></ul><div class="box gold"><span class="lb">最容易错</span>敲代码前先看输入法是不是英文。编译报错时先查两处：引号是不是中文的，上一行末尾是不是漏了分号。</div></section>
 
-<section class="slide"><div class="kicker">课堂练习</div><h2>动手写三个程序</h2><ul class="points"><li><b>1.</b> 把示例程序敲进 Dev-C++，运行，屏幕上出现 <code>Hello, OI!</code></li><li><b>2.</b> 改引号里的内容：第一行输出你的名字，第二行输出一句你想说的话<small>写两条 cout，每条各占一行</small></li><li><b>3.</b> 只用 <code>cout</code>，输出下面这个三行的星号塔</li></ul><pre>*&#10;**&#10;***</pre><div class="box gold"><span class="lb">做完以后</span>打开配套 OJ，做第 1 课的题目。编程题提交后会逐个测试点给出结果，全部通过才算过。</div></section>
+<section class="slide"><div class="kicker">输出细节</div><h2>同一行、换行和空格，都要看清楚</h2><pre>cout &lt;&lt; "A" &lt;&lt; "B" &lt;&lt; endl;
+cout &lt;&lt; "C" &lt;&lt; endl &lt;&lt; "D" &lt;&lt; endl;
+cout &lt;&lt; "E ";
+cout &lt;&lt; "F";</pre><ul class="points" style="margin-top:.8rem"><li>同一行的几个 <code>cout</code> 是<b>接着输出</b>的，中间不会自动断开<small>第一行先输出 A 再输出 B，最后 endl 换行，屏幕上只有 AB 一行</small></li><li><code>endl</code> 写在哪里，就在哪里结束当前行；写在中间会把一句拆成两行<small>第二行先输出 C 换行，再输出 D 又换行</small></li><li>引号里的空格原样输出：<code>"E "</code> 末尾有一个空格，所以最后一行是 <code>E F</code></li><li>没加引号的算式<b>先算出结果</b>再输出：<code>cout &lt;&lt; 1 + 2 &lt;&lt; "3";</code> 显示 33<small>加引号的 "3" 是文字，不加引号的 1 + 2 是算式</small></li></ul><div class="box"><span class="lb">答题格式</span>读程序题按屏幕上的输出逐行写，一行输出占一行；引号里末尾的空格也要留着。</div></section>
 
-<section class="slide"><div class="kicker">本课小结</div><h2>下课之前，记住这几点</h2><ul class="points"><li>信息竞赛分初赛（选择题）和复赛（编程题），复赛要上机</li><li>每个 C++ 程序都用同一个框架，先照抄，再往 <code>main()</code> 里填内容</li><li><code>cout &lt;&lt; 内容 &lt;&lt; endl;</code> 输出一行；只输出答案，多一个字都算错</li></ul><div class="box"><span class="lb">下节课</span>第 2 课《变量与输入输出》：让程序读入数据，写出竞赛第一道经典题 A+B。课后作业：把框架默写一遍。</div></section>
+<section class="slide"><div class="kicker">易错点</div><h2>空格、引号和大小写</h2><ul class="points"><li><b>空格也是输出内容</b>：图形题里一个空格都不能少<small>4 行 4 列的空心方框，中间两行是“星号 + 两个空格 + 星号”；少打空格屏幕上看着差不多，评测照样判错</small></li><li>要输出双引号本身，在它前面加反斜杠 <code>\"</code><small><code>cout &lt;&lt; "He said \"Hi\"" &lt;&lt; endl;</code> 输出 <code>He said "Hi"</code></small></li><li>C++ <b>区分大小写</b>：<code>return</code> 写成 <code>Return</code>、<code>int</code> 写成 <code>Int</code>，编译都会报错</li><li>做图形题先数清楚：每行几个字符、开头几个空格，再照着敲</li></ul><div class="box gold"><span class="lb">对着样例检查</span>空格多的题，提交前把自己的输出和题目样例逐行对照，看星号有没有对齐。</div></section>
+
+<section class="slide"><div class="kicker">课堂练习</div><h2>动手写三个程序</h2><ul class="points"><li><b>1.</b> 把示例程序敲进 Dev-C++，运行，屏幕上出现 <code>Hello, OI!</code></li><li><b>2.</b> 改引号里的内容：第一行输出你的名字，第二行输出一句你想说的话<small>写两条 cout，每条各占一行</small></li><li><b>3.</b> 只用 <code>cout</code>，输出下面这个三行的星号塔</li></ul><pre>*&#10;**&#10;***</pre><div class="box gold"><span class="lb">做完以后</span>打开配套 OJ 做第 1 课：前 9 道必做，后面的 5 道进阶题（空心方框、等腰三角形、文字卡片边框、菱形、输出带引号的句子）学有余力再挑战。编程题提交后逐个测试点给结果，全部通过才算过。</div></section>
+
+<section class="slide"><div class="kicker">本课小结</div><h2>下课之前，记住这几点</h2><ul class="points"><li>信息竞赛分初赛（选择题）和复赛（编程题），复赛要上机</li><li>每个 C++ 程序都用同一个框架，先照抄，再往 <code>main()</code> 里填内容</li><li><code>cout &lt;&lt; 内容 &lt;&lt; endl;</code> 输出一行；只输出答案，多一个字都算错</li><li>同一行多个 <code>cout</code> 接着输出，<code>endl</code> 写在哪就在哪换行；空格和引号也要原样输出，C++ 区分大小写</li></ul><div class="box"><span class="lb">下节课</span>第 2 课《变量与输入输出》：让程序读入数据，写出竞赛第一道经典题 A+B。课后作业：把框架默写一遍。</div></section>
 
 <script>
   const slides=document.querySelectorAll('.slide'); let cur=0;
