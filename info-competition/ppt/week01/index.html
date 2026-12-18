@@ -3,41 +3,46 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>第1课 · 走进信息竞赛：第一个程序 · 初一信息竞赛</title>
+<title>第1课 · 走进信息竞赛 · 初一信息竞赛</title>
 <style>
   :root { --bg:#fff; --fg:#1a1a1a; --muted:#888; --accent:#2563eb; --line:#e5e5e5; --soft:#f7f7f8; }
   * { margin:0; padding:0; box-sizing:border-box; }
   html,body { height:100%; background:var(--bg); color:var(--fg); }
   body { font-family:-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif; overflow:hidden; }
-  .slide { position:absolute; inset:0; display:none; flex-direction:column; justify-content:center; padding:8vh 12vw; }
+  .slide { position:absolute; inset:0; display:none; flex-direction:column; justify-content:center; padding:6vh 10vw; }
   .slide.active { display:flex; }
   .slide > * { animation:fadein .35s ease both; }
   @keyframes fadein { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
-  .kicker { font-size:1rem; letter-spacing:.25em; color:var(--muted); text-transform:uppercase; margin-bottom:2.2rem; }
-  h1 { font-size:3.4rem; font-weight:700; line-height:1.25; }
-  h2 { font-size:2.4rem; font-weight:700; line-height:1.3; margin-bottom:2.4rem; }
+  .kicker { font-size:.95rem; letter-spacing:.25em; color:var(--muted); text-transform:uppercase; margin-bottom:1.4rem; }
+  h1 { font-size:3.1rem; font-weight:700; line-height:1.25; }
+  h2 { font-size:2.15rem; font-weight:700; line-height:1.3; margin-bottom:1.5rem; }
   h1 .a,h2 .a { color:var(--accent); }
   ul.points { list-style:none; }
-  ul.points li { font-size:1.35rem; line-height:1.7; margin-bottom:1.2rem; padding-left:1.8em; position:relative; }
-  ul.points li::before { content:""; position:absolute; left:0; top:.7em; width:.55em; height:.55em; background:var(--accent); border-radius:50%; }
+  ul.points li { font-size:1.18rem; line-height:1.6; margin-bottom:.85rem; padding-left:1.65em; position:relative; }
+  ul.points li::before { content:""; position:absolute; left:0; top:.6em; width:.5em; height:.5em; background:var(--accent); border-radius:50%; }
   ul.points li b { color:var(--accent); font-weight:600; }
-  .box { margin-top:2.4rem; padding:1.6rem 2rem; background:var(--soft); border-left:3px solid var(--accent); font-size:1.2rem; color:#444; line-height:1.8; max-width:44em; }
-  .box .lb { display:block; font-size:.85rem; letter-spacing:.2em; color:var(--accent); margin-bottom:.5rem; font-weight:600; }
-  pre { font-family:"JetBrains Mono","Cascadia Code",Consolas,monospace; background:var(--soft); border:1px solid var(--line); padding:1.2rem 1.5rem; line-height:1.75; font-size:1.05rem; border-radius:6px; white-space:pre-wrap; }
-  .codebox { position:relative; margin-top:1.8rem; max-width:44em; }
+  ul.points li small { display:block; font-size:.9rem; color:var(--muted); line-height:1.5; margin-top:.1rem; }
+  .box { margin-top:1.5rem; padding:1.1rem 1.5rem; background:var(--soft); border-left:3px solid var(--accent); font-size:1.05rem; color:#444; line-height:1.7; max-width:48em; }
+  .box .lb { display:block; font-size:.8rem; letter-spacing:.2em; color:var(--accent); margin-bottom:.35rem; font-weight:600; }
+  .box.gold { background:#fffbe8; border-left-color:#e0a500; }
+  .box.gold .lb { color:#b8860b; }
+  pre { font-family:"JetBrains Mono","Cascadia Code",Consolas,monospace; background:var(--soft); border:1px solid var(--line); padding:.95rem 1.3rem; line-height:1.7; font-size:1rem; border-radius:6px; white-space:pre-wrap; }
+  .codebox { position:relative; margin-top:1.3rem; max-width:48em; }
   .codebox pre { margin-top:0; }
-  .codebox .copybtn { position:absolute; top:.55rem; right:.55rem; font-size:.78rem; padding:.3rem .7rem; border:1px solid var(--line); background:var(--bg); color:var(--muted); border-radius:5px; cursor:pointer; opacity:0; transition:opacity .2s; letter-spacing:.05em; }
+  .codebox .copybtn { position:absolute; top:.5rem; right:.5rem; font-size:.78rem; padding:.3rem .7rem; border:1px solid var(--line); background:var(--bg); color:var(--muted); border-radius:5px; cursor:pointer; opacity:0; transition:opacity .2s; letter-spacing:.05em; }
   .codebox:hover .copybtn { opacity:1; }
   .codebox .copybtn:hover { color:var(--accent); border-color:var(--accent); }
-  .week { font-size:.95rem; letter-spacing:.3em; color:var(--accent); font-weight:600; margin-bottom:1.2rem; }
-  .rule { width:4rem; height:4px; background:var(--accent); margin-bottom:2.4rem; }
-  .sub { margin-top:2.4rem; font-size:1.15rem; color:var(--muted); letter-spacing:.1em; }
+  .rule { width:4rem; height:4px; background:var(--accent); margin-bottom:1.6rem; }
+  .sub { margin-top:1.6rem; font-size:1.08rem; color:var(--muted); letter-spacing:.1em; }
+  .badges { display:flex; gap:.75rem; flex-wrap:wrap; margin-top:1.4rem; max-width:48em; }
+  .badge { padding:.5rem 1rem; border:1px solid var(--accent); color:var(--accent); border-radius:999px; font-size:.92rem; }
+  .badge.gray { border-color:var(--line); color:var(--muted); }
   #progress { position:fixed; top:0; left:0; height:3px; background:var(--accent); transition:width .3s; z-index:10; }
-  #pager { position:fixed; bottom:2rem; right:2.4rem; font-size:.85rem; color:var(--muted); letter-spacing:.1em; z-index:10; }
-  #nav { position:fixed; bottom:1.6rem; left:2.4rem; z-index:10; display:flex; gap:.6rem; }
+  #pager { position:fixed; bottom:1.6rem; right:2.4rem; font-size:.85rem; color:var(--muted); letter-spacing:.1em; z-index:10; }
+  #nav { position:fixed; bottom:1.2rem; left:2.4rem; z-index:10; display:flex; gap:.6rem; }
   #nav button { width:2.6rem; height:2.6rem; border:1px solid var(--line); background:var(--bg); color:var(--fg); font-size:1.1rem; cursor:pointer; border-radius:50%; }
   #nav button:hover { border-color:var(--accent); color:var(--accent); }
-  @media (max-width:900px){ .slide{padding:6vh 7vw} h1{font-size:2.2rem} h2{font-size:1.8rem} ul.points li{font-size:1.1rem} }
+  @media (max-width:900px){ .slide{padding:5vh 7vw} h1{font-size:2.2rem} h2{font-size:1.7rem} ul.points li{font-size:1rem} }
 </style>
 <link rel="stylesheet" href="../assets/presentation-enhancements.css?v=2">
 </head>
@@ -45,22 +50,42 @@
 <div id="progress"></div>
 <div id="pager"></div>
 <div id="nav"><button id="prev">←</button><button id="next">→</button></div>
-<section class="slide cover"><div class="rule"></div><h1>走进<span class="a">信息竞赛</span><br>第一个程序</h1><div class="sub">初一信息竞赛入门 · 第 1 课</div></section>
-<section class="slide"><div class="kicker">开场</div><h2>什么是信息学竞赛</h2><ul class="points"><li>用<b>写代码</b>解决一道道数学和逻辑难题</li><li>常见赛事：CSP-J / CSP-S、NOIP、省选、NOI</li><li>像一场"考试"：一张卷子就是好几道编程题</li><li>初一从 CSP-J（入门级）起步，正合适</li></ul></section>
-<section class="slide"><div class="kicker">本节目标</div><h2>今天的三件事</h2><ul class="points"><li>知道竞赛怎么考、考什么</li><li>认识 C++：竞赛选手的<b>主力语言</b></li><li>亲手写出并运行第一个程序</li></ul></section>
-<section class="slide has-figure"><div class="kicker">竞赛流程</div><h2>一道题是怎么被判分的</h2><ul class="points"><li>读题 → 想方法 → 写程序 → 提交</li><li>评测机会用<b>很多组数据</b>测试你的程序</li><li>全部通过得满分，错一组就扣分</li></ul><figure class="figure"><img src="../assets/img/w01-prog.png" alt="读题、写程序、提交、评测的竞赛流程" width="1100" decoding="async"><figcaption>竞赛流程：一步步把想法变成能通过评测的程序</figcaption></figure></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>竞赛编程长什么样</h2><ul class="points"><li>题目只说"...个物品，求总价值"，<b>没有手把手提示</b></li><li>你的程序要从<b>标准输入</b>读数据，把答案写到<b>标准输出</b></li><li>不能有多余文字：屏幕上只出现答案</li><li>这就是它和平时"边问边答"小程序的最大不同</li></ul><div class="box"><span class="lb">提示</span>竞赛题目说"输出答案"，就只输出答案。多打一句"答案是"都会被判错——评测机只看输出是否完全一样。</div></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>认识 C++</h2><ul class="points"><li>运行速度快，是信息学竞赛的<b>官方主力语言</b></li><li>CSP、NOIP 都支持，学会它一路通用</li><li>先写最基础的：让屏幕输出一句话</li></ul><pre>#include &lt;iostream&gt;
+
+<section class="slide cover"><div class="rule"></div><h1>走进<span class="a">信息竞赛</span><br>从第一行代码到 NOI</h1><div class="sub">初一信息竞赛入门 · 第 1 课 · 选拔班</div></section>
+
+<section class="slide"><div class="kicker">开场</div><h2>先讲一个真实的故事</h2><ul class="points"><li>每年都有<b>初中生</b>站上 NOI 赛场拿金牌，进国家集训队、保送清北<small>他们不是天才，只是比你早几年开始、比你多写几千行代码</small></li><li>信息学竞赛是五大学科竞赛之一，也是唯一"用计算机解题"的那一个</li><li>今天这节课，是你通往那条路的<b>第一步</b></li></ul><div class="box gold"><span class="lb">今天的目标</span>不只是"会写 Hello World"，而是理解竞赛的规则、思维方式，以及你未来三年可以怎么走。</div></section>
+
+<section class="slide"><div class="kicker">本节目标</div><h2>今天要搞清楚四件事</h2><ul class="points"><li>信息学竞赛<b>考什么</b>、怎么晋级</li><li>为什么要投入时间学它——回报在哪里</li><li>C++ 为什么是竞赛的主力语言</li><li>写出第一个程序，并读懂它的每一部分</li></ul></section>
+
+<section class="slide has-figure"><div class="kicker">赛事体系</div><h2>一条清晰的晋级路线</h2><ul class="points"><li><b>CSP-J</b>：入门级，我们先攻克它</li><li><b>CSP-S</b>：提高级，难度明显上一台阶</li><li><b>NOIP → 省选 → NOI</b>：从省队打到全国赛场</li><li>顶尖选手进国家集训队，站上 <b>IOI</b> 国际舞台</li></ul><figure class="figure"><img src="../assets/img/w01-path.svg" alt="CSP-J 到 IOI 的竞赛晋级路线" width="900" decoding="async"><figcaption>信息学竞赛晋级路线：从 CSP-J 到 IOI</figcaption></figure></section>
+
+<section class="slide"><div class="kicker">竞赛内容</div><h2>竞赛到底考什么</h2><ul class="points"><li>不是考你背语法，而是考<b>用算法解决问题</b><small>比如：给定上万条数据，设计一个最快的方案找出答案</small></li><li>两大核心：<b>算法</b>（解决问题的思路）+ <b>数据结构</b>（组织数据的方式）</li><li>题型：单选、判断、读程序、完善程序、编程题</li><li>难点在"想到方法"和"写对写快"，不在"记住语句"</li></ul><div class="box"><span class="lb">一句话</span>语法只是工具，思维才是竞赛的主角。这也是为什么选拔班的课可以直接讲深一些。</div></section>
+
+<section class="slide"><div class="kicker">为什么学</div><h2>投入的时间，会换来什么</h2><ul class="points"><li><b>升学通道</b>：强基计划、综合评价，以及省一以上奖项带来的机会</li><li><b>思维能力</b>：把复杂问题拆成清晰步骤——这种能力受益终身</li><li><b>AI 时代的核心竞争力</b>：会提问、会拆解、会和机器协作</li><li><b>一群同行的人</b>：和你一样爱动脑的伙伴</li></ul><div class="box gold"><span class="lb">悄悄说</span>很多同学觉得"数学好就够了"，但竞赛要求把数学想法变成能在 1 秒内跑完的程序——这又是另一层能力。</div></section>
+
+<section class="slide has-figure"><div class="kicker">竞赛规则</div><h2>竞赛编程和普通编程，不一样</h2><ul class="points"><li>题目<b>不提示</b>你怎么写，只给输入格式和输出要求</li><li>程序从<b>标准输入</b>读数据，把答案写到<b>标准输出</b></li><li>不能有多余文字——"答案是"三个字都会让你 WA</li><li>评测机有多组测试，全部通过才满分</li></ul><figure class="figure"><img src="../assets/img/w01-prog.png" alt="读题、写程序、提交、评测的流程" width="1100" decoding="async"><figcaption>竞赛流程：读题 → 写程序 → 提交 → 评测</figcaption></figure></section>
+
+<section class="slide"><div class="kicker">判题机制</div><h2>认识评测结果</h2><ul class="points"><li><b>AC</b> Accepted：全对，通过</li><li><b>WA</b> Wrong Answer：输出不对（格式、边界都可能出错）</li><li><b>CE</b> Compile Error：编译不过，语法有错</li><li><b>TLE / RE</b>：超时 / 运行时崩溃，常因死循环或数组越界</li></ul><div class="box"><span class="lb">竞赛习惯</span>拿到 WA 别慌：先对样例、再查边界、最后想漏掉的情况。调试能力就是这么练出来的，配套 OJ 会实时给你反馈。</div></section>
+
+<section class="slide"><div class="kicker">认识语言</div><h2>为什么竞赛选 C++</h2><ul class="points"><li><b>快</b>：运行效率接近底层，同样算法能处理更大规模数据</li><li><b>官方</b>：CSP、NOIP、NOI 都支持，是信息学竞赛的事实标准</li><li><b>生态好</b>：资料、题解、算法模板最丰富，OI-wiki 几乎是"竞赛百科全书"</li><li>学会 C++，再学 Python / Java 会非常轻松</li></ul><div class="badges"><span class="badge">CSP 官方语言</span><span class="badge">运行速度快</span><span class="badge">算法资料最多</span><span class="badge gray">进阶：C++17 / 20</span></div></section>
+
+<section class="slide"><div class="kicker">知识讲解</div><h2>第一个程序：逐行拆开看</h2><pre>#include &lt;iostream&gt;
 using namespace std;
 
 int main() {
     cout &lt;&lt; "Hello, OI!" &lt;&lt; endl;
     return 0;
-}</pre></section>
-<section class="slide"><div class="kicker">知识讲解</div><h2>这四行在做什么</h2><ul class="points"><li><code>#include &lt;iostream&gt;</code>：引入输入输出工具箱</li><li><code>main()</code>：程序的大门，从这里开始执行</li><li><code>cout &lt;&lt; ... &lt;&lt; endl;</code>：输出内容并换行</li><li>每条语句结尾都要有<b>分号</b> <code>;</code></li></ul><div class="box"><span class="lb">易错点</span>引号、分号、尖括号必须用<b>英文半角</b>。中文引号""或全角；看着像，跑起来全是错。</div></section>
-<section class="slide has-figure"><div class="kicker">知识讲解</div><h2>编译与运行</h2><ul class="points"><li>计算机只懂机器语言，要把代码<b>翻译</b>给它：编译</li><li>流程：写代码 → 编译 → 运行</li><li>课堂统一用 Dev-C++，按 <b>F11</b> 一键"编译 + 运行"</li></ul><figure class="figure"><img src="../assets/img/w01-compile.png" alt="源代码经过编译器变成可运行的程序" width="1100" decoding="async"><figcaption>源代码 → 编译器 → 可运行的程序 → 结果</figcaption></figure></section>
-<section class="slide"><div class="kicker">课堂练习</div><h2>动手：练起来</h2><ul class="points"><li>照着写一遍，让屏幕输出 <code>Hello, OI!</code></li><li>改成输出你自己的名字和一句自我介绍</li><li>再输出一行 <code>2026</code>，看看 endl 换行的效果</li><li>跑通后，去配套 OJ 完成第 1 课的题目</li></ul><div class="box"><span class="lb">提示</span>代码块右上角有"复制"，可粘到 Dev-C++。复制后先自己敲一遍，印象更深——竞赛考的是你现场写出来的能力。</div></section>
-<section class="slide"><div class="kicker">本课小结</div><h2>记住这三句</h2><ul class="points"><li>竞赛 = 读题 → 写程序 → 评测，只认输出</li><li>C++ 是信息竞赛的主力语言</li><li>程序从 main 开始，语句结尾要分号</li></ul><div class="box"><span class="lb">下节预告</span>第 2 课《变量与输入输出》：让程序读进数据、算出一加一</div></section>
+}</pre><ul class="points" style="margin-top:.8rem"><li><code>#include &lt;iostream&gt;</code>：把输入输出"工具箱"包含进来<small>没有它，cout 就不认识</small></li><li><code>using namespace std;</code>：使用标准命名空间，才能直接写 cout</li><li><code>int main()</code>：程序入口，返回值类型是 int</li><li><code>cout &lt;&lt; ... &lt;&lt; endl;</code>：输出并换行；语句末尾要有分号</li></ul></section>
+
+<section class="slide"><div class="kicker">深入一点</div><h2>endl 和 "\n" 有什么不同</h2><ul class="points"><li><code>endl</code> = 换行 + <b>刷新缓冲区</b>，立刻把内容送到屏幕</li><li><code>"\n"</code> 只换行，不强制刷新，通常更快</li><li>竞赛中输出量大时用 <code>"\n"</code> 更省时间，避免 TLE</li></ul><pre>cout &lt;&lt; "Hi" &lt;&lt; endl;   // 换行并刷新
+cout &lt;&lt; "Hi\n";          // 只换行，更高效</pre><div class="box"><span class="lb">易错点</span>引号、分号、尖括号必须是<b>英文半角</b>。中文引号看着像，编译一定报错——CE 是新手最常见的绊脚石。</div></section>
+
+<section class="slide has-figure"><div class="kicker">深入一点</div><h2>从源代码到运行结果</h2><ul class="points"><li>你写的 <code>.cpp</code> 是人能读懂的<b>源代码</b></li><li><b>编译器</b>把它翻译成机器指令，再链接成可执行程序</li><li>编译报错（CE）就发生在这一步，和运行无关</li><li>Dev-C++ 按 <b>F11</b>，一键完成"编译 + 运行"</li></ul><figure class="figure"><img src="../assets/img/w01-compile.png" alt="源代码经编译器变成可执行程序" width="1100" decoding="async"><figcaption>源代码 → 编译器 → 可执行程序 → 运行结果</figcaption></figure></section>
+
+<section class="slide"><div class="kicker">课堂挑战</div><h2>动手：三关闯关</h2><ul class="points"><li><b>第一关</b>：让屏幕输出 <code>Hello, OI!</code>，跑通它</li><li><b>第二关</b>：改成输出你的名字 + 一句"我要进省队"</li><li><b>第三关</b>：只用 cout，输出三行星号塔 <code>* / ** / ***</code></li><li>过关后去配套 OJ 做第 1 关的题，争取全部 AC</li></ul><div class="box gold"><span class="lb">加分玩法</span>试着用 <code>"\n"</code> 代替 endl 再跑一遍；再故意漏掉分号，看看 CE 长什么样——见过报错，才不怕报错。</div></section>
+
+<section class="slide"><div class="kicker">本课小结</div><h2>带走的四句话</h2><ul class="points"><li>竞赛考算法与思维，语法只是工具</li><li>路线：CSP-J → CSP-S → NOIP → 省选 → NOI</li><li>程序从 main 开始，输出只给答案，多一个字都 WA</li><li>AC / WA / CE / TLE 是评测的语言，学会读懂它</li></ul><div class="box"><span class="lb">下节预告</span>第 2 课《变量与输入输出》：让程序读入数据，写出竞赛第一道经典题 A+B。</div></section>
+
 <script>
   const slides=document.querySelectorAll('.slide'); let cur=0;
   const pager=document.getElementById('pager'), bar=document.getElementById('progress');
@@ -80,14 +105,12 @@ int main() {
     else document.documentElement.requestFullscreen?.();
   });
   document.addEventListener('click',e=>{ if(e.target.closest('#nav'))return; show(cur+1); });
-  // 滑轮翻页（带节流）
   let wheelLock=false;
   document.addEventListener('wheel',e=>{
     if(wheelLock || Math.abs(e.deltaY)<20) return;
     wheelLock=true; setTimeout(()=>wheelLock=false,450);
     if(e.deltaY>0) show(cur+1); else show(cur-1);
   },{passive:true});
-  // 代码块右上角复制按钮
   document.querySelectorAll('pre').forEach(pre=>{
     const box=document.createElement('div'); box.className='codebox';
     pre.parentNode.insertBefore(box,pre); box.appendChild(pre);

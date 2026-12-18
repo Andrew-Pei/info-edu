@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430" font-family="-apple-system, PingFang SC, Microsoft YaHei, sans-serif">
+  <rect width="900" height="430" fill="#ffffff"/>
+  <text x="450" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#1a1a1a">信息学竞赛晋级路线</text>
+  <text x="450" y="70" text-anchor="middle" font-size="14" fill="#888">从入门到国家队，一步一个台阶</text>
+  <!-- step boxes -->
+  <g>
+    <rect x="40"  y="300" width="150" height="70" rx="8" fill="#eff5ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="115" y="330" text-anchor="middle" font-size="18" font-weight="700" fill="#2563eb">CSP-J</text>
+    <text x="115" y="353" text-anchor="middle" font-size="13" fill="#444">入门级 · 我们的目标</text>
+
+    <rect x="210" y="240" width="150" height="70" rx="8" fill="#eff5ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="285" y="270" text-anchor="middle" font-size="18" font-weight="700" fill="#2563eb">CSP-S</text>
+    <text x="285" y="293" text-anchor="middle" font-size="13" fill="#444">提高级</text>
+
+    <rect x="380" y="180" width="150" height="70" rx="8" fill="#f7f7f8" stroke="#c9d4e5" stroke-width="2"/>
+    <text x="455" y="210" text-anchor="middle" font-size="18" font-weight="700" fill="#1a1a1a">NOIP</text>
+    <text x="455" y="233" text-anchor="middle" font-size="13" fill="#666">全国联赛</text>
+
+    <rect x="550" y="120" width="150" height="70" rx="8" fill="#f7f7f8" stroke="#c9d4e5" stroke-width="2"/>
+    <text x="625" y="150" text-anchor="middle" font-size="18" font-weight="700" fill="#1a1a1a">省选</text>
+    <text x="625" y="173" text-anchor="middle" font-size="13" fill="#666">省队选拔</text>
+
+    <rect x="720" y="60" width="150" height="70" rx="8" fill="#2563eb"/>
+    <text x="795" y="90" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">NOI / IOI</text>
+    <text x="795" y="113" text-anchor="middle" font-size="13" fill="#dbe8ff">国家集训队 · 金牌</text>
+  </g>
+  <!-- arrows -->
+  <g stroke="#2563eb" stroke-width="2" fill="none" marker-end="url(#ar)">
+    <path d="M192 322 L205 290"/>
+    <path d="M362 262 L375 230"/>
+    <path d="M532 202 L545 170"/>
+    <path d="M702 142 L715 110"/>
+  </g>
+  <defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#2563eb"/></marker></defs>
+  <!-- foot note -->
+  <rect x="40" y="392" width="830" height="26" rx="6" fill="#f7f7f8"/>
+  <text x="455" y="410" text-anchor="middle" font-size="13" fill="#666">CSP-J 一等奖 ⇒ 衔接 CSP-S；省选进入省队，才有资格站上 NOI / IOI 赛场</text>
+</svg>

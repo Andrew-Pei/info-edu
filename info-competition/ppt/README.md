@@ -1,12 +1,19 @@
-# 信息竞赛入门课件（初一）
+# 信息竞赛入门课件（初一 · 选拔班）
 
-面向初一学生的信息学竞赛入门互动课件，参考 `cpp-ppt` 的版式与交互制作。纯静态 HTML，无外部依赖，可离线双击打开。
+面向**选拔出来的初一学生**的信息学竞赛入门互动课件，参考 `cpp-ppt` 的版式与交互制作。讲得比普通入门班更深入、更全面，并穿插竞赛故事、晋级路线和趣味挑战，吸引学生选择信息竞赛。纯静态 HTML，无外部依赖，可离线双击打开。
 
 - 课程目录：打开 `index.html`
 - 课程总览：`overview/index.html`
-- 已完成：第 1 课 `week01/`、第 2 课 `week02/`
+- 已完成：第 1 课 `week01/`（14 页）、第 2 课 `week02/`（13 页）
 
-在线预览方式：把整个 `info-competition/` 作为静态站点根目录部署，访问 `ppt/` 即可。
+在线预览：把整个 `info-competition/` 作为静态站点根目录部署，访问 `ppt/` 即可。
+
+## 两课的内容深度
+
+| 课 | 深入/全面之处 |
+| --- | --- |
+| 第 1 课 | CSP-J→S→NOIP→省选→NOI→IOI 完整晋级路线；竞赛考算法而非语法；升学与能力回报；C++ 为何是官方语言；逐行拆解第一个程序；endl 与 `\n` 的区别（缓冲刷新）；编译过程；AC/WA/CE/TLE 判题机制；三关闯关 + 加分玩法 |
+| 第 2 课 | 变量内存模型；类型与取值范围全景图；**int 溢出**、**double 精度误差**两大竞赛坑；字符与 ASCII 运算；cin 连续读入与 EOF 模式；`fixed << setprecision(2)` 格式化；`/` `%` 拆位技巧；A+B 的多组测试挑战；大写转小写趣味题 |
 
 ## 交互
 
@@ -19,10 +26,12 @@
 
 课堂统一 Dev-C++，写完按 `F11` 编译运行。代码里的引号、分号都用英文半角。
 
+**重要**：配套 OJ 的浏览器判题不支持 `long long`，课件里讲到溢出时会说明：大数题在 Dev-C++ 本地用 long long，OJ 上只用 int 范围内的数据。
+
 ## 与配套 OJ 的关系
 
-`ppt/` 是课件，`../oj/` 是配套在线评测（浏览器内 C++ 判题）。第 1 课对应 OJ 第 1 单元，第 2 课对应 OJ 第 2 单元。
+`ppt/` 是课件，`../oj/` 是配套在线评测。第 1 课对应 OJ 第 1 单元、第 2 课对应第 2 单元，共 33 题（从基础到进阶挑战）。
 
 ## 扩展后续课程
 
-复制 `week02/index.html` 为 `weekNN/index.html`，替换 `section.slide` 内容；标题元素（`.kicker/h1/h2/.rule/.sub`）不参与逐条出现，`ul.points` 按 `li` 拆成一条条，代码块与提示框各自算一步。封面 `.cover` 与尾页 `.end` 整页出现。改完在 `index.html` 与 `overview/index.html` 加上链接。插图放 `assets/img/`，用 `has-figure` 类变两栏。
+复制 `week02/index.html` 为 `weekNN/index.html`，替换 `section.slide` 内容；标题元素（`.kicker/h1/h2/.rule/.sub`）不参与逐条出现，`ul.points` 按 `li` 拆成一条条，代码块与提示框各自算一步。封面 `.cover` 与尾页 `.end` 整页出现。插图放 `assets/img/`（SVG/PNG 均可），用 `has-figure` 类变两栏。改完在 `index.html` 与 `overview/index.html` 加上链接。
