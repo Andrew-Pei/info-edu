@@ -2,7 +2,7 @@
 
 初一信息科技课：Python / C++ 16 周课件与配套在线评测
 
-在线入口：<https://andrew-pei.github.io/info-courseware/>
+在线入口：<https://andrew-pei.github.io/info-edu/>
 
 本仓库把原先分散的课件仓库统一收纳：每个子目录对应原来的一个仓库，目录名与原仓库名一致，目录内结构保持原样（相对路径、离线打开方式都不变）。
 
