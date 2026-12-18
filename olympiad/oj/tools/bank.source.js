@@ -2,7 +2,7 @@
  * 改题后运行：node tools/build.js
  * 会重新生成 js/data.js（部署用，已剥离答案）与 tools/answer-key.md（教师答案）
  *
- * 这是「信息竞赛入门」配套题库（选拔班），目前做前两课：32 题 / 620 分。
+ * 这是「信息竞赛入门」配套题库（选拔班），目前做前两课：31 题 / 600 分。
  * 聚焦：熟悉代码框架、输入输出、声明变量；题目为入门题 + 趣味数学题。
  * 全部代码用万能头 #include <bits/stdc++.h>（判题端会自动展开，学生照抄即可）。
  * 题目 id 用 c1-/c2- 前缀，与原 cpp-oj 的 w1-/w2- 完全隔离，互不串成绩。
@@ -87,13 +87,6 @@ module.exports = {
           tests: [{ in: '' }],
           solution: '#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    cout << "*" << endl;\n    cout << "**" << endl;\n    cout << "***" << endl;\n    return 0;\n}',
           analysis: '每行一条 cout，末尾加 endl 换行。先照着框架写，再把三行输出放进 main 里面。' },
-        { id: 'c1-9', type: 'code', title: '找错：改好第一个程序', points: 20, exact: true,
-          desc: '下面的程序想输出一行 Hello, OI!，但有 2 处错误。请在编辑器中找出并改正，然后提交。\n输入格式：没有输入。\n输出格式：一行 Hello, OI!，末尾换行。',
-          snippet: '输出：Hello, OI!',
-          starter: '#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    cout << "Hello, OI!" << endl\n    Return 0;\n}',
-          tests: [{ in: '' }],
-          solution: '#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    cout << "Hello, OI!" << endl;\n    return 0;\n}',
-          analysis: '第一处：cout 那条语句末尾少了分号；第二处：C++ 区分大小写，return 必须全部小写。改完运行，屏幕上应当只有一行 Hello, OI!。' },
         { id: 'c1-a1', type: 'code', adv: true, title: '空心方框', points: 30, exact: true,
           desc: '只用 cout 输出一个 4 行 4 列的空心方框：四周是星号，里面是空格。每行末尾换行。\n输入格式：没有输入。\n输出格式：4 行，每行正好 4 个字符。',
           snippet: '****\n*  *\n*  *\n****',

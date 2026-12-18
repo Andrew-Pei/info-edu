@@ -1,6 +1,6 @@
 # 教师参考答案
 
-共 2 周 / 32 题 / 620 分。
+共 2 周 / 31 题 / 600 分。
 
 ## 第 1 周 走进信息竞赛
 
@@ -71,21 +71,6 @@ int main(){
 ```
 
 讲评：每行一条 cout，末尾加 endl 换行。先照着框架写，再把三行输出放进 main 里面。
-
-### c1-9 找错：改好第一个程序（code，20 分）
-
-标准答案：
-
-```cpp
-#include <bits/stdc++.h>
-using namespace std;
-int main(){
-    cout << "Hello, OI!" << endl;
-    return 0;
-}
-```
-
-讲评：第一处：cout 那条语句末尾少了分号；第二处：C++ 区分大小写，return 必须全部小写。改完运行，屏幕上应当只有一行 Hello, OI!。
 
 ### c1-a1 空心方框（code，30 分）
 

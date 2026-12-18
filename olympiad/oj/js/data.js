@@ -4,8 +4,8 @@ window.OJ_DATA = {
     "title": "信息竞赛入门 OJ",
     "school": "重庆八中",
     "version": 1,
-    "totalProblems": 32,
-    "totalPoints": 620
+    "totalProblems": 31,
+    "totalPoints": 600
   },
   "weeks": [
     {
@@ -100,21 +100,6 @@ window.OJ_DATA = {
           "desc": "只用 cout 输出一个 3 行的星号塔：第 1 行 1 个星号，第 2 行 2 个，第 3 行 3 个。每行末尾都要换行。\n输入格式：没有输入。\n输出格式：3 行，第 i 行有 i 个星号 *，行首没有空格。",
           "snippet": "*\n**\n***",
           "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    // 输出三行：*、**、***\n\n    return 0;\n}",
-          "tests": [
-            {
-              "in": ""
-            }
-          ]
-        },
-        {
-          "id": "c1-9",
-          "type": "code",
-          "title": "找错：改好第一个程序",
-          "points": 20,
-          "exact": true,
-          "desc": "下面的程序想输出一行 Hello, OI!，但有 2 处错误。请在编辑器中找出并改正，然后提交。\n输入格式：没有输入。\n输出格式：一行 Hello, OI!，末尾换行。",
-          "snippet": "输出：Hello, OI!",
-          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    cout << \"Hello, OI!\" << endl\n    Return 0;\n}",
           "tests": [
             {
               "in": ""

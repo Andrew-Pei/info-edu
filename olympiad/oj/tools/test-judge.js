@@ -62,14 +62,16 @@ function assert(name, cond, extra) {
   r = await J.judgeCode(p2, '#include <iostream>\nusing namespace std;\nint main(){ cout<<unknownVar<<endl; return 0; }');
   assert('运行期错误 → CE/RE', r.status === 'CE' || r.status === 'RE', r.status);
 
-  // 找错题：报错行号要映射回学生原文，而不是展开 bits 头文件后的行号
-  const pFix = byId['c1-9'];
-  r = await J.judgeCode(pFix, '#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    cout << "Hello, OI!" << endl;\n    Return 0;\n}');
-  assert('大小写未改 → CE 且指向第 5 行', r.status === 'CE' && /第 5 行/.test(r.details[0].error || '') && /Return 0;/.test(r.details[0].error || '') && !/line 10/.test(r.details[0].error || ''), r.details[0].error || '');
-  r = await J.judgeCode(pFix, '#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    cout << "Hello, OI!" << endl\n    return 0;\n}');
+  // 编译报错的行号要映射回学生原文，而不是展开 bits 头文件后的行号
+  const pGreet = byId['c1-7'];
+  r = await J.judgeCode(pGreet, '#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    cout << "Hello, OI!" << endl;\n    Return 0;\n}');
+  assert('关键字大小写写错 → CE 且指向第 5 行', r.status === 'CE' && /第 5 行/.test(r.details[0].error || '') && /Return 0;/.test(r.details[0].error || '') && !/line 10/.test(r.details[0].error || ''), r.details[0].error || '');
+  r = await J.judgeCode(pGreet, '#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    cout << "Hello, OI!" << endl\n    return 0;\n}');
   assert('漏分号 → CE 且行号映射回原文', r.status === 'CE' && /第 5 行/.test(r.details[0].error || '') && /return 0;/.test(r.details[0].error || '') && !/line 10/.test(r.details[0].error || ''), r.details[0].error || '');
-  r = await J.judgeCode(pFix, '#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    cout << "Hello, OI!" << endl;\n    return 0;\n}');
-  assert('找错题两处都改对 → AC', r.status === 'AC' && r.score === pFix.points, r.status + ' ' + r.score);
+  r = await J.judgeCode(pGreet, '#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    cout << "Hello, OI!" << endl\n    Return 0;\n}');
+  assert('两处都写错 → CE 且指向第 5 行', r.status === 'CE' && /第 5 行/.test(r.details[0].error || '') && !/line 10/.test(r.details[0].error || ''), r.details[0].error || '');
+  r = await J.judgeCode(pGreet, '#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    cout << "Hello, OI!" << endl;\n    return 0;\n}');
+  assert('改对后 → AC 满分', r.status === 'AC' && r.score === pGreet.points, r.status + ' ' + r.score);
 
   console.log('\n[3.5] 图形题：严格逐字比对');
   const pA2 = byId['c1-a2'];
