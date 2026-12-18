@@ -398,6 +398,14 @@
 
   function resetAll() { data = defaults(); save(); }
 
+  /* 只清学生名单与成绩，保留课程设置、教师密码、本机标识（用于开学/换班时重新来过） */
+  function clearStudents() {
+    data.students = [];
+    data.currentId = null;
+    data.pending = [];
+    save();
+  }
+
   window.OJStore = {
     get data() { return data; },
     get settings() { return data.settings; },
@@ -407,7 +415,7 @@
     grades: GRADES, defaultGrade: DEFAULT_GRADE, gradeOf: gradeOf, makeKlass: makeKlass, canonKlass: canonKlass,
     submit: submit, progress: progress, leaderboard: leaderboard,
     exportSummaryCSV: exportSummaryCSV, exportDetailCSV: exportDetailCSV,
-    importDetailCSV: importDetailCSV, resetAll: resetAll, csvParse: csvParse,
+    importDetailCSV: importDetailCSV, resetAll: resetAll, clearStudents: clearStudents, csvParse: csvParse,
     queuePush: queuePush, pending: pending, dropPending: dropPending,
     mergeCloudRows: mergeCloudRows
   };

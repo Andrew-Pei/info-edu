@@ -40,6 +40,7 @@
 - 配置在 `js/cloud-config.js`（publishable key 本就可公开）。**需要退回纯本机模式**：把 `url` / `anonKey` 改回空字符串即可；网络故障时也会静默降级为本机模式。
 - CSV 仍可用：教师端「导出明细」备份，「导入合并」把外部 CSV 并进来。
 - 建表 SQL 见 `tools/supabase-web.sql`（项目里已建好，无需重复执行）。
+- **清空名单/成绩**：教师端「设置 → 清空学生名单」只清本机（保留设置和密码）；云端记录要在 Supabase SQL Editor 执行 `tools/clear-olympiad-data.sql`（`delete from public.oj_submissions where pid like 'c%';`），只删信竞 `c*` 记录，不动 C++ OJ 的 `w*` 成绩。
 
 ## 三、判题引擎
 
@@ -90,6 +91,7 @@ tools/bank.source.js    题库源（含标准答案）
 tools/adv.extra.js      空结构（兼容旧构建脚本，可忽略）
 tools/build.js          题库构建与校验（含万能头展开）
 tools/answer-key.md     教师参考答案（自动生成）
+tools/clear-olympiad-data.sql  清空信竞 OJ 云端名单/成绩（在 Supabase 控制台执行）
 ```
 
 ## 六、部署

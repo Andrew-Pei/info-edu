@@ -590,6 +590,8 @@
       '<label><input type="checkbox" name="sequentialUnlock" ' + (Store.settings.sequentialUnlock ? 'checked' : '') + '> 按周顺序解锁</label>' +
       '<label><input type="checkbox" name="examShowFeedback" ' + (Store.settings.examShowFeedback ? 'checked' : '') + '> 测评显示详细反馈</label></div>' +
       '<button class="btn primary" type="submit">保存</button></form>' +
+      '<div class="danger-zone"><div><b>清空学生名单</b><small style="display:block;color:var(--muted);margin-top:.2rem">只清本机的学生与成绩，保留课程设置和教师密码</small></div>' +
+      '<button class="btn danger" data-act="clear-students">清空</button></div>' +
       '<div class="danger-zone"><div><b>清空本机成绩</b></div>' +
       '<button class="btn danger" data-act="reset">清空</button></div></section>';
     return shell('teacher', body);
@@ -981,6 +983,10 @@
       if (teacherSort.key === key) teacherSort.dir = teacherSort.dir === 'asc' ? 'desc' : 'asc';
       else teacherSort = { key: key, dir: key === 'no' ? 'asc' : 'desc' };
       render();
+    } else if (act === 'clear-students') {
+      if (confirm('清空本机的全部学生与成绩记录？课程设置和教师密码会保留；已经上报到云端的记录不会被删除。')) {
+        Store.clearStudents(); render(); toast('已清空本机学生名单', 'ok');
+      }
     } else if (act === 'reset') {
       if (confirm('清空全部成绩与身份？不可撤销。')) {
         if (confirm('确认清空？建议先导出备份。')) {
