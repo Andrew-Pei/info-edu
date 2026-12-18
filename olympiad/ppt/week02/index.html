@@ -85,7 +85,7 @@ cout &lt;&lt; a &lt;&lt; " " &lt;&lt; b &lt;&lt; " " &lt;&lt; t;</pre><ul class=
 cin &gt;&gt; a &gt;&gt; b;          // 输入 4 6
 int c = (a + b) * 2;    // 先算括号：4+6=10，再乘 2，c=20
 cout &lt;&lt; c &lt;&lt; endl;      // 输出 20
-cout &lt;&lt; a * b &lt;&lt; endl;  // 输出 24</pre><ul class="points" style="margin-top:.8rem"><li>C++ 里乘号写 <code>*</code>，除号写 <code>/</code>，没有 × 和 ÷</li><li>先乘除、后加减，<b>括号最优先</b>：周长 <code>(a + b) * 2</code> 的括号不能省，省了就变成先算 <code>b * 2</code></li><li>中间结果可以先存进一个变量（像上面的 c），分两步算不容易写错<small>买文具那题可以先算总价 total，再输出 total 和 50 - total</small></li><li>要输出两行就写两条 <code>cout</code>，每条末尾加 <code>endl</code></li></ul></section>
+cout &lt;&lt; a * b &lt;&lt; endl;  // 输出 24</pre><ul class="points" style="margin-top:.8rem"><li>C++ 里乘号写 <code>*</code>，除号写 <code>/</code>，没有 × 和 ÷</li><li>先乘除、后加减，<b>括号最优先</b>：想先算 <code>a + b</code> 再乘 2，必须写成 <code>(a + b) * 2</code>，写成 <code>a + b * 2</code> 就变成先算 <code>b * 2</code> 了</li><li>中间结果可以先存进一个变量（像上面的 c），分两步算不容易写错</li><li>要输出两行就写两条 <code>cout</code>，每条末尾加 <code>endl</code></li></ul></section>
 
 <section class="slide"><div class="kicker">第一道竞赛题</div><h2>A + B 问题</h2><ul class="points"><li>输入两个整数 a、b，输出它们的和。这是很多人做的第一道竞赛题</li><li>步骤固定：先<b>声明</b>变量，再用 <code>cin</code> 读入，最后用 <code>cout</code> 输出</li><li>输出<b>只留一个数字</b>和换行，不要打印"a+b="之类的提示</li></ul><pre>#include &lt;bits/stdc++.h&gt;
 using namespace std;
@@ -100,11 +100,11 @@ int main() {
 cin &gt;&gt; a &gt;&gt; b;
 cout &lt;&lt; a * b &lt;&lt; endl;</pre><div class="box gold"><span class="lb">看数据范围</span>做题前先看输入最大能到多少：接近或超过 21 亿，或者要算两个大数的乘积，就改用 long long。</div></section>
 
-<section class="slide"><div class="kicker">进阶题</div><h2>整除和取余，先会用在题里</h2><ul class="points"><li>两个整数相除 <code>/</code>，结果只留整数部分；<code>%</code> 求余数<small>7 / 2 = 3，7 % 2 = 1；第 3 课会专门讲这两个运算</small></li><li><b>三位数的数字</b>：385 的百位 <code>385 / 100</code>、十位 <code>385 / 10 % 10</code>、个位 <code>385 % 10</code></li><li><b>秒数换算</b>：3725 秒 → 时 <code>3725 / 3600</code>、分 <code>3725 % 3600 / 60</code>、秒 <code>3725 % 60</code></li><li><b>鸡兔同笼</b>：假设全是鸡，兔 <code>(f - 2*h) / 2</code>，鸡 <code>h - 兔</code><small>题目要求先输出兔、再输出鸡</small></li><li><b>和差问题</b>：大数 <code>(s + d) / 2</code>，小数 <code>(s - d) / 2</code>；<b>年龄问题</b>：<code>b + x = 2 × (a + x)</code>，解得 <code>x = b - 2*a</code></li></ul><div class="box"><span class="lb">不用急着背公式</span>先把题目里的关系在草稿纸上写成一两个算式，再照着自己列的式子敲代码。</div></section>
+<section class="slide"><div class="kicker">进阶题</div><h2>整除和取余：<code>/</code> 和 <code>%</code></h2><ul class="points"><li>两个整数相除 <code>/</code>，结果只留整数部分；<code>%</code> 求余数<small><code>17 / 5</code> 得 3，<code>17 % 5</code> 得 2；第 3 课会专门讲这两个运算</small></li><li><code>/</code> 和 <code>%</code> 是一对：<code>a / b</code> 是商，<code>a % b</code> 是余数<small>被除数 = 除数 × 商 + 余数，即 <code>a == (a / b) * b + a % b</code></small></li><li>常见用法：拆出一个数的各位、把大单位换成小单位、判断能不能整除</li><li>怎么用要自己从题里推：读题时把数量关系写成一两个算式，再翻译成 C++ 代码<small>写完先拿几个小数字手算一遍，和程序输出对一对，验证公式对不对</small></li></ul><div class="box"><span class="lb">进阶题先自己试</span>题面的提示和样例只能帮你检查思路，算式还得自己列。实在卡住了，草稿纸上画个表，从最小的例子试起。</div></section>
 
 <section class="slide"><div class="kicker">课堂练习</div><h2>打开 OJ，做第 2 课的题</h2><div class="ojwrap"><a class="ojlink" href="../oj/#/week/2" target="_blank" rel="noopener">进入信息竞赛 OJ →</a><div class="ojurl">andrew-pei.github.io/info-edu/olympiad/oj/#/week/2</div></div></section>
 
-<section class="slide"><div class="kicker">本课小结</div><h2>这节课要记住的</h2><ul class="points"><li>变量是内存里带名字的空间，先声明、再赋值、才能用；刚声明时里面还没有值</li><li>类型决定能存什么：<code>int</code> 存整数，<code>double</code> 存小数，更大的整数用 <code>long long</code></li><li><code>=</code> 先算右边再存回左边，<code>a = a + 2;</code> 就是让 a 自己加 2</li><li><code>cin &gt;&gt;</code> 读入，<code>cout &lt;&lt;</code> 输出，方向相反；算式里先乘除后加减，括号优先</li><li>A+B 的写法：声明 → 读入 → 计算 → 输出；读程序题就一行行跟着变量走</li></ul><div class="box"><span class="lb">下节课</span>第 3 课《运算符与表达式》：系统讲整除和取余、枚举思路，接上今天进阶题里的数字和、秒数换算。课后作业：不看课件默写一遍 A+B，并在 OJ 上通过。</div></section>
+<section class="slide"><div class="kicker">本课小结</div><h2>这节课要记住的</h2><ul class="points"><li>变量是内存里带名字的空间，先声明、再赋值、才能用；刚声明时里面还没有值</li><li>类型决定能存什么：<code>int</code> 存整数，<code>double</code> 存小数，更大的整数用 <code>long long</code></li><li><code>=</code> 先算右边再存回左边，<code>a = a + 2;</code> 就是让 a 自己加 2</li><li><code>cin &gt;&gt;</code> 读入，<code>cout &lt;&lt;</code> 输出，方向相反；算式里先乘除后加减，括号优先</li><li>A+B 的写法：声明 → 读入 → 计算 → 输出；读程序题就一行行跟着变量走</li></ul><div class="box"><span class="lb">下节课</span>第 3 课《运算符与表达式》：把今天用到的整除和取余讲透，再讲枚举思路。课后作业：不看课件默写一遍 A+B，并在 OJ 上通过。</div></section>
 
 <script>
   const slides=document.querySelectorAll('.slide'); let cur=0;
