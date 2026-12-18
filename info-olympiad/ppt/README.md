@@ -8,7 +8,7 @@
 - 课程总览：`overview/index.html`
 - 已完成：第 1 课 `week01/`（9 页）、第 2 课 `week02/`（10 页）
 
-在线预览：把整个 `info-competition/` 作为静态站点根目录部署，访问 `ppt/` 即可。
+在线预览：把整个 `info-olympiad/` 作为静态站点根目录部署，访问 `ppt/` 即可。
 
 ## 两课的内容
 
