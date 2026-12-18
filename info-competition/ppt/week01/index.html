@@ -34,9 +34,11 @@
   .codebox .copybtn:hover { color:var(--accent); border-color:var(--accent); }
   .rule { width:4rem; height:4px; background:var(--accent); margin-bottom:1.6rem; }
   .sub { margin-top:1.6rem; font-size:1.08rem; color:var(--muted); letter-spacing:.1em; }
-  .badges { display:flex; gap:.75rem; flex-wrap:wrap; margin-top:1.4rem; max-width:48em; }
-  .badge { padding:.5rem 1rem; border:1px solid var(--accent); color:var(--accent); border-radius:999px; font-size:.92rem; }
-  .badge.gray { border-color:var(--line); color:var(--muted); }
+  figure.figure { margin-top:1rem; }
+  figure.figure img { max-width:100%; max-height:34vh; border:1px solid var(--line); border-radius:6px; }
+  figure.figure figcaption { font-size:.85rem; color:var(--muted); margin-top:.5rem; }
+  .slide.has-figure { padding-right:5vw; }
+  .slide.has-figure ul.points li { font-size:1.05rem; margin-bottom:.6rem; }
   #progress { position:fixed; top:0; left:0; height:3px; background:var(--accent); transition:width .3s; z-index:10; }
   #pager { position:fixed; bottom:1.6rem; right:2.4rem; font-size:.85rem; color:var(--muted); letter-spacing:.1em; z-index:10; }
   #nav { position:fixed; bottom:1.2rem; left:2.4rem; z-index:10; display:flex; gap:.6rem; }
@@ -51,40 +53,29 @@
 <div id="pager"></div>
 <div id="nav"><button id="prev">←</button><button id="next">→</button></div>
 
-<section class="slide cover"><div class="rule"></div><h1>走进<span class="a">信息竞赛</span><br>从第一行代码到 NOI</h1><div class="sub">初一信息竞赛入门 · 第 1 课 · 选拔班</div></section>
+<section class="slide cover"><div class="rule"></div><h1>走进<span class="a">信息竞赛</span><br>从第一行代码开始</h1><div class="sub">初一信息竞赛入门 · 第 1 课 · 选拔班</div></section>
 
-<section class="slide"><div class="kicker">开场</div><h2>先讲一个真实的故事</h2><ul class="points"><li>每年都有<b>初中生</b>站上 NOI 赛场拿金牌，进国家集训队、保送清北<small>他们不是天才，只是比你早几年开始、比你多写几千行代码</small></li><li>信息学竞赛是五大学科竞赛之一，也是唯一"用计算机解题"的那一个</li><li>今天这节课，是你通往那条路的<b>第一步</b></li></ul><div class="box gold"><span class="lb">今天的目标</span>不只是"会写 Hello World"，而是理解竞赛的规则、思维方式，以及你未来三年可以怎么走。</div></section>
+<section class="slide"><div class="kicker">开场</div><h2>为什么要学信息竞赛</h2><ul class="points"><li>五大学科竞赛之一，也是唯一一个<b>用计算机解题</b>的竞赛</li><li>每年都有初中生站上 NOI 赛场拿奖、进集训队、保送清北</li><li>真正带走的，是"把复杂问题拆成一步步"的能力</li></ul><div class="box gold"><span class="lb">今天先不谈那么远</span>先把第一行代码跑起来，亲手让电脑按你的想法做事——这本身就是件很酷的事。</div></section>
 
-<section class="slide"><div class="kicker">本节目标</div><h2>今天要搞清楚四件事</h2><ul class="points"><li>信息学竞赛<b>考什么</b>、怎么晋级</li><li>为什么要投入时间学它——回报在哪里</li><li>C++ 为什么是竞赛的主力语言</li><li>写出第一个程序，并读懂它的每一部分</li></ul></section>
+<section class="slide has-figure"><div class="kicker">赛事与题型</div><h2>比赛怎么比，考什么</h2><ul class="points"><li>路线：<b>CSP-J → CSP-S → 省选 → NOI</b>，最强者走向 IOI</li><li>每一级都分<b>初赛</b>和<b>复赛</b>两关</li><li>初赛：单选、判断、读程序、完善程序——<b>全是选择题</b></li><li>复赛：<b>编程题</b>，要上机写代码；CSP-S 及以后基本都是编程</li></ul><figure class="figure"><img src="../assets/img/w01-path.svg" alt="CSP-J 到 IOI 的竞赛晋级路线" decoding="async"><figcaption>晋级路线：CSP-J → CSP-S → 省选 → NOI → IOI</figcaption></figure></section>
 
-<section class="slide has-figure"><div class="kicker">赛事体系</div><h2>一条清晰的晋级路线</h2><ul class="points"><li><b>CSP-J</b>：入门级，我们先攻克它</li><li><b>CSP-S</b>：提高级，难度明显上一台阶</li><li><b>NOIP → 省选 → NOI</b>：从省队打到全国赛场</li><li>顶尖选手进国家集训队，站上 <b>IOI</b> 国际舞台</li></ul><figure class="figure"><img src="../assets/img/w01-path.svg" alt="CSP-J 到 IOI 的竞赛晋级路线" width="900" decoding="async"><figcaption>信息学竞赛晋级路线：从 CSP-J 到 IOI</figcaption></figure></section>
+<section class="slide has-figure"><div class="kicker">竞赛规则</div><h2>竞赛编程，和平时不太一样</h2><ul class="points"><li>题目只给<b>输入格式</b>和<b>输出要求</b>，不告诉你怎么写</li><li>程序从<b>标准输入</b>读数据，把答案写到<b>标准输出</b></li><li>输出不能有多余文字——多写"答案是"三个字都算错</li><li>评测机用多组数据跑你的程序，全过才算满分</li></ul><figure class="figure"><img src="../assets/img/w01-prog.png" alt="读题、写程序、提交、评测的流程" decoding="async"><figcaption>竞赛流程：读题 → 写程序 → 提交 → 评测</figcaption></figure></section>
 
-<section class="slide"><div class="kicker">竞赛内容</div><h2>竞赛到底考什么</h2><ul class="points"><li>不是考你背语法，而是考<b>用算法解决问题</b><small>比如：给定上万条数据，设计一个最快的方案找出答案</small></li><li>两大核心：<b>算法</b>（解决问题的思路）+ <b>数据结构</b>（组织数据的方式）</li><li>题型：单选、判断、读程序、完善程序、编程题</li><li>难点在"想到方法"和"写对写快"，不在"记住语句"</li></ul><div class="box"><span class="lb">一句话</span>语法只是工具，思维才是竞赛的主角。这也是为什么选拔班的课可以直接讲深一些。</div></section>
+<section class="slide"><div class="kicker">本节目标</div><h2>这节课，只学会三件事</h2><ul class="points"><li>认识 C++ 程序的<b>固定框架</b></li><li>用 <code>cout</code> 把内容<b>输出</b>到屏幕</li><li>照着框架写出第一个程序，并让它跑起来</li></ul><div class="box"><span class="lb">别贪多</span>一两节课只盯住这三件事。框架熟了、能输入输出了，后面的变量、算法才接得上。</div></section>
 
-<section class="slide"><div class="kicker">为什么学</div><h2>投入的时间，会换来什么</h2><ul class="points"><li><b>升学通道</b>：强基计划、综合评价，以及省一以上奖项带来的机会</li><li><b>思维能力</b>：把复杂问题拆成清晰步骤——这种能力受益终身</li><li><b>AI 时代的核心竞争力</b>：会提问、会拆解、会和机器协作</li><li><b>一群同行的人</b>：和你一样爱动脑的伙伴</li></ul><div class="box gold"><span class="lb">悄悄说</span>很多同学觉得"数学好就够了"，但竞赛要求把数学想法变成能在 1 秒内跑完的程序——这又是另一层能力。</div></section>
-
-<section class="slide has-figure"><div class="kicker">竞赛规则</div><h2>竞赛编程和普通编程，不一样</h2><ul class="points"><li>题目<b>不提示</b>你怎么写，只给输入格式和输出要求</li><li>程序从<b>标准输入</b>读数据，把答案写到<b>标准输出</b></li><li>不能有多余文字——"答案是"三个字都会让你 WA</li><li>评测机有多组测试，全部通过才满分</li></ul><figure class="figure"><img src="../assets/img/w01-prog.png" alt="读题、写程序、提交、评测的流程" width="1100" decoding="async"><figcaption>竞赛流程：读题 → 写程序 → 提交 → 评测</figcaption></figure></section>
-
-<section class="slide"><div class="kicker">判题机制</div><h2>认识评测结果</h2><ul class="points"><li><b>AC</b> Accepted：全对，通过</li><li><b>WA</b> Wrong Answer：输出不对（格式、边界都可能出错）</li><li><b>CE</b> Compile Error：编译不过，语法有错</li><li><b>TLE / RE</b>：超时 / 运行时崩溃，常因死循环或数组越界</li></ul><div class="box"><span class="lb">竞赛习惯</span>拿到 WA 别慌：先对样例、再查边界、最后想漏掉的情况。调试能力就是这么练出来的，配套 OJ 会实时给你反馈。</div></section>
-
-<section class="slide"><div class="kicker">认识语言</div><h2>为什么竞赛选 C++</h2><ul class="points"><li><b>快</b>：运行效率接近底层，同样算法能处理更大规模数据</li><li><b>官方</b>：CSP、NOIP、NOI 都支持，是信息学竞赛的事实标准</li><li><b>生态好</b>：资料、题解、算法模板最丰富，OI-wiki 几乎是"竞赛百科全书"</li><li>学会 C++，再学 Python / Java 会非常轻松</li></ul><div class="badges"><span class="badge">CSP 官方语言</span><span class="badge">运行速度快</span><span class="badge">算法资料最多</span><span class="badge gray">进阶：C++17 / 20</span></div></section>
-
-<section class="slide"><div class="kicker">知识讲解</div><h2>第一个程序：逐行拆开看</h2><pre>#include &lt;iostream&gt;
+<section class="slide"><div class="kicker">知识讲解</div><h2>第一个程序，逐行看</h2><pre>#include &lt;bits/stdc++.h&gt;
 using namespace std;
 
 int main() {
     cout &lt;&lt; "Hello, OI!" &lt;&lt; endl;
     return 0;
-}</pre><ul class="points" style="margin-top:.8rem"><li><code>#include &lt;iostream&gt;</code>：把输入输出"工具箱"包含进来<small>没有它，cout 就不认识</small></li><li><code>using namespace std;</code>：使用标准命名空间，才能直接写 cout</li><li><code>int main()</code>：程序入口，返回值类型是 int</li><li><code>cout &lt;&lt; ... &lt;&lt; endl;</code>：输出并换行；语句末尾要有分号</li></ul></section>
+}</pre><ul class="points" style="margin-top:.8rem"><li>第一行先照着写，它把要用的东西都准备好了<small>开头几行不用急着弄懂，抄熟了自然就明白了</small></li><li><code>using namespace std;</code> 和 <code>int main()</code> 都是固定写法</li><li>程序从 main 的大括号里开始执行</li><li><code>cout &lt;&lt; ... &lt;&lt; endl;</code>：显示引号里的内容并换行，末尾要有分号</li></ul></section>
 
-<section class="slide"><div class="kicker">深入一点</div><h2>endl 和 "\n" 有什么不同</h2><ul class="points"><li><code>endl</code> = 换行 + <b>刷新缓冲区</b>，立刻把内容送到屏幕</li><li><code>"\n"</code> 只换行，不强制刷新，通常更快</li><li>竞赛中输出量大时用 <code>"\n"</code> 更省时间，避免 TLE</li></ul><pre>cout &lt;&lt; "Hi" &lt;&lt; endl;   // 换行并刷新
-cout &lt;&lt; "Hi\n";          // 只换行，更高效</pre><div class="box"><span class="lb">易错点</span>引号、分号、尖括号必须是<b>英文半角</b>。中文引号看着像，编译一定报错——CE 是新手最常见的绊脚石。</div></section>
+<section class="slide"><div class="kicker">记框架</div><h2>这个"壳"，先照着抄</h2><ul class="points"><li>前两行 + main 的大括号，是<b>固定套路</b>，每个程序都长这样</li><li>要电脑做的事，写在 main 的大括号里面</li><li>一条语句写完，记得打分号 <code>;</code></li><li>引号、分号、尖括号都用<b>英文半角</b>，中文符号一定报错</li></ul><div class="box"><span class="lb">打个比方</span>就像写作文先学格式，代码框架先照抄。抄着抄着，你就记住它了——这是所有程序员的第一课。</div></section>
 
-<section class="slide has-figure"><div class="kicker">深入一点</div><h2>从源代码到运行结果</h2><ul class="points"><li>你写的 <code>.cpp</code> 是人能读懂的<b>源代码</b></li><li><b>编译器</b>把它翻译成机器指令，再链接成可执行程序</li><li>编译报错（CE）就发生在这一步，和运行无关</li><li>Dev-C++ 按 <b>F11</b>，一键完成"编译 + 运行"</li></ul><figure class="figure"><img src="../assets/img/w01-compile.png" alt="源代码经编译器变成可执行程序" width="1100" decoding="async"><figcaption>源代码 → 编译器 → 可执行程序 → 运行结果</figcaption></figure></section>
+<section class="slide"><div class="kicker">课堂挑战</div><h2>三关，闯一闯</h2><ul class="points"><li><b>第一关</b>：让屏幕输出 <code>Hello, OI!</code>，先跑通它</li><li><b>第二关</b>：改成输出你的名字，再加一句你想说的话</li><li><b>第三关</b>：只用 cout，输出下面这个三行的星号塔</li></ul><pre>*&#10;**&#10;***</pre><div class="box gold"><span class="lb">过关</span>三关都跑通后，去配套 OJ 做第 1 关的题，争取全部通过。</div></section>
 
-<section class="slide"><div class="kicker">课堂挑战</div><h2>动手：三关闯关</h2><ul class="points"><li><b>第一关</b>：让屏幕输出 <code>Hello, OI!</code>，跑通它</li><li><b>第二关</b>：改成输出你的名字 + 一句"我要进省队"</li><li><b>第三关</b>：只用 cout，输出三行星号塔 <code>* / ** / ***</code></li><li>过关后去配套 OJ 做第 1 关的题，争取全部 AC</li></ul><div class="box gold"><span class="lb">加分玩法</span>试着用 <code>"\n"</code> 代替 endl 再跑一遍；再故意漏掉分号，看看 CE 长什么样——见过报错，才不怕报错。</div></section>
-
-<section class="slide"><div class="kicker">本课小结</div><h2>带走的四句话</h2><ul class="points"><li>竞赛考算法与思维，语法只是工具</li><li>路线：CSP-J → CSP-S → NOIP → 省选 → NOI</li><li>程序从 main 开始，输出只给答案，多一个字都 WA</li><li>AC / WA / CE / TLE 是评测的语言，学会读懂它</li></ul><div class="box"><span class="lb">下节预告</span>第 2 课《变量与输入输出》：让程序读入数据，写出竞赛第一道经典题 A+B。</div></section>
+<section class="slide"><div class="kicker">本课小结</div><h2>带走三句话</h2><ul class="points"><li>信息竞赛分初赛（选择题）和复赛（编程题）</li><li>每个 C++ 程序都有固定框架，先照着抄</li><li><code>cout &lt;&lt; 内容 &lt;&lt; endl;</code> 输出一行；输出只给答案，多一个字都算错</li></ul><div class="box"><span class="lb">下节预告</span>第 2 课《变量与输入输出》：让程序读懂输入的数据，写出竞赛第一道经典题 A+B。</div></section>
 
 <script>
   const slides=document.querySelectorAll('.slide'); let cur=0;

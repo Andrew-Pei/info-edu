@@ -18,6 +18,14 @@
     return String(s == null ? '' : s).replace(/\s+/g, '').toLowerCase();
   }
 
+  /* 万能头兼容：课件统一用 #include <bits/stdc++.h>，浏览器解释器不认识它。
+   * 提交前把它展开成解释器支持的头文件集合，学生照课件抄写即可正常运行。 */
+  var UNIVERSAL_HEADER = '#include <iostream>\n#include <iomanip>\n#include <cstdio>\n#include <cmath>\n#include <cstring>\n#include <cstdlib>\n';
+  function expandUniversalHeader(code) {
+    return String(code == null ? '' : code)
+      .replace(/^[ \t]*#include\s*[<"]bits\/stdc\+\+\.h[>"][ \t]*\r?\n?/gmi, UNIVERSAL_HEADER);
+  }
+
   /* 输出比对：逐行、逐词；数字按数值比较，允许 1e-6 误差 */
   function compareOutput(actual, expected) {
     var a = normalize(actual), b = normalize(expected);
@@ -98,6 +106,7 @@
   }
 
   function runCode(code, input, timeout) {
+    code = expandUniversalHeader(code);
     var t = timeout || 1500;
     var w = worker || spawnWorker();
     if (!w) return runLocal(code, input, t);

@@ -372,6 +372,7 @@
       '<div class="problem-card"><div class="pc-head"><span class="tag">' + typeName(p.type) + '</span>' +
       (p.adv ? '<span class="tag adv-tag">进阶</span>' : '') + '<span class="tag">' + p.points + ' 分</span>' + (isSolved(p.id) ? '<span class="tag ok-tag">已通过</span>' : (r ? '<span class="tag warn-tag">' + r.tries + ' 次</span>' : '')) + '</div>' +
       '<h1>' + esc(p.title) + '</h1><div class="pc-desc no-copy">' + mdInline(p.desc) + '</div>' +
+      (p.figure ? '<div class="pc-figure" style="margin:1rem 0"><img src="' + esc(p.figure) + '" alt="输出形状示意" style="max-width:100%;border:1px solid var(--line,#e5e5e5);border-radius:6px;"></div>' : '') +
       (p.snippet ? '<pre class="code-block no-copy">' + hl(p.snippet) + '</pre>' : '') +
       (p.type === 'code' ? '<div class="tips">不支持 <code>string</code> / <code>vector</code> / <code>max()</code> / <code>min()</code></div>' : '') +
       '</div>';

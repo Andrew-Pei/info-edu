@@ -12,10 +12,17 @@ const ROOT = path.resolve(__dirname, '..');
 const bundle = fs.readFileSync(path.join(ROOT, 'vendor/jscpp.js'), 'utf8');
 const JSCPP = (function () { eval(bundle); return globalThis.JSCPP || JSCPP; })();
 
+// 与网页判题一致：把万能头展开成解释器认识的头文件集合
+const UNIVERSAL_HEADER = '#include <iostream>\n#include <iomanip>\n#include <cstdio>\n#include <cmath>\n#include <cstring>\n#include <cstdlib>\n';
+function expandUniversalHeader(code) {
+  return String(code == null ? '' : code)
+    .replace(/^[ \t]*#include\s*[<"]bits\/stdc\+\+\.h[>"][ \t]*\r?\n?/gmi, UNIVERSAL_HEADER);
+}
+
 function runCpp(code, input, timeout) {
   const out = [];
   try {
-    JSCPP.run(code, input || '', {
+    JSCPP.run(expandUniversalHeader(code), input || '', {
       stdio: { write: s => out.push(s) },
       maxTimeout: timeout || 1500
     });

@@ -34,6 +34,11 @@
   .codebox .copybtn:hover { color:var(--accent); border-color:var(--accent); }
   .rule { width:4rem; height:4px; background:var(--accent); margin-bottom:1.6rem; }
   .sub { margin-top:1.6rem; font-size:1.08rem; color:var(--muted); letter-spacing:.1em; }
+  figure.figure { margin-top:1rem; }
+  figure.figure img { max-width:100%; max-height:34vh; border:1px solid var(--line); border-radius:6px; }
+  figure.figure figcaption { font-size:.85rem; color:var(--muted); margin-top:.5rem; }
+  .slide.has-figure { padding-right:5vw; }
+  .slide.has-figure ul.points li { font-size:1.05rem; margin-bottom:.6rem; }
   #progress { position:fixed; top:0; left:0; height:3px; background:var(--accent); transition:width .3s; z-index:10; }
   #pager { position:fixed; bottom:1.6rem; right:2.4rem; font-size:.85rem; color:var(--muted); letter-spacing:.1em; z-index:10; }
   #nav { position:fixed; bottom:1.2rem; left:2.4rem; z-index:10; display:flex; gap:.6rem; }
@@ -48,63 +53,36 @@
 <div id="pager"></div>
 <div id="nav"><button id="prev">←</button><button id="next">→</button></div>
 
-<section class="slide cover"><div class="rule"></div><h1>变量与<span class="a">输入输出</span><br>让程序读懂世界</h1><div class="sub">初一信息竞赛入门 · 第 2 课 · 选拔班</div></section>
+<section class="slide cover"><div class="rule"></div><h1>变量与<span class="a">输入输出</span><br>让程序读懂数据</h1><div class="sub">初一信息竞赛入门 · 第 2 课 · 选拔班</div></section>
 
-<section class="slide"><div class="kicker">上节回顾</div><h2>上节课，我们带走了什么</h2><ul class="points"><li>竞赛考<b>算法与思维</b>，程序从 main 开始</li><li>输出只给答案，多一个字都会 WA</li><li><code>cout &lt;&lt; ... &lt;&lt; endl;</code> 输出一行</li></ul><div class="box"><span class="lb">思考</span>如果程序只能"说"，不能"听"，它能解决的问题很有限。今天让它学会读入数据——竞赛题几乎都要先读输入。</div></section>
+<section class="slide"><div class="kicker">上节回顾</div><h2>上节课，我们学会了什么</h2><ul class="points"><li>每个 C++ 程序都有<b>固定框架</b>，先照着抄</li><li><code>cout &lt;&lt; 内容 &lt;&lt; endl;</code> 把内容输出到屏幕</li><li>输出只给答案，多一个字都算错</li></ul><div class="box"><span class="lb">思考</span>目前程序只会"说"，不会"听"。可竞赛题几乎都要先读入数据再算答案。今天，就让它学会读输入。</div></section>
 
-<section class="slide"><div class="kicker">本节目标</div><h2>今天要拿下四件事</h2><ul class="points"><li>理解变量的本质，认识常见数据类型的<b>范围</b></li><li>知道 int 会溢出、double 有精度误差——竞赛常考的坑</li><li>熟练用 cin 读输入、cout 输出（含格式化）</li><li>写出经典 A+B，并挑战几道有难度的题</li></ul></section>
+<section class="slide"><div class="kicker">本节目标</div><h2>这节课，只学会四件事</h2><ul class="points"><li><b>如何声明变量</b>——给数据起个名字、留个位置</li><li><b>变量有什么用、为什么要声明</b></li><li>用 <code>cin</code> 读输入、用 <code>cout</code> 输出</li><li>写出竞赛第一道经典题 <b>A+B</b></li></ul></section>
 
-<section class="slide has-figure"><div class="kicker">知识讲解</div><h2>变量的本质：内存里的盒子</h2><ul class="points"><li>变量是内存中一块<b>有名字的空间</b>，用来存数据</li><li>声明 <code>int a;</code> 就是向内存申请一个能放整数的盒子</li><li>类型决定盒子<b>多大</b>、能装<b>什么</b></li><li>同一个名字，随时可以换成新的值</li></ul><figure class="figure"><img src="../assets/img/w02-box.png" alt="变量是贴了名字的盒子" width="1100" decoding="async"><figcaption>变量 = 贴了名字、装着数据的内存盒子</figcaption></figure></section>
+<section class="slide has-figure"><div class="kicker">变量</div><h2>变量是什么：内存里的盒子</h2><ul class="points"><li>变量就是内存里一块<b>有名字的空间</b>，用来装数据</li><li>写 <code>int a;</code>，就是申请一个能装整数的盒子，取名叫 a</li><li>盒子里装什么，就用 <code>a = 5;</code> 放进去</li><li>同一个盒子，随时可以换成新的值</li></ul><figure class="figure"><img src="../assets/img/w02-box.png" alt="变量是贴了名字的盒子" decoding="async"><figcaption>变量 = 贴了名字、装着数据的内存盒子</figcaption></figure></section>
 
-<section class="slide has-figure"><div class="kicker">知识讲解</div><h2>类型决定盒子大小</h2><ul class="points"><li>整数家族：<code>short</code> / <code>int</code> / <code>long long</code>，范围是 2 的幂次</li><li><code>int</code> 约 ±21 亿，竞赛里最常用</li><li><code>double</code> 存小数，约 15 位有效数字</li><li>选类型就像选盒子：装得下、别浪费</li></ul><figure class="figure"><img src="../assets/img/w02-types.svg" alt="常见整数类型与取值范围" width="900" decoding="async"><figcaption>常见类型的字节数与取值范围</figcaption></figure></section>
+<section class="slide"><div class="kicker">变量</div><h2>为什么要声明变量</h2><ul class="points"><li><b>给数据起名字</b>：有了名字，才能反复用它去计算</li><li><b>先声明再用</b>：电脑要先知道有这个盒子，才能往里放东西</li><li><b>类型决定装什么</b>：<code>int</code> 装整数，<code>double</code> 装小数</li><li>不开盒子就直接放东西，程序会报错</li></ul><pre>int a;        // 声明：申请一个叫 a 的整数盒子
+a = 5;        // 赋值：把 5 放进去
+cout &lt;&lt; a;   // 使用：把盒子里的值拿出来</pre></section>
 
-<section class="slide"><div class="kicker">竞赛陷阱</div><h2>int 会溢出：21亿 + 1 的悲剧</h2><ul class="points"><li>int 能表示的最大整数约 <b>2147483647</b>（2³¹−1）</li><li>再加 1，值会"绕回"成 <b>−2147483648</b>，答案全错</li><li>这就是<b>溢出</b>：盒子的东西装不下了</li><li>竞赛中看到题目给的数据范围很大，就要警惕</li></ul><pre>int x = 2147483647;
-cout &lt;&lt; x + 1 &lt;&lt; endl;
-// 输出 -2147483648，而不是 2147483648！</pre><div class="box"><span class="lb">注意</span>本 OJ 的浏览器判题暂不支持 long long；做大数题时用 int 以内的数据，或用 Dev-C++ 本地跑 long long。</div></section>
+<section class="slide"><div class="kicker">变量</div><h2>赋值与起名的小规矩</h2><ul class="points"><li><code>=</code> 是<b>赋值</b>：把右边的值放进左边的盒子，不是数学的"等于"</li><li>后一次赋值会<b>覆盖</b>旧值：<code>a=5; a=10;</code> 之后 a 是 10</li><li>名字只能用字母、数字、下划线，<b>不能数字开头</b></li><li>尽量见名知意：<code>sum</code> 一看就懂，<code>a1</code> 过几天自己都不认识</li></ul><pre>int x = 5;
+x = 10;         // 5 被换成了 10
+int y = x + 3;  // y 得到 13</pre></section>
 
-<section class="slide"><div class="kicker">竞赛陷阱</div><h2>double 的精度误差</h2><ul class="points"><li>小数在计算机里是<b>近似</b>存的，会有微小误差</li><li><code>0.1 + 0.2</code> 可能不等于 <code>0.3</code></li><li>比较小数不能写 <code>if (a == b)</code>，要判断差的绝对值是否很小</li></ul><pre>double a = 0.1 + 0.2;
-cout &lt;&lt; a &lt;&lt; endl;              // 可能是 0.3 也可能有尾差
-// 正确判等思路：fabs(a - b) &lt; 1e-6</pre><div class="box"><span class="lb">输出格式</span>题目要求"保留 2 位小数"时用 <code>fixed &lt;&lt; setprecision(2)</code>，加 <code>#include &lt;iomanip&gt;</code>。格式不对也会 WA。</div></section>
+<section class="slide has-figure"><div class="kicker">输入输出</div><h2>cin：程序开始"听"了</h2><ul class="points"><li><code>cin &gt;&gt; a;</code>：读一个数，放进变量 a</li><li>能连读多个：<code>cin &gt;&gt; a &gt;&gt; b;</code>，用空格或换行隔开</li><li>方向别弄反：<b>输出是 &lt;&lt;，输入是 &gt;&gt;</b></li><li>评测机自动把测试数据喂给程序，屏幕上看不到人敲键盘</li></ul><figure class="figure"><img src="../assets/img/w02-io.png" alt="cout 输出、cin 输入" decoding="async"><figcaption>cout 往外送答案，cin 从外面收数据</figcaption></figure></section>
 
-<section class="slide has-figure"><div class="kicker">知识讲解</div><h2>char：字符其实是数字</h2><ul class="points"><li><code>char</code> 存单个字符，用<b>单引号</b>：<code>'A'</code></li><li>字符在内存里是<b>ASCII 码</b>：<code>'A'</code>=65，<code>'a'</code>=97，<code>'0'</code>=48</li><li>因此字符能做加减：<code>'a' - 'A'</code> 等于 32</li><li>大写转小写：加上 32；数字字符转数值：<code>c - '0'</code></li></ul><pre>char c = 'A';
-cout &lt;&lt; (int)c &lt;&lt; endl;       // 65
-cout &lt;&lt; char(c + 32) &lt;&lt; endl;  // a</pre><figure class="figure"><img src="../assets/img/w02-io.png" alt="cout 输出、cin 输入" width="1100" decoding="async"><figcaption>cout 往输出送答案，cin 从输入收数据</figcaption></figure></section>
-
-<section class="slide"><div class="kicker">知识讲解</div><h2>赋值与命名</h2><ul class="points"><li><code>=</code> 是<b>赋值</b>：把右边的值装进左边的盒子，不是数学的"等于"</li><li>先声明，再使用；后一次赋值会覆盖旧值</li><li>名字只能用字母、数字、下划线，<b>不能数字开头</b></li><li>见名知意、区分大小写：<code>sum</code> 好懂，<code>a1</code> 天书</li></ul><pre>int x = 5;
-x = 10;        // 5 被替换成 10
-int y = x + 3; // y = 13
-int _count = 0; // 合法：下划线开头</pre></section>
-
-<section class="slide"><div class="kicker">知识讲解</div><h2>cin：程序开始"听"了</h2><ul class="points"><li><code>cin &gt;&gt; a;</code>：从输入读一个数，存进 a</li><li>能连读多个：<code>cin &gt;&gt; a &gt;&gt; b;</code>，用空格或换行隔开</li><li>cin 自动跳过空白（空格、回车、制表符）</li><li>方向别搞反：<b>输出是 &lt;&lt;，输入是 &gt;&gt;</b></li></ul><pre>int a, b;
-cin &gt;&gt; a &gt;&gt; b;
-cout &lt;&lt; a + b &lt;&lt; endl;</pre><div class="box"><span class="lb">竞赛视角</span>评测机把测试数据自动喂给程序，cin 直接读到数据，屏幕上看不到人敲键盘。你要做的，是按题目说的顺序把变量读对。</div></section>
-
-<section class="slide"><div class="kicker">竞赛经典</div><h2>A + B 问题</h2><ul class="points"><li>输入两个整数 a、b，输出它们的和——竞赛界"Hello World"</li><li>输出<b>只要一个数字</b>加换行，不能有提示语</li><li>进阶：题目常有多组数据，用 <code>while (cin &gt;&gt; a &gt;&gt; b)</code> 一直读到输入结束</li></ul><pre>#include &lt;iostream&gt;
+<section class="slide"><div class="kicker">竞赛经典</div><h2>A + B 问题</h2><ul class="points"><li>输入两个整数 a、b，输出它们的和——竞赛界的"Hello World"</li><li>先<b>声明</b>变量，再 <code>cin</code> 读入，最后 <code>cout</code> 输出</li><li>输出<b>只要一个数字</b>加换行，不能写提示语</li></ul><pre>#include &lt;bits/stdc++.h&gt;
 using namespace std;
 int main() {
     int a, b;
     cin &gt;&gt; a &gt;&gt; b;
     cout &lt;&lt; a + b &lt;&lt; endl;
     return 0;
-}</pre><div class="box gold"><span class="lb">挑战</span>OJ 里 A+B 有 4 组以上测试点，包括负数、0、大数。全过才是 AC——别只试样例就交。</div></section>
+}</pre><div class="box gold"><span class="lb">挑战</span>去 OJ 做 A+B，把样例和几组隐藏数据都跑通，才算真正过关。</div></section>
 
-<section class="slide"><div class="kicker">格式化输出</div><h2>让输出符合题目要求</h2><ul class="points"><li>保留小数：<code>cout &lt;&lt; fixed &lt;&lt; setprecision(2) &lt;&lt; x;</code></li><li>需要 <code>#include &lt;iomanip&gt;</code></li><li>要求"每个数一行"就加 endl；要求"空格隔开"就输出空格</li><li>格式是评测的一部分，差一个空格就 WA</li></ul><pre>#include &lt;iostream&gt;
-#include &lt;iomanip&gt;
-using namespace std;
-int main() {
-    double pi = 3.14159;
-    cout &lt;&lt; fixed &lt;&lt; setprecision(2) &lt;&lt; pi &lt;&lt; endl;
-    return 0;  // 输出 3.14
-}</pre></section>
+<section class="slide"><div class="kicker">课堂挑战</div><h2>动手：从入门到趣味</h2><ul class="points"><li><b>入门</b>：A+B、两倍的数——先熟悉"读入 → 计算 → 输出"</li><li><b>入门</b>：交换输出、求三个数的和</li><li><b>趣味数学</b>：鸡兔同笼——输入头数和脚数，算出鸡和兔各几只</li></ul><div class="box"><span class="lb">过关标准</span>不是"样例对了"就行，而是所有测试点都过。想想边界情况：输入是 0、是负数时会怎样？</div></section>
 
-<section class="slide"><div class="kicker">思维拓展</div><h2>用取余拆数字：竞赛高频技巧</h2><ul class="points"><li><code>/</code> 整除、<code>%</code> 取余，两个整数相除会丢掉小数</li><li>取个位数用 <code>n % 10</code>；去掉个位数用 <code>n / 10</code></li><li>反复这两个操作，就能把数字的每一位拆出来</li><li>时间换算、数字反转、进制转换，全靠它</li></ul><pre>int n = 3661;
-cout &lt;&lt; n / 3600 &lt;&lt; "时"           // 1
-     &lt;&lt; n / 60 % 60 &lt;&lt; "分"       // 1
-     &lt;&lt; n % 60 &lt;&lt; "秒" &lt;&lt; endl;    // 1</pre><div class="box"><span class="lb">为什么重要</span>这是从"套公式"走向"想方法"的第一步。OJ 的进阶题就是围绕它设计的。</div></section>
-
-<section class="slide"><div class="kicker">课堂挑战</div><h2>动手：从基础到进阶</h2><ul class="points"><li><b>基础</b>：A+B、两倍的数，在 OJ 上争取 AC</li><li><b>进阶</b>：时间换算（3661 秒 → 1:1:1）、交换输出</li><li><b>趣味</b>：输入一个大写字母，输出它的小写形式</li><li><b>自测</b>：故意写 <code>1 2 3</code> 给只读两个数的程序，看看它怎么处理</li></ul><div class="box gold"><span class="lb">过关标准</span>不是"跑出样例"，而是"能想过所有隐藏测试点"。这就是竞赛和作业的分水岭。</div></section>
-
-<section class="slide"><div class="kicker">本课小结</div><h2>带走的五句话</h2><ul class="points"><li>变量 = 有名字、有类型的内存盒子</li><li>int 会溢出、double 有误差，数据范围要看清</li><li><code>cout &lt;&lt;</code> 出、<code>cin &gt;&gt;</code> 入，方向相反</li><li>字符是 ASCII 码，能做加减</li><li><code>/</code> 和 <code>%</code> 拆数字，是算法的起点</li></ul><div class="box"><span class="lb">下节预告</span>第 3 课《运算符与表达式》：整除、取余、比较运算，以及竞赛最常用的"枚举"思想。</div></section>
+<section class="slide"><div class="kicker">本课小结</div><h2>带走四句话</h2><ul class="points"><li>变量 = 有名字的内存盒子，先声明、再赋值、后使用</li><li>声明是为了给数据起名、留位置，让电脑认识它</li><li><code>cin &gt;&gt;</code> 读入、<code>cout &lt;&lt;</code> 输出，方向相反</li><li>A+B 的套路：声明 → 读入 → 计算 → 输出</li></ul><div class="box"><span class="lb">下节预告</span>第 3 课《运算符与表达式》：加减乘除、整除取余，以及竞赛最常用的"枚举"思想。</div></section>
 
 <script>
   const slides=document.querySelectorAll('.slide'); let cur=0;
