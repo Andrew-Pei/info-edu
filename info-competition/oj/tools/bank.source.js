@@ -7,9 +7,10 @@
  * 全部代码用万能头 #include <bits/stdc++.h>（判题端会自动展开，学生照抄即可）。
  * 题目 id 用 c1-/c2- 前缀，与原 cpp-oj 的 w1-/w2- 完全隔离，互不串成绩。
  *
- * 判题引擎 JSCPP 支持：cin/cout、int/double/char、if、for/while、数组、
- * 函数、递归、iomanip、cmath、cstdio、三目；不支持 long long / string /
- * vector / sort。本题库只用入门范围：变量、四则运算、cout/cin。
+ * 判题引擎 JSCPP（已改造为 BigInt 内核，完整支持 64 位 long long）支持：
+ * cin/cout、int/double/char、long long、if、for/while、数组、函数、递归、
+ * iomanip、cmath、cstdio、三目；仍不支持 string / vector / sort 等 STL。
+ * long long 可精确到 9.2×10¹⁸（含字面量与四则运算），见 c2-12、c2-13。
  *
  * 题型 type:
  *   choice  单选  options[] + answer(下标)
@@ -166,7 +167,21 @@ module.exports = {
           starter: '#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int h, f;\n    cin >> h >> f;\n    // 兔 4 脚、鸡 2 脚；先算兔，再用总头数减出鸡\n\n    return 0;\n}',
           tests: [{ in: '35 94\n' }, { in: '10 32\n' }, { in: '1 4\n' }],
           solution: '#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int h, f;\n    cin >> h >> f;\n    int rabbit = (f - 2 * h) / 2;\n    int chicken = h - rabbit;\n    cout << rabbit << " " << chicken << endl;\n    return 0;\n}',
-          analysis: '假设全是鸡有 2h 只脚，多出的脚 f-2h 都是兔子多出的 2 只脚，兔 = (f-2h)/2，鸡 = h-兔。古老趣味题，一步算出。' }
+          analysis: '假设全是鸡有 2h 只脚，多出的脚 f-2h 都是兔子多出的 2 只脚，兔 = (f-2h)/2，鸡 = h-兔。古老趣味题，一步算出。' },
+        { id: 'c2-12', type: 'code', title: '大数读出来（long long）', points: 20,
+          desc: 'int 最大约 21 亿，装不下更大的整数。输入一个可能很大的整数 n（最大到 9×10¹⁸），原样输出它。提示：把变量声明为 long long。',
+          snippet: '输入：10000000000\n输出：10000000000',
+          starter: '#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    long long n;\n    cin >> n;\n    // 原样输出 n\n\n    return 0;\n}',
+          tests: [{ in: '10000000000\n' }, { in: '9007199254740993\n' }, { in: '1000000000000000000\n' }, { in: '-9223372036854775807\n' }],
+          solution: '#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    long long n;\n    cin >> n;\n    cout << n << endl;\n    return 0;\n}',
+          analysis: 'int 只有约 21 亿的范围，更大的数要用 long long（约 9.2×10¹⁸）。cin/cout 读写 long long 和 int 写法完全一样，只是变量类型换成 long long。' },
+        { id: 'c2-13', type: 'code', title: '大数相乘（CSP-J 真题考点）', points: 20,
+          desc: '输入两个整数 a、b（都在 10⁹ 以内），输出它们的乘积。注意：a*b 的结果会超过 int 范围，两个乘数都要先声明为 long long。这是 CSP-J 复赛的高频考点。',
+          snippet: '输入：100000 100000\n输出：10000000000',
+          starter: '#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    long long a, b;\n    cin >> a >> b;\n    // 输出 a * b\n\n    return 0;\n}',
+          tests: [{ in: '100000 100000\n' }, { in: '1000000000 1000000000\n' }, { in: '123456 1000000\n' }, { in: '-100000 100000\n' }],
+          solution: '#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    long long a, b;\n    cin >> a >> b;\n    cout << a * b << endl;\n    return 0;\n}',
+          analysis: '10⁹ × 10⁹ = 10¹⁸，远超 int 的 21 亿，必须用 long long。关键：乘号两边的变量都要是 long long；如果只把结果赋给 long long、而 a、b 还是 int，右边会先按 int 算错再赋值，这就是经典的"爆 int"。CSP-J 2022 复赛第一题《乘方》考的就是这个。' }
       ]
     }
   ]

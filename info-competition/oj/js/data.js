@@ -4,8 +4,8 @@ window.OJ_DATA = {
     "title": "信息竞赛入门 OJ",
     "school": "重庆八中",
     "version": 1,
-    "totalProblems": 22,
-    "totalPoints": 340
+    "totalProblems": 24,
+    "totalPoints": 380
   },
   "weeks": [
     {
@@ -328,6 +328,52 @@ window.OJ_DATA = {
             },
             {
               "in": "1 4\n"
+            }
+          ]
+        },
+        {
+          "id": "c2-12",
+          "type": "code",
+          "title": "大数读出来（long long）",
+          "points": 20,
+          "desc": "int 最大约 21 亿，装不下更大的整数。输入一个可能很大的整数 n（最大到 9×10¹⁸），原样输出它。提示：把变量声明为 long long。",
+          "snippet": "输入：10000000000\n输出：10000000000",
+          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    long long n;\n    cin >> n;\n    // 原样输出 n\n\n    return 0;\n}",
+          "tests": [
+            {
+              "in": "10000000000\n"
+            },
+            {
+              "in": "9007199254740993\n"
+            },
+            {
+              "in": "1000000000000000000\n"
+            },
+            {
+              "in": "-9223372036854775807\n"
+            }
+          ]
+        },
+        {
+          "id": "c2-13",
+          "type": "code",
+          "title": "大数相乘（CSP-J 真题考点）",
+          "points": 20,
+          "desc": "输入两个整数 a、b（都在 10⁹ 以内），输出它们的乘积。注意：a*b 的结果会超过 int 范围，两个乘数都要先声明为 long long。这是 CSP-J 复赛的高频考点。",
+          "snippet": "输入：100000 100000\n输出：10000000000",
+          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    long long a, b;\n    cin >> a >> b;\n    // 输出 a * b\n\n    return 0;\n}",
+          "tests": [
+            {
+              "in": "100000 100000\n"
+            },
+            {
+              "in": "1000000000 1000000000\n"
+            },
+            {
+              "in": "123456 1000000\n"
+            },
+            {
+              "in": "-100000 100000\n"
             }
           ]
         }

@@ -6,6 +6,7 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 
 global.window = global;
+global.document = global.document || {};  // 让 JSCPP bundle 走浏览器分支（导出 window.JSCPP），而非 Web Worker 分支
 delete global.Worker;                 // 强制走主线程降级路径，模拟无 Worker 环境
 function load(f) { (0, eval)(fs.readFileSync(path.join(ROOT, f), 'utf8')); }
 ['vendor/jscpp.js', 'js/data.js', 'js/answers.js', 'js/secure.js', 'js/judge.js'].forEach(load);
@@ -29,12 +30,12 @@ function assert(name, cond, extra) {
 
 (async function () {
   console.log('\n[1] 答案数据解码');
-  assert('118 题答案均已加载', Object.keys(problems).length === 118 && !!A.get('w1-1').analysis);
-  assert('选择题答案可读', A.get('w1-1').answer === 0);
-  assert('编程题期望输出可读', A.outs('w2-4').length === 4 && A.outs('w2-4')[0] === '8\n', JSON.stringify(A.outs('w2-4')));
+  assert('24 题答案均已加载', Object.keys(problems).length === 24 && !!A.get('c1-1').analysis);
+  assert('选择题答案可读', A.get('c1-1').answer === 0);
+  assert('编程题期望输出可读', A.outs('c2-7').length === 4 && A.outs('c2-7')[0] === '8\n', JSON.stringify(A.outs('c2-7')));
   assert('题库文件不含明文答案', !fs.readFileSync(path.join(ROOT, 'js/data.js'), 'utf8').includes('"answer"'));
 
-  console.log('\n[2] 20 道编程题：标准答案应全部 AC 满分');
+  console.log('\n[2] 12 道编程题：标准答案应全部 AC 满分');
   const codeProblems = problems.filter(p => p.type === 'code');
   for (const p of codeProblems) {
     const r = await J.judgeCode(p, solutions[p.id]);
@@ -44,9 +45,9 @@ function assert(name, cond, extra) {
   }
 
   console.log('\n[3] 错误代码分类');
-  const p2 = byId['w2-4'];
+  const p2 = byId['c2-7'];
   let r = await J.judgeCode(p2, '#include <iostream>\nusing namespace std;\nint main(){int a,b;cin>>a>>b;cout<<a-b<<endl;return 0;}');
-  // 「0 0」这一组差值恰好也是 0，会过 1 个测试点 → 应判 WA 并按比例给部分分
+  // A+B 题的 4 组测试点里写减法只在「0 0」这组侥幸通过 → 应判 WA 并按比例给部分分
   assert('部分测试点通过 → WA 且按比例给分', r.status === 'WA' && r.score > 0 && r.score < p2.points, r.status + ' ' + r.score);
 
   r = await J.judgeCode(p2, '#include <iostream>\nusing namespace std;\nint main(){int a,b;cin>>a>>b;cout<<999<<endl;return 0;}');
@@ -70,14 +71,12 @@ function assert(name, cond, extra) {
   assert('少一行不通过', !J.compareOutput('*\n**\n', '*\n**\n***\n'));
 
   console.log('\n[5] 客观题判题');
-  assert('单选正确', J.checkAnswer(byId['w1-1'], '0').pass);
-  assert('单选错误', !J.checkAnswer(byId['w1-1'], '1').pass);
-  assert('判断正确', J.checkAnswer(byId['w1-2'], 'true').pass);
-  assert('判断错误', !J.checkAnswer(byId['w1-2'], 'false').pass);
-  assert('读程序多行答案', J.checkAnswer(byId['w1-3'], 'Hello\nC++').pass);
-  assert('读程序答案错误', !J.checkAnswer(byId['w1-3'], 'Hello C++').pass);
-  assert('填空等价写法', J.checkAnswer(byId['w6-3'], ' i <= n ').pass);
-  assert('填空错误', !J.checkAnswer(byId['w6-3'], 'i<n').pass);
+  assert('单选正确', J.checkAnswer(byId['c1-1'], '0').pass);
+  assert('单选错误', !J.checkAnswer(byId['c1-1'], '1').pass);
+  assert('判断正确', J.checkAnswer(byId['c1-3'], 'true').pass);
+  assert('判断错误', !J.checkAnswer(byId['c1-3'], 'false').pass);
+  assert('读程序答案正确', J.checkAnswer(byId['c1-5'], 'Hello\nOI').pass);
+  assert('读程序答案错误', !J.checkAnswer(byId['c1-5'], 'Hello OI').pass);
 
   console.log('\n[6] 直接运行 / 自测运行');
   r = await J.runCode('#include <iostream>\nusing namespace std;\nint main(){int a;cin>>a;cout<<a*2<<endl;return 0;}', '21\n');

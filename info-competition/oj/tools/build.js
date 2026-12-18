@@ -9,8 +9,25 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 
 // 加载与网页完全相同的解释器
+// 新版 jscpp bundle 会在「无 document」环境下走 Web Worker 分支（挂 onmessage），
+// 而构建脚本运行在 Node 里，需要一个最小的 document/window stub 让它走浏览器分支，
+// 把 JSCPP 导出到全局。真实判题在浏览器 Web Worker 中不受影响。
 const bundle = fs.readFileSync(path.join(ROOT, 'vendor/jscpp.js'), 'utf8');
-const JSCPP = (function () { eval(bundle); return globalThis.JSCPP || JSCPP; })();
+const JSCPP = (function () {
+  const savedDocument = globalThis.document;
+  const savedWindow = globalThis.window;
+  globalThis.document = globalThis.document || {};
+  globalThis.window = globalThis.window || globalThis;
+  try {
+    eval(bundle);
+    return globalThis.JSCPP;
+  } finally {
+    if (savedDocument === undefined) delete globalThis.document;
+    else globalThis.document = savedDocument;
+    if (savedWindow === undefined) delete globalThis.window;
+    else globalThis.window = savedWindow;
+  }
+})();
 
 // 与网页判题一致：把万能头展开成解释器认识的头文件集合
 const UNIVERSAL_HEADER = '#include <iostream>\n#include <iomanip>\n#include <cstdio>\n#include <cmath>\n#include <cstring>\n#include <cstdlib>\n';

@@ -1,6 +1,6 @@
 # 教师参考答案
 
-共 2 周 / 22 题 / 340 分。
+共 2 周 / 24 题 / 380 分。
 
 ## 第 1 周 走进信息竞赛
 
@@ -247,4 +247,38 @@ int main(){
 ```
 
 讲评：假设全是鸡有 2h 只脚，多出的脚 f-2h 都是兔子多出的 2 只脚，兔 = (f-2h)/2，鸡 = h-兔。古老趣味题，一步算出。
+
+### c2-12 大数读出来（long long）（code，20 分）
+
+标准答案：
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main(){
+    long long n;
+    cin >> n;
+    cout << n << endl;
+    return 0;
+}
+```
+
+讲评：int 只有约 21 亿的范围，更大的数要用 long long（约 9.2×10¹⁸）。cin/cout 读写 long long 和 int 写法完全一样，只是变量类型换成 long long。
+
+### c2-13 大数相乘（CSP-J 真题考点）（code，20 分）
+
+标准答案：
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main(){
+    long long a, b;
+    cin >> a >> b;
+    cout << a * b << endl;
+    return 0;
+}
+```
+
+讲评：10⁹ × 10⁹ = 10¹⁸，远超 int 的 21 亿，必须用 long long。关键：乘号两边的变量都要是 long long；如果只把结果赋给 long long、而 a、b 还是 int，右边会先按 int 算错再赋值，这就是经典的"爆 int"。CSP-J 2022 复赛第一题《乘方》考的就是这个。
 
