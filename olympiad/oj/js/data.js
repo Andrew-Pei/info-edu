@@ -189,12 +189,12 @@ window.OJ_DATA = {
           "id": "c1-a5",
           "type": "code",
           "adv": true,
-          "title": "输出带引号的句子",
+          "title": "沙漏",
           "points": 30,
           "exact": true,
-          "desc": "只用 cout 输出一行文字：He said \"Hi\"（里面的双引号也要原样输出）。\n输入格式：没有输入。\n输出格式：一行 He said \"Hi\"，末尾换行。",
-          "snippet": "He said \"Hi\"",
-          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    // 字符串里面的双引号要写成转义形式\n\n    return 0;\n}",
+          "desc": "只用 cout 输出下面这个 5 行的沙漏：上下两行各 5 个星号，往里每层少 2 个星号，并居中。每行末尾换行，每行前面的空格也要原样输出。\n输入格式：没有输入。\n输出格式：5 行，第 1、5 行各 5 个星号，第 2、4 行是 1 个空格加 3 个星号，第 3 行是 2 个空格加 1 个星号。",
+          "snippet": "*****\n ***\n  *\n ***\n*****",
+          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    // 五行：每行先打前面的空格，再打星号\n\n    return 0;\n}",
           "tests": [
             {
               "in": ""

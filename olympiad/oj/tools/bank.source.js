@@ -122,13 +122,13 @@ module.exports = {
           tests: [{ in: '' }],
           solution: '#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    cout << "  *" << endl;\n    cout << " ***" << endl;\n    cout << "*****" << endl;\n    cout << " ***" << endl;\n    cout << "  *" << endl;\n    return 0;\n}',
           analysis: '前 3 行空格依次是 2、1、0 个，星号依次是 1、3、5 个；后 2 行与第 2、1 行对称。空格要写进字符串里面，例如两个空格加一个星号写成 "  *"。' },
-        { id: 'c1-a5', type: 'code', adv: true, title: '输出带引号的句子', points: 30, exact: true,
-          desc: '只用 cout 输出一行文字：He said "Hi"（里面的双引号也要原样输出）。\n输入格式：没有输入。\n输出格式：一行 He said "Hi"，末尾换行。',
-          snippet: 'He said "Hi"',
-          starter: '#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    // 字符串里面的双引号要写成转义形式\n\n    return 0;\n}',
+        { id: 'c1-a5', type: 'code', adv: true, title: '沙漏', points: 30, exact: true,
+          desc: '只用 cout 输出下面这个 5 行的沙漏：上下两行各 5 个星号，往里每层少 2 个星号，并居中。每行末尾换行，每行前面的空格也要原样输出。\n输入格式：没有输入。\n输出格式：5 行，第 1、5 行各 5 个星号，第 2、4 行是 1 个空格加 3 个星号，第 3 行是 2 个空格加 1 个星号。',
+          snippet: '*****\n ***\n  *\n ***\n*****',
+          starter: '#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    // 五行：每行先打前面的空格，再打星号\n\n    return 0;\n}',
           tests: [{ in: '' }],
-          solution: '#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    cout << "He said \\"Hi\\"" << endl;\n    return 0;\n}',
-          analysis: '双引号是字符串的起止符号。要在字符串内部输出双引号，必须写成转义字符 \\"，也就是 He said \\"Hi\\"。这是初赛「字符串字面量」的常考点。' }
+          solution: '#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    cout << "*****" << endl;\n    cout << " ***" << endl;\n    cout << "  *" << endl;\n    cout << " ***" << endl;\n    cout << "*****" << endl;\n    return 0;\n}',
+          analysis: '先看每一行前面有几个空格、后面有几个星号：第 1 行 0 个空格 5 个星号，第 2 行 1 个空格 3 个星号，第 3 行 2 个空格 1 个星号，第 4、5 行再对称回去。空格要写在字符串里，例如 " ***" 前面有一个空格。' }
       ]
     },
     {
