@@ -67,7 +67,7 @@
     if (workerBroken || typeof Worker === 'undefined') return null;
     try {
       if (worker) { try { worker.terminate(); } catch (e) {} }
-      worker = new Worker('js/judge-worker.js');
+      worker = new Worker('js/judge-worker.js?v=2');
       worker.onmessage = function (e) {
         var d = e.data, p = pending[d.id];
         if (!p) return;
