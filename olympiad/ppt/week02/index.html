@@ -39,6 +39,10 @@
   figure.figure figcaption { font-size:.85rem; color:var(--muted); margin-top:.5rem; }
   .slide.has-figure { padding-right:5vw; }
   .slide.has-figure ul.points li { font-size:1.05rem; margin-bottom:.6rem; }
+  .ojwrap { display:flex; flex-direction:column; align-items:flex-start; }
+  .ojlink { display:inline-flex; align-items:center; padding:1.1rem 2.2rem; background:var(--accent); color:#fff; font-size:1.45rem; font-weight:600; text-decoration:none; border-radius:10px; transition:filter .15s ease; }
+  .ojlink:hover { filter:brightness(1.08); }
+  .ojurl { margin-top:1rem; font-size:.95rem; color:var(--muted); letter-spacing:.02em; }
   #progress { position:fixed; top:0; left:0; height:3px; background:var(--accent); transition:width .3s; z-index:10; }
   #pager { position:fixed; bottom:1.6rem; right:2.4rem; font-size:.85rem; color:var(--muted); letter-spacing:.1em; z-index:10; }
   #nav { position:fixed; bottom:1.2rem; left:2.4rem; z-index:10; display:flex; gap:.6rem; }
@@ -98,7 +102,7 @@ cout &lt;&lt; a * b &lt;&lt; endl;</pre><div class="box gold"><span class="lb">�
 
 <section class="slide"><div class="kicker">进阶题</div><h2>整除和取余，先会用在题里</h2><ul class="points"><li>两个整数相除 <code>/</code>，结果只留整数部分；<code>%</code> 求余数<small>7 / 2 = 3，7 % 2 = 1；第 3 课会专门讲这两个运算</small></li><li><b>三位数的数字</b>：385 的百位 <code>385 / 100</code>、十位 <code>385 / 10 % 10</code>、个位 <code>385 % 10</code></li><li><b>秒数换算</b>：3725 秒 → 时 <code>3725 / 3600</code>、分 <code>3725 % 3600 / 60</code>、秒 <code>3725 % 60</code></li><li><b>鸡兔同笼</b>：假设全是鸡，兔 <code>(f - 2*h) / 2</code>，鸡 <code>h - 兔</code><small>题目要求先输出兔、再输出鸡</small></li><li><b>和差问题</b>：大数 <code>(s + d) / 2</code>，小数 <code>(s - d) / 2</code>；<b>年龄问题</b>：<code>b + x = 2 × (a + x)</code>，解得 <code>x = b - 2*a</code></li></ul><div class="box"><span class="lb">不用急着背公式</span>先把题目里的关系在草稿纸上写成一两个算式，再照着自己列的式子敲代码。</div></section>
 
-<section class="slide"><div class="kicker">课堂练习</div><h2>上机题：从 A+B 到鸡兔同笼</h2><ul class="points"><li>先做基础题：A+B、长方形的周长和面积、买文具、一共多少分钟，熟悉"读入 → 计算 → 输出"</li><li>再读程序、改错：交换变量、一步步算、找错：输入输出方向</li><li>然后挑战大数：大数读出来、大数相乘（用 long long）</li><li>最后试进阶题：鸡兔同笼、和差问题、三位数数字和、秒数换算、年龄问题</li></ul><div class="box"><span class="lb">判题标准</span>样例通过不代表做对了，要所有测试点都通过。多想一步：输入是 0 或负数时，程序还对不对？</div></section>
+<section class="slide"><div class="kicker">课堂练习</div><h2>打开 OJ，做第 2 课的题</h2><div class="ojwrap"><a class="ojlink" href="../oj/#/week/2" target="_blank" rel="noopener">进入信息竞赛 OJ →</a><div class="ojurl">andrew-pei.github.io/info-edu/olympiad/oj/#/week/2</div></div></section>
 
 <section class="slide"><div class="kicker">本课小结</div><h2>这节课要记住的</h2><ul class="points"><li>变量是内存里带名字的空间，先声明、再赋值、才能用；刚声明时里面还没有值</li><li>类型决定能存什么：<code>int</code> 存整数，<code>double</code> 存小数，更大的整数用 <code>long long</code></li><li><code>=</code> 先算右边再存回左边，<code>a = a + 2;</code> 就是让 a 自己加 2</li><li><code>cin &gt;&gt;</code> 读入，<code>cout &lt;&lt;</code> 输出，方向相反；算式里先乘除后加减，括号优先</li><li>A+B 的写法：声明 → 读入 → 计算 → 输出；读程序题就一行行跟着变量走</li></ul><div class="box"><span class="lb">下节课</span>第 3 课《运算符与表达式》：系统讲整除和取余、枚举思路，接上今天进阶题里的数字和、秒数换算。课后作业：不看课件默写一遍 A+B，并在 OJ 上通过。</div></section>
 

@@ -39,6 +39,10 @@
   figure.figure figcaption { font-size:.85rem; color:var(--muted); margin-top:.5rem; }
   .slide.has-figure { padding-right:5vw; }
   .slide.has-figure ul.points li { font-size:1.05rem; margin-bottom:.6rem; }
+  .ojwrap { display:flex; flex-direction:column; align-items:flex-start; }
+  .ojlink { display:inline-flex; align-items:center; padding:1.1rem 2.2rem; background:var(--accent); color:#fff; font-size:1.45rem; font-weight:600; text-decoration:none; border-radius:10px; transition:filter .15s ease; }
+  .ojlink:hover { filter:brightness(1.08); }
+  .ojurl { margin-top:1rem; font-size:.95rem; color:var(--muted); letter-spacing:.02em; }
   #progress { position:fixed; top:0; left:0; height:3px; background:var(--accent); transition:width .3s; z-index:10; }
   #pager { position:fixed; bottom:1.6rem; right:2.4rem; font-size:.85rem; color:var(--muted); letter-spacing:.1em; z-index:10; }
   #nav { position:fixed; bottom:1.2rem; left:2.4rem; z-index:10; display:flex; gap:.6rem; }
@@ -80,7 +84,7 @@ cout &lt;&lt; "F";</pre><ul class="points" style="margin-top:.8rem"><li>同一�
 
 <section class="slide"><div class="kicker">易错点</div><h2>空格和大小写</h2><ul class="points"><li><b>空格也是输出内容</b>：图形题里一个空格都不能少<small>4 行 4 列的空心方框，中间两行是“星号 + 两个空格 + 星号”；少打空格屏幕上看着差不多，评测照样判错</small></li><li>C++ <b>区分大小写</b>：<code>return</code> 写成 <code>Return</code>、<code>int</code> 写成 <code>Int</code>，编译都会报错</li><li>做图形题先数清楚：每行几个字符、开头几个空格，再照着敲</li></ul><div class="box gold"><span class="lb">对着样例检查</span>空格多的题，提交前把自己的输出和题目样例逐行对照，看星号有没有对齐。</div></section>
 
-<section class="slide"><div class="kicker">课堂练习</div><h2>动手写三个程序</h2><ul class="points"><li><b>1.</b> 把示例程序敲进 Dev-C++，运行，屏幕上出现 <code>Hello, OI!</code></li><li><b>2.</b> 改引号里的内容：第一行输出你的名字，第二行输出一句你想说的话<small>写两条 cout，每条各占一行</small></li><li><b>3.</b> 只用 <code>cout</code>，输出下面这个三行的星号塔</li></ul><pre>*&#10;**&#10;***</pre><div class="box gold"><span class="lb">做完以后</span>打开配套 OJ 做第 1 课：前 9 道必做，后面的 5 道进阶题（空心方框、等腰三角形、文字卡片边框、菱形、沙漏）学有余力再挑战。编程题提交后逐个测试点给结果，全部通过才算过。</div></section>
+<section class="slide"><div class="kicker">课堂练习</div><h2>打开 OJ，做第 1 课的题</h2><div class="ojwrap"><a class="ojlink" href="../oj/#/week/1" target="_blank" rel="noopener">进入信息竞赛 OJ →</a><div class="ojurl">andrew-pei.github.io/info-edu/olympiad/oj/#/week/1</div></div></section>
 
 <section class="slide"><div class="kicker">本课小结</div><h2>下课之前，记住这几点</h2><ul class="points"><li>信息竞赛分初赛（选择题）和复赛（编程题），复赛要上机</li><li>每个 C++ 程序都用同一个框架，先照抄，再往 <code>main()</code> 里填内容</li><li><code>cout &lt;&lt; 内容 &lt;&lt; endl;</code> 输出一行；只输出答案，多一个字都算错</li><li>同一行多个 <code>cout</code> 接着输出，<code>endl</code> 写在哪就在哪换行；空格也要原样输出，C++ 区分大小写</li></ul><div class="box"><span class="lb">下节课</span>第 2 课《变量与输入输出》：让程序读入数据，写出竞赛第一道经典题 A+B。课后作业：把框架默写一遍。</div></section>
 
