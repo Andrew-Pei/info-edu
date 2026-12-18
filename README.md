@@ -16,7 +16,7 @@
 | [cpp-oj](cpp-oj/) | C++ 在线评测 OJ | 浏览器内 C++ 判题，支持班级名单登录与教师端查看全班成绩。 |
 | [python-learning](python-learning/) | Python 基础学习网站 | 语法、数据类型、控制结构、函数与算法练习的自学站点。 |
 | [typing-speed-test](typing-speed-test/) | TypeMaster Pro 打字测试 | 信息课课堂用在线打字速度测试小工具。 |
-| [olympiad](olympiad/) | 信息竞赛入门（前两课） | 面向初一的信息竞赛入门课件 + 配套 OJ（24 题，聚焦代码框架、输入输出、变量、long long 大数，含趣味数学题）。见 [ppt/](olympiad/ppt/) 与 [oj/](olympiad/oj/)。 |
+| [olympiad](olympiad/) | 信息竞赛入门（前两课） | 面向初一的信息竞赛入门课件 + 配套 OJ（32 题：每课 5 道进阶题，聚焦代码框架、输入输出、变量、long long 大数，含趣味数学题）。见 [ppt/](olympiad/ppt/) 与 [oj/](olympiad/oj/)。 |
 
 ## 说明
 

@@ -1,6 +1,6 @@
 # 教师参考答案
 
-共 2 周 / 24 题 / 380 分。
+共 2 周 / 32 题 / 620 分。
 
 ## 第 1 周 走进信息竞赛
 
@@ -105,6 +105,76 @@ int main(){
 ```
 
 讲评：还是只用 cout。每行输出三个星号再换行，重复三次。
+
+### c1-a2 星号三角（进阶）（code，30 分）
+
+标准答案：
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main(){
+    cout << "*" << endl;
+    cout << "**" << endl;
+    cout << "***" << endl;
+    cout << "****" << endl;
+    return 0;
+}
+```
+
+讲评：还没学循环，所以老实写四行 cout：每行输出对应数量的星号再 endl 换行。星号数逐行 1、2、3、4。
+
+### c1-a3 倒立的三角（code，30 分）
+
+标准答案：
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main(){
+    cout << "****" << endl;
+    cout << "***" << endl;
+    cout << "**" << endl;
+    cout << "*" << endl;
+    return 0;
+}
+```
+
+讲评：和上一题反过来：第一行 4 个星号，之后每行少一个。注意每行行首不要多打空格。
+
+### c1-a4 菱形（对齐是关键）（code，30 分）
+
+标准答案：
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main(){
+    cout << "  *" << endl;
+    cout << " ***" << endl;
+    cout << "*****" << endl;
+    cout << " ***" << endl;
+    cout << "  *" << endl;
+    return 0;
+}
+```
+
+讲评：初赛读程序常考「输出长得一模一样」。前导空格必须写进字符串里：2 空格+1 星、1 空格+3 星、5 星，再对称回来。
+
+### c1-a5 输出带引号的句子（code，30 分）
+
+标准答案：
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main(){
+    cout << "He said \"Hi\"" << endl;
+    return 0;
+}
+```
+
+讲评：引号是 C++ 字符串的分界符，要在字符串内部输出引号，得写成转义字符 \" ——这是初赛「字符串字面量」的高频考点。
 
 ## 第 2 周 变量与输入输出
 
@@ -281,4 +351,73 @@ int main(){
 ```
 
 讲评：10⁹ × 10⁹ = 10¹⁸，远超 int 的 21 亿，必须用 long long。关键：乘号两边的变量都要是 long long；如果只把结果赋给 long long、而 a、b 还是 int，右边会先按 int 算错再赋值，这就是经典的"爆 int"。CSP-J 2022 复赛第一题《乘方》考的就是这个。
+
+### c2-a2 找零钱（code，30 分）
+
+标准答案：
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main(){
+    int p, n;
+    cin >> p >> n;
+    cout << p - n << endl;
+    return 0;
+}
+```
+
+讲评：声明 p、n 两个 int，cin 连读，输出 p-n。A+B 的套路换了个运算符号而已。
+
+### c2-a3 三科平均分（code，30 分）
+
+标准答案：
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main(){
+    int a, b, c;
+    cin >> a >> b >> c;
+    cout << (a + b + c) / 3 << endl;
+    return 0;
+}
+```
+
+讲评：注意括号：要先算总和再除以 3。int / int 的结果是整数，自动丢掉小数部分（不是四舍五入）。
+
+### c2-a4 分钟数是几（code，30 分）
+
+标准答案：
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main(){
+    int h, m;
+    cin >> h >> m;
+    cout << h * 60 + m << endl;
+    return 0;
+}
+```
+
+讲评：单位换算：小时数乘 60 加上零散分钟。先把关系写成式子 h*60+m，再翻译成 C++ 表达式。
+
+### c2-a5 奇数还是偶数（code，30 分）
+
+标准答案：
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main(){
+    int n;
+    cin >> n;
+    if (n % 2 == 0) cout << "even" << endl;
+    else cout << "odd" << endl;
+    return 0;
+}
+```
+
+讲评：% 是取余数：偶数除以 2 余 0。这是你第一次用 if 做判断——if (条件) 语句; else 语句;。负数也适用（-3 % 2 = -1，不等于 0，所以是奇数）。
 

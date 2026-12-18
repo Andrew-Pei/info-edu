@@ -4,8 +4,8 @@ window.OJ_DATA = {
     "title": "信息竞赛入门 OJ",
     "school": "重庆八中",
     "version": 1,
-    "totalProblems": 24,
-    "totalPoints": 380
+    "totalProblems": 32,
+    "totalPoints": 620
   },
   "weeks": [
     {
@@ -128,6 +128,66 @@ window.OJ_DATA = {
           "desc": "不用读入数据，只用 cout 输出下面这个 3 行、每行 3 个星号的方形，每行末尾换行。",
           "snippet": "***\n***\n***",
           "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    // 三行，每行三个星号\n\n    return 0;\n}",
+          "tests": [
+            {
+              "in": ""
+            }
+          ]
+        },
+        {
+          "id": "c1-a2",
+          "type": "code",
+          "adv": true,
+          "title": "星号三角（进阶）",
+          "points": 30,
+          "desc": "只用 cout 输出下面这个 4 行的星号三角形，每行末尾换行。不要读入任何数据。",
+          "snippet": "*\n**\n***\n****",
+          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    // 四行，星号个数逐行加一\n\n    return 0;\n}",
+          "tests": [
+            {
+              "in": ""
+            }
+          ]
+        },
+        {
+          "id": "c1-a3",
+          "type": "code",
+          "adv": true,
+          "title": "倒立的三角",
+          "points": 30,
+          "desc": "只用 cout 输出下面这个 4 行倒三角，每行末尾换行。",
+          "snippet": "****\n***\n**\n*",
+          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    // 四行，星号个数逐行减一\n\n    return 0;\n}",
+          "tests": [
+            {
+              "in": ""
+            }
+          ]
+        },
+        {
+          "id": "c1-a4",
+          "type": "code",
+          "adv": true,
+          "title": "菱形（对齐是关键）",
+          "points": 30,
+          "desc": "只用 cout 输出下面这个 5 行菱形，注意前导空格——它们也是输出的一部分，一个都不能少。",
+          "snippet": "  *\n ***\n*****\n ***\n  *",
+          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    // 五行：前两行空格递减，后两行空格递增\n\n    return 0;\n}",
+          "tests": [
+            {
+              "in": ""
+            }
+          ]
+        },
+        {
+          "id": "c1-a5",
+          "type": "code",
+          "adv": true,
+          "title": "输出带引号的句子",
+          "points": 30,
+          "desc": "只用 cout 输出这一行文字（引号是半角英文双引号，必须原样输出）：He said \"Hi\"",
+          "snippet": "He said \"Hi\"",
+          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    // 字符串里的双引号要用转义序列\n\n    return 0;\n}",
           "tests": [
             {
               "in": ""
@@ -374,6 +434,93 @@ window.OJ_DATA = {
             },
             {
               "in": "-100000 100000\n"
+            }
+          ]
+        },
+        {
+          "id": "c2-a2",
+          "type": "code",
+          "adv": true,
+          "title": "找零钱",
+          "points": 30,
+          "desc": "小明付了 p 元，商品价格 n 元，输出应找回多少钱。输入两个数 p 和 n（p ≥ n）。",
+          "snippet": "输入：100 37\n输出：63",
+          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int p, n;\n    cin >> p >> n;\n    // 找零 = 付款 - 价格\n\n    return 0;\n}",
+          "tests": [
+            {
+              "in": "100 37\n"
+            },
+            {
+              "in": "50 50\n"
+            },
+            {
+              "in": "20 5\n"
+            }
+          ]
+        },
+        {
+          "id": "c2-a3",
+          "type": "code",
+          "adv": true,
+          "title": "三科平均分",
+          "points": 30,
+          "desc": "输入语文、数学、英语三科成绩（整数），输出它们的平均分（只取整数部分，丢弃余数）。",
+          "snippet": "输入：90 80 100\n输出：90",
+          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int a, b, c;\n    cin >> a >> b >> c;\n    // 先求和再除以 3；int 相除会丢掉小数\n\n    return 0;\n}",
+          "tests": [
+            {
+              "in": "90 80 100\n"
+            },
+            {
+              "in": "89 78 92\n"
+            },
+            {
+              "in": "100 100 99\n"
+            }
+          ]
+        },
+        {
+          "id": "c2-a4",
+          "type": "code",
+          "adv": true,
+          "title": "分钟数是几",
+          "points": 30,
+          "desc": "输入小时 h 和分钟 m，输出一共是多少分钟。",
+          "snippet": "输入：2 30\n输出：150",
+          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int h, m;\n    cin >> h >> m;\n    // 1 小时 = 60 分钟\n\n    return 0;\n}",
+          "tests": [
+            {
+              "in": "2 30\n"
+            },
+            {
+              "in": "0 45\n"
+            },
+            {
+              "in": "10 0\n"
+            }
+          ]
+        },
+        {
+          "id": "c2-a5",
+          "type": "code",
+          "adv": true,
+          "title": "奇数还是偶数",
+          "points": 30,
+          "desc": "输入一个整数 n。如果 n 是偶数输出 even，是奇数输出 odd。提示：用 n % 2 判断余数。",
+          "snippet": "输入：7\n输出：odd",
+          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int n;\n    cin >> n;\n    // n % 2 == 0 表示偶数；用 if 分支输出\n\n    return 0;\n}",
+          "tests": [
+            {
+              "in": "7\n"
+            },
+            {
+              "in": "8\n"
+            },
+            {
+              "in": "0\n"
+            },
+            {
+              "in": "-3\n"
             }
           ]
         }

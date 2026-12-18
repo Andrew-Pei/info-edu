@@ -30,12 +30,12 @@ function assert(name, cond, extra) {
 
 (async function () {
   console.log('\n[1] 答案数据解码');
-  assert('24 题答案均已加载', Object.keys(problems).length === 24 && !!A.get('c1-1').analysis);
+  assert(`${problems.length} 题答案均已加载`, problems.every(p => !!A.get(p.id).analysis));
   assert('选择题答案可读', A.get('c1-1').answer === 0);
   assert('编程题期望输出可读', A.outs('c2-7').length === 4 && A.outs('c2-7')[0] === '8\n', JSON.stringify(A.outs('c2-7')));
   assert('题库文件不含明文答案', !fs.readFileSync(path.join(ROOT, 'js/data.js'), 'utf8').includes('"answer"'));
 
-  console.log('\n[2] 12 道编程题：标准答案应全部 AC 满分');
+  console.log('\n[2] 编程题：标准答案应全部 AC 满分');
   const codeProblems = problems.filter(p => p.type === 'code');
   for (const p of codeProblems) {
     const r = await J.judgeCode(p, solutions[p.id]);

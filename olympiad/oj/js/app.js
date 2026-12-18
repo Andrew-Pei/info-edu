@@ -98,7 +98,7 @@
   }
   // 进阶题按 a1→a2→a3 链式解锁：前一道满分才开下一道
   function advOrd(id) { var m = String(id).match(/-a(\d+)$/); return m ? Number(m[1]) : 99; }
-  function pidWeek(id) { var m = String(id).match(/^w(\d+)-/); return m ? Number(m[1]) : 0; }
+  function pidWeek(id) { var m = String(id).match(/^[wc](\d+)-/); return m ? Number(m[1]) : 0; } // w=学生OJ, c=竞赛OJ
   function advUnlocked(p) {
     if (!p.adv) return true;
     var wid = p.week || pidWeek(p.id);

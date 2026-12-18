@@ -19,7 +19,7 @@ andrew-pei.github.io/info-edu/   ← 根目录 index.html 导航页（7 张卡�
 ├── typing-speed-test/     打字速度测试（单文件 React）
 └── olympiad/      信息竞赛入门
     ├── ppt/               课件（2 课）
-    └── oj/                配套 OJ（24 题 / 380 分，BigInt 内核支持 64 位 long long）
+    └── oj/                配套 OJ（32 题 / 620 分，每课 5 道进阶题，BigInt 内核支持 64 位 long long）
 ```
 
 - 全仓**纯静态**，无后端、无构建步骤；`.nojekyll` 保证 GitHub Pages 正常托管。
@@ -44,7 +44,7 @@ andrew-pei.github.io/info-edu/   ← 根目录 index.html 导航页（7 张卡�
 | | python-oj | cpp-oj | olympiad/oj |
 |---|---|---|---|
 | 判题引擎 | Skulpt（Python 解释器） | JSCPP 2.0.9（C++ 解释器） | JSCPP 2.0.9 |
-| 题库 | 128 题 / 2160 分 | 118 题 / 2340 分 | 24 题 / 380 分 |
+| 题库 | 128 题 / 2160 分 | 118 题 / 2340 分 | 32 题 / 620 分 |
 | 运行位置 | Web Worker，主线程降级 | Web Worker | Web Worker |
 | 名单校验 | 明文名单 364 人（初2029级 7 个班） | SHA-256 摘要名单，无明文 | 关闭（`OJ_ROSTER = null`） |
 | 云端同步 | 已启用 | 已启用 | 关闭（config 留空） |
