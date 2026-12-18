@@ -60,8 +60,57 @@
     // 清除历史测试残留账号及其成绩
     data.students = data.students.filter(function (s) { return !isHiddenName(s.name); });
     dedupeStudents();
+    migratePoints();
     save();
   } catch (e) { data = defaults(); }
+
+  /* ---------- 分值折算 ----------
+     题库调整过单题分值（如进阶题 30→20、第2课 10→5 / 20→10）后，本机和云端的老记录仍带着
+     当时的满分 maxScore 与旧分数。若直接拿旧分数去比新满分，旧分制下的部分分（如 20/30）
+     会 ≥ 新满分（20），被误判成“已完成”，周格显示成黑色。这里统一按“当时的满分”折算到
+     当前分值，并且“是否完成”只按当时是否 AC（全部测试点通过）判断。 */
+  function problemMap() {
+    var m = {};
+    (window.OJ_DATA.weeks || []).forEach(function (w) {
+      (w.problems || []).forEach(function (p) { m[p.id] = p; });
+    });
+    return m;
+  }
+  function normRecord(r, p) {
+    if (!r || !p) return { score: 0, full: false };
+    var sc = Number(r.bestScore !== undefined ? r.bestScore : r.score) || 0;
+    var mx = Number(r.maxScore !== undefined ? r.maxScore : r.max_score) || p.points || 0;
+    var full = r.bestStatus === 'AC' || r.status === 'AC' || (mx > 0 && sc >= mx);
+    if (!mx || mx === p.points) return { score: Math.min(sc, p.points), full: full };
+    // 旧分制：满分记录记当前满分，部分分按比例向下取整并保证不会等于满分
+    var conv = full ? p.points : Math.max(0, Math.min(p.points - 1, Math.floor(sc * p.points / mx)));
+    return { score: conv, full: full };
+  }
+  // 把本机已有的旧分制成绩、待上传队列就地折算为当前分值（幂等，已折算的跳过）
+  function migratePoints() {
+    var pm = problemMap(), changed = false;
+    (data.students || []).forEach(function (s) {
+      Object.keys(s.submissions || {}).forEach(function (pid) {
+        var p = pm[pid], r = s.submissions[pid];
+        if (!p || !r) return;
+        if (Number(r.maxScore) === p.points) return;
+        var n = normRecord(r, p);
+        r.score = n.score; r.bestScore = n.score; r.maxScore = p.points;
+        r.bestStatus = n.full ? 'AC' : (r.bestStatus === 'AC' ? 'WA' : (r.bestStatus || r.status || 'WA'));
+        changed = true;
+      });
+    });
+    (data.pending || []).forEach(function (r) {
+      var p = r && pm[r.pid];
+      if (!p) return;
+      if (Number(r.maxScore) === p.points) return;
+      var n = normRecord(r, p);
+      r.score = n.score; r.maxScore = p.points;
+      r.status = n.full ? 'AC' : (r.status === 'AC' ? 'WA' : (r.status || 'WA'));
+      changed = true;
+    });
+    if (changed) save();
+  }
 
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(data)); }
@@ -167,20 +216,23 @@
   function submit(pid, result, extra) {
     var s = current();
     if (!s) return null;
+    var p = problemMap()[pid] || null;
     var old = s.submissions[pid] || { tries: 0, score: 0, status: '' };
+    // 旧分制记录先折算到当前分值，再与新成绩比最高分，避免旧分虚高
+    var oldN = normRecord(old, p || { points: result.maxScore || 0 });
     var rec = {
       status: result.status,
       score: result.score,
-      maxScore: result.maxScore || (window.OJ_DATA.weeks.flatMap(function (w) { return w.problems; }).find(function (p) { return p.id === pid; }) || {}).points || 0,
+      maxScore: result.maxScore || (p ? p.points : 0),
       tries: (old.tries || 0) + 1,
       lastAt: Date.now(),
       lastCode: extra && extra.code || old.lastCode || '',
       lastAnswer: extra && extra.answer !== undefined ? extra.answer : (old.lastAnswer || ''),
       details: result.details || null
     };
-    // 取历史最高分，重做错题不会掉分
-    rec.bestScore = Math.max(old.bestScore || old.score || 0, rec.score);
-    rec.bestStatus = old.bestStatus === 'AC' ? 'AC' : (rec.status === 'AC' ? 'AC' : (old.bestStatus || rec.status));
+    // 取历史最高分，重做错题不会掉分；是否已完成只看是否拿过 AC（全部测试点通过）
+    rec.bestScore = Math.max(oldN.score, rec.score);
+    rec.bestStatus = (oldN.full || rec.status === 'AC') ? 'AC' : (old.bestStatus || rec.status);
     s.submissions[pid] = rec;
     save();
     return rec;
@@ -196,7 +248,7 @@
       if (r) {
         tried++;
         score += r.bestScore || r.score || 0;
-        if ((r.bestScore || r.score || 0) >= p.points) solved++;
+        if (r.bestStatus === 'AC' || (r.bestScore || r.score || 0) >= p.points) solved++;
       }
     });
     var byWeek = weeks.map(function (w) {
@@ -208,13 +260,13 @@
         var r = sub[p.id];
         var sc = r ? (r.bestScore || r.score || 0) : 0;
         ws += sc;
-        if (sc >= p.points) wdone++;
+        if (r && (r.bestStatus === 'AC' || sc >= p.points)) wdone++;
         if (!p.adv) {
           btotal++; bmax += p.points; bscore += sc;
-          if (sc >= p.points) bdone++;
+          if (r && (r.bestStatus === 'AC' || sc >= p.points)) bdone++;
         } else {
           atotal++;
-          if (sc >= p.points) adone++;
+          if (r && (r.bestStatus === 'AC' || sc >= p.points)) adone++;
         }
       });
       return { week: w.id, title: w.title, exam: !!w.exam, score: ws, max: wmax, done: wdone, total: ps.length,
@@ -298,15 +350,21 @@
     var head = rows[0].map(function (x) { return String(x).trim(); });
     var ix = function (n) { return head.indexOf(n); };
     if (ix('姓名') < 0 || ix('题目ID') < 0 || ix('最高分') < 0) return { added: 0, updated: 0, error: '表头不匹配，请使用「导出明细 CSV」的格式' };
-    var added = 0, updated = 0;
+    var added = 0, updated = 0, pm = problemMap();
     rows.slice(1).forEach(function (r) {
       var name = String(r[ix('姓名')] || '').trim(), klass = String(r[ix('班级')] || '').trim();
       var pid = String(r[ix('题目ID')] || '').trim();
-      var score = Number(r[ix('最高分')] || 0), maxScore = Number(r[ix('满分')] || 0);
+      var rawScore = Number(r[ix('最高分')] || 0), rawMax = Number(r[ix('满分')] || 0);
       var parsed = Date.parse(String(r[ix('提交时间')] || ''));
       var stamp = isNaN(parsed) ? Date.now() : parsed;
       var tries = Number(r[ix('尝试次数')] || 1);
       if (!name || !pid) return;
+      var p = pm[pid];
+      if (!p) return; // 题库里已删除的题不再导入
+      // 导入的可能是分值调整前的旧导出文件：按当时满分折算到当前分值
+      var st = String(r[ix('状态')] || '');
+      var n = normRecord({ status: st, score: rawScore, maxScore: rawMax || p.points }, p);
+      var score = n.score;
       // 规范化匹配：姓名 + 年级 + 班号相同（兼容新旧班级写法），退化为原文匹配
       var cn = classNo(klass), g = gradeOf(klass);
       var s = data.students.find(function (x) {
@@ -314,11 +372,17 @@
       }) || findStudent(name, klass);
       if (!s) { s = { id: uid(), name: name, klass: normalizeKlass(klass), createdAt: Date.now(), submissions: {} }; data.students.push(s); added++; }
       var old = s.submissions[pid];
-      if (!old) { s.submissions[pid] = { status: String(r[ix('状态')] || 'AC'), score: score, bestScore: score, bestStatus: score >= maxScore ? 'AC' : String(r[ix('状态')] || 'WA'), maxScore: maxScore, tries: tries, lastAt: stamp }; updated++; }
+      if (!old) { s.submissions[pid] = { status: n.full ? 'AC' : (st || 'WA'), score: score, bestScore: score, bestStatus: n.full ? 'AC' : (st || 'WA'), maxScore: p.points, tries: tries, lastAt: stamp }; updated++; }
       else {
         old.tries = Math.max(old.tries || 0, tries);
         old.lastAt = Math.max(old.lastAt || 0, stamp);
-        if (score > (old.bestScore || old.score || 0)) { old.bestScore = score; old.score = score; old.bestStatus = score >= maxScore ? 'AC' : old.bestStatus; updated++; }
+        if (score > (old.bestScore || old.score || 0) || (n.full && old.bestStatus !== 'AC')) {
+          old.bestScore = Math.max(score, old.bestScore || old.score || 0);
+          old.score = old.bestScore;
+          old.maxScore = p.points;
+          if (n.full || old.bestStatus === 'AC') old.bestStatus = 'AC';
+          updated++;
+        }
       }
     });
     if (!data.currentId && data.students.length) data.currentId = data.students[0].id;
@@ -347,18 +411,19 @@
   function mergeCloudRows(rows) {
     var best = {}, added = 0, updated = 0;
     // 只接纳题库内 pid，忽略探针/脏数据（如误写入的 __probe__ 记录），避免生成幽灵学生
-    var validPid = {};
-    (window.OJ_DATA.weeks || []).forEach(function (w) {
-      (w.problems || []).forEach(function (p) { validPid[p.id] = 1; });
-    });
+    var pm = problemMap();
     (rows || []).forEach(function (r) {
-      if (!validPid[String(r.pid)]) return;
+      var p = pm[String(r.pid)];
+      if (!p) return;
       var k = String(r.student_key) + '||' + String(r.pid);
-      var sc = Number(r.score) || 0;
-      if (!best[k] || sc > Number(best[k].score || 0)) best[k] = r;
+      // 云端可能是分值调整前的旧记录：先折算到当前分值再比“最高分”
+      var n = normRecord({ status: String(r.status || ''), score: Number(r.score) || 0, maxScore: Number(r.max_score) || 0 }, p);
+      var cur = best[k];
+      if (!cur || n.score > cur.n.score || (n.score === cur.n.score && n.full && !cur.n.full)) best[k] = { r: r, p: p, n: n };
     });
     Object.keys(best).forEach(function (k) {
-      var r = best[k], sc = Number(r.score) || 0, mx = Number(r.max_score) || 0;
+      var it = best[k], r = it.r, p = it.p, n = it.n;
+      var sc = n.score, full = n.full;
       var at = Date.parse(r.submitted_at); if (isNaN(at)) at = Date.now();
       var name = String(r.name || '').trim(), klass = String(r.klass || '').trim();
       if (!name || !r.pid || isHiddenName(name)) return;
@@ -377,18 +442,22 @@
       var old = s.submissions[r.pid];
       if (!old) {
         s.submissions[r.pid] = {
-          status: String(r.status || 'AC'), score: sc, bestScore: sc,
-          bestStatus: sc >= mx ? 'AC' : String(r.status || 'WA'),
-          maxScore: mx, tries: Number(r.tries) || 1, lastAt: at
+          status: full ? 'AC' : String(r.status || 'WA'), score: sc, bestScore: sc,
+          bestStatus: full ? 'AC' : String(r.status || 'WA'),
+          maxScore: p.points, tries: Number(r.tries) || 1, lastAt: at
         };
         updated++;
-      } else if (sc > (old.bestScore || old.score || 0)) {
-        old.score = sc; old.bestScore = sc;
-        old.bestStatus = sc >= mx ? 'AC' : old.bestStatus;
-        if (mx) old.maxScore = mx;
-        old.lastAt = Math.max(old.lastAt || 0, at);
-        old.tries = Math.max(old.tries || 0, Number(r.tries) || 1);
-        updated++;
+      } else {
+        var oldSc = Number(old.bestScore || old.score || 0);
+        if (sc > oldSc || (full && old.bestStatus !== 'AC')) {
+          old.score = Math.max(sc, oldSc);
+          old.bestScore = old.score;
+          old.maxScore = p.points;
+          if (full || old.bestStatus === 'AC') old.bestStatus = 'AC';
+          old.lastAt = Math.max(old.lastAt || 0, at);
+          old.tries = Math.max(old.tries || 0, Number(r.tries) || 1);
+          updated++;
+        }
       }
     });
     dedupeStudents();

@@ -70,7 +70,7 @@
   function typeName(t) { return { choice: '单选题', judge: '判断题', output: '读程序', fill: '代码填空', code: '编程题' }[t] || t; }
   function statusName(s) { return { AC: '通过', WA: '答案错误', CE: '编译错误', TLE: '运行超时', RE: '运行错误' }[s] || s; }
   function rec(pid) { var s = Store.current(); return s && s.submissions[pid] || null; }
-  function isSolved(pid) { var r = rec(pid), p = problemById(pid); return !!(r && p && (r.bestScore || r.score || 0) >= p.points); }
+  function isSolved(pid) { var r = rec(pid), p = problemById(pid); return !!(r && p && (r.bestStatus === 'AC' || (r.bestScore || r.score || 0) >= p.points)); }
   function scoreOf(pid) { var r = rec(pid); return r ? (r.bestScore || r.score || 0) : 0; }
   function download(name, text) {
     var blob = new Blob(['\uFEFF' + text], { type: 'text/csv;charset=utf-8' });
@@ -232,11 +232,11 @@
     var done = 0, total = 0, score = 0, max = 0, aDone = 0, aTotal = 0;
     w.problems.forEach(function (p) {
       var r = sub[p.id];
-      if (p.adv) { aTotal++; if (r && (r.bestScore || r.score || 0) >= p.points) aDone++; return; }
+      if (p.adv) { aTotal++; if (r && (r.bestStatus === 'AC' || (r.bestScore || r.score || 0) >= p.points)) aDone++; return; }
       total++; max += p.points;
       if (r) {
         score += r.bestScore || r.score || 0;
-        if ((r.bestScore || r.score || 0) >= p.points) done++;
+        if (r.bestStatus === 'AC' || (r.bestScore || r.score || 0) >= p.points) done++;
       }
     });
     return { done: done, total: total, score: score, max: max, aDone: aDone, aTotal: aTotal };
@@ -536,8 +536,11 @@
       Store.visibleStudents().forEach(function (s) {
         if (!statIds[s.id]) return;
         var sc = w.problems.reduce(function (a, p) { var r = s.submissions[p.id]; return a + (r ? (r.bestScore || r.score) : 0); }, 0);
-        var mx = w.problems.reduce(function (a, p) { return a + p.points; }, 0);
-        if (sc > 0) done++; if (sc >= mx) full++;
+        var allFull = w.problems.length > 0 && w.problems.every(function (p) {
+          var r = s.submissions[p.id];
+          return r && (r.bestStatus === 'AC' || (r.bestScore || r.score || 0) >= p.points);
+        });
+        if (sc > 0) done++; if (allFull) full++;
       });
       return { w: w, done: done, full: full };
     });
@@ -566,8 +569,10 @@
       '<th>最近提交</th></tr></thead><tbody>' +
       (rows.length ? rows.map(function (r) {
         var cells = (r.byWeek || []).map(function (w) {
-          var basicAll = w.basicMax > 0 && w.basicScore >= w.basicMax;
-          var cls = w.score >= w.max && w.max > 0 ? 'wk-full' : (basicAll ? 'wk-basic' : (w.score > 0 ? 'wk-part' : 'wk-none'));
+          // 用“做完的题数”判断，不拿分数比满分：折算后的部分分即便取整贴近满分也不会误判成黑色
+          var fullAll = w.total > 0 && w.done >= w.total;
+          var basicAll = w.basicTotal > 0 && w.basicDone >= w.basicTotal;
+          var cls = fullAll ? 'wk-full' : (basicAll ? 'wk-basic' : (w.score > 0 ? 'wk-part' : 'wk-none'));
           var tip = '第' + w.week + '周 ' + esc(w.title) + '：' + w.score + '/' + w.max + ' 分' +
             (w.basicTotal ? '；基础 ' + w.basicDone + '/' + w.basicTotal + (basicAll ? '（已完成）' : '') : '') + (w.exam ? '（测评）' : '');
           return '<span class="wk ' + cls + '" title="' + tip + '">' + (w.exam ? 'E' : w.week) + '</span>';
