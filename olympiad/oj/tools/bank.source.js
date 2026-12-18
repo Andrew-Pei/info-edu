@@ -18,7 +18,7 @@
  *   output  读程序写结果  snippet + answer(字符串，多行用 \n)
  *   fill    代码填空  snippet(含 ___) + answer(字符串数组，去空白比对)
  *   code    编程题  starter + tests[{in}] + solution(标准答案)
- *   figure  题面配图（相对 oj 目录的图片路径，如 img/star-tower.svg）
+ *   figure  题面配图（相对 oj 目录的图片路径，仅用于流程图等，不要放仿终端/输出窗口的图）
  *   exact   仅用于 code：true 时严格逐字比对（空格、缩进都不容错），
  *           用于图形排版、固定字符串等空格本身有意义的题；普通数值题不设置。
  */
@@ -80,7 +80,7 @@ module.exports = {
           tests: [{ in: '' }],
           solution: '#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    cout << "Hello, OI!" << endl;\n    return 0;\n}',
           analysis: '一条 cout 就够了。注意 Hello 后面的逗号、逗号后的空格、末尾的感叹号，全部要用英文半角。' },
-        { id: 'c1-8', type: 'code', title: '打印星号塔', points: 20, exact: true, figure: 'img/star-tower.svg',
+        { id: 'c1-8', type: 'code', title: '打印星号塔', points: 20, exact: true,
           desc: '只用 cout 输出一个 3 行的星号塔：第 1 行 1 个星号，第 2 行 2 个，第 3 行 3 个。每行末尾都要换行。\n输入格式：没有输入。\n输出格式：3 行，第 i 行有 i 个星号 *，行首没有空格。',
           snippet: '*\n**\n***',
           starter: '#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    // 输出三行：*、**、***\n\n    return 0;\n}',

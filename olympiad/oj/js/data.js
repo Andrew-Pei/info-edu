@@ -97,7 +97,6 @@ window.OJ_DATA = {
           "title": "打印星号塔",
           "points": 20,
           "exact": true,
-          "figure": "img/star-tower.svg",
           "desc": "只用 cout 输出一个 3 行的星号塔：第 1 行 1 个星号，第 2 行 2 个，第 3 行 3 个。每行末尾都要换行。\n输入格式：没有输入。\n输出格式：3 行，第 i 行有 i 个星号 *，行首没有空格。",
           "snippet": "*\n**\n***",
           "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    // 输出三行：*、**、***\n\n    return 0;\n}",

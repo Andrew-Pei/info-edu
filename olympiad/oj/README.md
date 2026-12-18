@@ -62,7 +62,7 @@ node tools/build.js
 
 脚本会：用网站同一个解释器实跑每道编程题的标准答案生成期望输出；实跑每道「读程序写结果」题核对答案；再生成 `js/data.js`（题干，已剥离答案）、`js/answers.js`（答案，Base64）和 `tools/answer-key.md`（教师参考答案）。
 
-题面配图：给题目加 `figure: 'img/xxx.svg'` 字段即可在题干下显示图片（图片放 `oj/img/`），例如星号塔题的 `img/star-tower.svg`。
+题面一般不配图：输出形状、样例用题面里的文字和样例块说明即可，不要放仿终端/输出窗口的截图或示意图。确需流程图等非窗口类配图时，才给题目加 `figure: 'img/xxx.svg'` 字段（图片放 `oj/img/`）。
 
 加第 3 课：在 `bank.source.js` 的 `weeks` 里追加一个对象（`id: 3`，题目 id 用 `c3-` 前缀），重新构建即可；前端课程目录、进度、解锁都按 `weeks` 自动生成，无需改页面。
 
@@ -74,7 +74,6 @@ node tools/build.js
 index.html              页面入口
 css/style.css           样式
 vendor/jscpp.js         浏览器内 C++ 解释器（离线 bundle）
-img/star-tower.svg      星号塔题的输出形状示意图
 js/data.js              课程与题库（自动生成，无答案）
 js/answers.js           答案数据（自动生成，Base64）
 js/hash.js              姓名+班号摘要算法
