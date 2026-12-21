@@ -499,6 +499,30 @@
     return { added: added, updated: updated };
   }
 
+  /* 教师端改学生姓名/班级/学号：按本机 id 定位，返回旧班级信息供云端同步 */
+  function updateStudent(id, name, klass, no) {
+    var s = data.students.find(function (x) { return x.id === id; });
+    if (!s) return null;
+    var old = { name: s.name, klass: s.klass };
+    name = String(name || '').trim(); klass = String(klass || '').trim();
+    if (name) s.name = name;
+    if (klass) s.klass = normalizeKlass(klass);
+    if (no !== undefined && no !== null && String(no) !== '') s.no = parseInt(no, 10) || 0;
+    dedupeStudents();
+    save();
+    return old;
+  }
+  /* 教师端删除学生：按本机 id 删除，返回被删者信息供云端同步 */
+  function deleteStudent(id) {
+    var s = data.students.find(function (x) { return x.id === id; });
+    if (!s) return null;
+    var old = { name: s.name, klass: s.klass };
+    data.students = data.students.filter(function (x) { return x.id !== id; });
+    if (data.currentId === id) data.currentId = null;
+    save();
+    return old;
+  }
+
   function resetAll() { data = defaults(); save(); }
 
   /* 只清学生名单与成绩，保留课程设置、教师密码、本机标识（用于开学/换班时重新来过） */
@@ -520,6 +544,6 @@
     exportSummaryCSV: exportSummaryCSV, exportDetailCSV: exportDetailCSV,
     importDetailCSV: importDetailCSV, resetAll: resetAll, clearStudents: clearStudents, csvParse: csvParse,
     queuePush: queuePush, pending: pending, dropPending: dropPending,
-    mergeCloudRows: mergeCloudRows
+    mergeCloudRows: mergeCloudRows, updateStudent: updateStudent, deleteStudent: deleteStudent
   };
 })();

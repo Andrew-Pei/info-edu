@@ -90,8 +90,30 @@
     return fetchPage(0, [], 0);
   }
 
+  /* 教师端改班级/学号：把该学生全部流水的姓名+班级改成新值（RPC 需先在 Supabase 部署 teacher-edit-rpc.sql） */
+  function rpcCount(r) { return typeof r.rows === 'number' ? r.rows : (Array.isArray(r.rows) && typeof r.rows[0] === 'number' ? r.rows[0] : 0); }
+  function editStudent(oldName, oldKlass, newName, newKlass) {
+    if (!ok) return Promise.resolve({ ok: false, reason: 'offline' });
+    return request('/rest/v1/rpc/oj_web_edit_student', {
+      method: 'POST', headers: headers(),
+      body: JSON.stringify({
+        p_old_name: String(oldName || ''), p_old_klass: canonKlass(oldKlass),
+        p_new_name: String(newName || ''), p_new_klass: canonKlass(newKlass), p_new_no: ''
+      })
+    }).then(function (r) { return { ok: r.ok, changed: rpcCount(r), reason: r.error || '' }; });
+  }
+  /* 教师端删除学生：删除该姓名+班级下的全部流水 */
+  function deleteStudent(name, klass) {
+    if (!ok) return Promise.resolve({ ok: false, reason: 'offline' });
+    return request('/rest/v1/rpc/oj_web_delete_student', {
+      method: 'POST', headers: headers(),
+      body: JSON.stringify({ p_name: String(name || ''), p_klass: canonKlass(klass) })
+    }).then(function (r) { return { ok: r.ok, changed: rpcCount(r), reason: r.error || '' }; });
+  }
+
   window.OJCloud = {
     init: init, onChange: onChange, emit: emit, push: push, pullMine: pullMine, pullAll: pullAll,
+    editStudent: editStudent, deleteStudent: deleteStudent,
     get available() { return ok; }
   };
 })();

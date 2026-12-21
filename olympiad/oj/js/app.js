@@ -203,6 +203,30 @@
   }
   function closeModal() { modal.classList.remove('show'); modal.innerHTML = ''; }
 
+  /* 教师端：编辑学生姓名/班级/学号（含删除）。改动本机 + 云端同步。 */
+  function openStudentEditor(d) {
+    var gradeOpts = Store.grades.map(function (g) {
+      return '<option value="' + esc(g) + '"' + (g === d.grade ? ' selected' : '') + '>' + esc(g) + '</option>';
+    }).join('');
+    modal.innerHTML = '<div class="modal-card identity-card">' +
+      '<div class="identity-head"><div class="logo-mark">OJ</div><h1>编辑学生</h1></div>' +
+      '<div class="identity-body">' +
+      '<p class="muted small" style="margin:0 0 .8rem">修改会同步更新该学生的全部成绩记录；删除会移除该学生及其所有成绩（不可撤销）。</p>' +
+      '<form id="student-edit-form">' +
+      '<label>姓名<input name="name" required maxlength="20" value="' + esc(d.name) + '"></label>' +
+      '<label>年级<select name="grade" required>' + gradeOpts + '</select></label>' +
+      '<label>班级<input name="klassNo" type="number" required min="0" max="99" value="' + esc(d.cn) + '"></label>' +
+      '<label>学号<input name="no" type="number" required min="0" max="99" value="' + esc(d.no) + '"></label>' +
+      '<div class="btn-row" style="margin-top:.6rem">' +
+      '<button class="btn primary big" type="submit" style="flex:1">保存</button>' +
+      '<button class="btn danger" type="button" data-act="delete-student-confirm">删除</button>' +
+      '<button class="btn" type="button" data-act="close-modal">取消</button>' +
+      '</div></form></div></div>';
+    modal.classList.add('show');
+    modal._editId = d.id;
+    modal._editOld = { name: d.name, klass: Store.makeKlass(d.grade, d.cn, d.no) };
+  }
+
   /* ---------- 布局 ---------- */
   function shell(active, body) {
     var s = Store.current(), pg = Store.progress(s);
@@ -566,7 +590,7 @@
       '<input type="file" id="import-file" accept=".csv,text/csv" multiple hidden></div></div>' +
       '<div class="table-wrap"><table class="table"><thead><tr><th>姓名</th><th>班级</th>' + th('no', '学号') +
       th('completion', '完成度', '点击按完成度排序：某周基础任务全完成记1，某周进阶任务全完成记2；黑=全完成，灰=基础完成，浅灰=部分，空=未做，E=测评').replace('class="sortable', 'class="week-th sortable') +
-      '<th>最近提交</th></tr></thead><tbody>' +
+      '<th>最近提交</th><th>操作</th></tr></thead><tbody>' +
       (rows.length ? rows.map(function (r) {
         var cells = (r.byWeek || []).map(function (w) {
           // 用“做完的题数”判断，不拿分数比满分：折算后的部分分即便取整贴近满分也不会误判成黑色
@@ -577,10 +601,13 @@
             (w.basicTotal ? '；基础 ' + w.basicDone + '/' + w.basicTotal + (basicAll ? '（已完成）' : '') : '') + (w.exam ? '（测评）' : '');
           return '<span class="wk ' + cls + '" title="' + tip + '">' + (w.exam ? 'E' : w.week) + '</span>';
         }).join('');
+        var grade = Store.gradeOf(r.klass) || Store.defaultGrade;
+        var cNo = Store.classNo(r.klass) === null ? '' : Store.classNo(r.klass);
         return '<tr><td><b>' + esc(r.name) + '</b></td><td>' + esc(Store.classLabel(r.klass)) + '</td><td>' + (r.no === null || r.no === undefined ? '—' : r.no) + '</td>' +
           '<td><div class="week-cells">' + (cells || '<span class="muted small">—</span>') + '</div></td>' +
-          '<td class="muted small">' + (r.lastAt ? new Date(r.lastAt).toLocaleString('zh-CN') : '—') + '</td></tr>';
-      }).join('') : '<tr><td colspan="5" class="empty">暂无数据</td></tr>') + '</tbody></table></div></section>' +
+          '<td class="muted small">' + (r.lastAt ? new Date(r.lastAt).toLocaleString('zh-CN') : '—') + '</td>' +
+          '<td><button class="btn small" data-act="edit-student" data-id="' + esc(r.id) + '" data-name="' + esc(r.name) + '" data-grade="' + esc(grade) + '" data-cn="' + esc(cNo) + '" data-no="' + (r.no == null ? '' : r.no) + '">编辑</button></td></tr>';
+      }).join('') : '<tr><td colspan="6" class="empty">暂无数据</td></tr>') + '</tbody></table></div></section>' +
       '<section class="section"><div class="section-head"><h2>各周完成情况</h2><span class="muted small">做过 / 全对</span></div>' +
       '<div class="stat-list">' + weekStat.map(function (x) {
         return '<div class="stat-row"><span class="sr-name">W' + String(x.w.id).padStart(2, '0') + ' ' + esc(x.w.title) + (x.w.exam ? ' <span class="tag exam-tag">测评</span>' : '') + '</span>' +
@@ -927,6 +954,24 @@
       Store.settings.sequentialUnlock = !!d.get('sequentialUnlock');
       Store.settings.examShowFeedback = !!d.get('examShowFeedback');
       Store.save(); toast('设置已保存', 'ok'); render();
+    } else if (f.id === 'student-edit-form') {
+      e.preventDefault();
+      if (!teacherUnlocked) return;
+      var ed = new FormData(f);
+      var newName = String(ed.get('name') || '').trim();
+      var grade = String(ed.get('grade') || Store.defaultGrade);
+      var cNo = parseInt(ed.get('klassNo'), 10), no = parseInt(ed.get('no'), 10);
+      if (!newName || isNaN(cNo) || isNaN(no)) { toast('请填完整的姓名、班级、学号', 'warn'); return; }
+      var newKlass = Store.makeKlass(grade, cNo, no);
+      var old = Store.updateStudent(modal._editId, newName, newKlass, no);
+      closeModal(); render();
+      toast('已保存本机，正在同步云端…', 'ok');
+      if (old && cloudOK && Cloud.editStudent) {
+        Cloud.editStudent(old.name, old.klass, newName, newKlass).then(function (r) {
+          if (r.ok) toast('云端已同步（' + r.changed + ' 条）', 'ok');
+          else toast('云端同步失败：' + (r.reason || '接口未部署') + '，本机已改，请先在 Supabase 部署 teacher-edit-rpc.sql', 'warn');
+        });
+      }
     }
   });
 
@@ -934,6 +979,27 @@
     var t = e.target.closest('[data-act]');
     if (!t) return;
     var act = t.dataset.act;
+    if (act === 'close-modal') { closeModal(); return; }
+    else if (act === 'edit-student') {
+      if (!teacherUnlocked) return;
+      openStudentEditor({ id: t.dataset.id, name: t.dataset.name, grade: t.dataset.grade, cn: t.dataset.cn, no: t.dataset.no });
+      return;
+    }
+    else if (act === 'delete-student-confirm') {
+      if (!teacherUnlocked) return;
+      var nm = modal._editOld ? modal._editOld.name : '';
+      if (!confirm('确认删除学生「' + nm + '」及其全部成绩？此操作不可撤销，请谨慎。')) return;
+      var del = Store.deleteStudent(modal._editId);
+      closeModal(); render();
+      toast('已删除本机记录，正在同步云端…', 'warn');
+      if (del && cloudOK && Cloud.deleteStudent) {
+        Cloud.deleteStudent(del.name, del.klass).then(function (r) {
+          if (r.ok) toast('云端已删除（' + r.changed + ' 条）', 'ok');
+          else toast('云端删除失败：' + (r.reason || '接口未部署') + '，本机已删，请部署 RPC 后重试', 'warn');
+        });
+      }
+      return;
+    }
     if (act === 'identity') {
       if (!teacherUnlocked) return;
       Store.data.currentId = null; Store.save();
