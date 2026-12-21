@@ -124,7 +124,7 @@ async function hash(h) {
   click('[data-act=editor-full]');
   assert('再点全屏退出', !doc.querySelector('#editor-wrap').classList.contains('fullscreen'));
   ed.value = 'int x;'; ed.dispatchEvent(new win.Event('input', { bubbles: true }));
-  assert('草稿自动保存到本机', win.localStorage.getItem('oj_draft_w1-a1') === 'int x;');
+  assert('草稿自动保存到本机', win.localStorage.getItem('cpp_draft_w1-a1') === 'int x;');
 
   doc.querySelector('#code-editor').value = solutions['w1-a1'];
   click('[data-act=submit]');

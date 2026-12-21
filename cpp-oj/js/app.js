@@ -338,7 +338,7 @@
   function editorArea(p) {
     var r = rec(p.id);
     var draft = null;
-    try { draft = localStorage.getItem('oj_draft_' + p.id); } catch (e) {}
+    try { draft = localStorage.getItem('cpp_draft_' + p.id); } catch (e) {}
     var base = (editorState.problemId === p.id) ? editorState.code : (r && r.lastCode || p.starter || '#include <iostream>\nusing namespace std;\nint main(){\n    \n    return 0;\n}');
     var code = (draft !== null && draft !== '') ? draft : base;
     return '<div class="editor-wrap" id="editor-wrap">' +
@@ -646,7 +646,7 @@
     function changed() {
       editorState.code = ta.value;
       // 草稿按题目自动保存到本机，防止刷新/误关丢代码
-      try { localStorage.setItem('oj_draft_' + p.id, ta.value); } catch (e) {}
+      try { localStorage.setItem('cpp_draft_' + p.id, ta.value); } catch (e) {}
       syncGutter();
     }
     syncGutter();
@@ -821,7 +821,7 @@
     }
     Store.submit(pid, res, { code: code, answer: answer });
     // 提交后以 lastCode 为准，清掉草稿避免下次打开显示旧草稿
-    if (p.type === 'code') { try { localStorage.removeItem('oj_draft_' + pid); } catch (e) {} }
+    if (p.type === 'code') { try { localStorage.removeItem('cpp_draft_' + pid); } catch (e) {} }
     var snap = snapshot(pid);
     if (snap) {
       var qid = Store.queuePush(snap);

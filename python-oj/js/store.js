@@ -1,7 +1,10 @@
 /* 本地数据层：学生身份、提交记录、成绩统计、CSV 导入导出 */
 (function () {
   'use strict';
-  var KEY = 'oj_data_v1';
+  // 三套 OJ（python-oj / cpp-oj / 信竞 OJ）曾共用 oj_data_v1，导致名单互相串。
+  // 这里改用独立键；LEGACY_KEY 仅用于首次升级时一次性迁入本机历史数据。
+  var KEY = 'oj_python_data_v1';
+  var LEGACY_KEY = 'oj_data_v1';
   var meta = window.OJ_DATA.meta;
   var GRADES = ['初2029级', '初2028级', '初2027级', '高2029级', '高2028级', '高2027级', '花石2029级'];
   var DEFAULT_GRADE = '初2029级';
@@ -44,6 +47,39 @@
       }
     };
   }
+
+  /* 首次切换到独立键：从旧的共享键 oj_data_v1 一次性迁移。
+     只保留"有本题库题目提交记录"的学生（按 pid 白名单过滤），
+     别的 OJ 串进来的学生没有任何本题库提交，会被自动剔除。 */
+  function migrateLegacy() {
+    try {
+      if (localStorage.getItem(KEY)) return; // 新键已有数据，不重复迁移
+      var legacy = JSON.parse(localStorage.getItem(LEGACY_KEY) || 'null');
+      if (!legacy || !Array.isArray(legacy.students)) return;
+      var pm = {};
+      (window.OJ_DATA.weeks || []).forEach(function (w) {
+        (w.problems || []).forEach(function (p) { pm[p.id] = 1; });
+      });
+      var kept = [];
+      legacy.students.forEach(function (s) {
+        var subs = {}, has = false;
+        Object.keys(s.submissions || {}).forEach(function (pid) {
+          if (pm[pid]) { subs[pid] = s.submissions[pid]; has = true; }
+        });
+        if (has) { s.submissions = subs; kept.push(s); }
+      });
+      var d = defaults();
+      d.students = kept;
+      d.pending = (legacy.pending || []).filter(function (r) { return r && pm[r.pid]; });
+      if (legacy.currentId && kept.some(function (s) { return s.id === legacy.currentId; })) d.currentId = legacy.currentId;
+      if (legacy.settings) Object.keys(d.settings).forEach(function (k) {
+        if (legacy.settings[k] !== undefined) d.settings[k] = legacy.settings[k];
+      });
+      if (legacy.machineId) d.machineId = legacy.machineId;
+      localStorage.setItem(KEY, JSON.stringify(d));
+    } catch (e) { console.warn('旧数据迁移失败，将使用空名单', e); }
+  }
+  migrateLegacy();
 
   var data;
   try {
