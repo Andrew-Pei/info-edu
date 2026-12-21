@@ -188,6 +188,12 @@
 
   // 成绩表只显示班级，不重复带学号
   function classLabel(klass) { return String(klass || '').replace(/\s*\d+\s*号\s*$/, '').trim(); }
+  // 只取 "(N)班"，去掉年级前缀与学号；例如 初2029级(3)班 39号 → (3)班
+  function classOnly(klass) {
+    var s = String(klass || ''), m = s.match(/\([^)]*\)\s*班/);
+    if (m) return m[0].replace(/\s+/, '');
+    return s.replace(/\s*\d+\s*号\s*$/, '').trim();
+  }
 
   // 同一人的旧记录（班级格式不同、学号缺失）可能在多次同步中建成多行。
   // 按「姓名 + 班号 + 学号」合并；一边有学号时视为同一人，取每题最高分。
@@ -356,13 +362,26 @@
   }
 
   function exportSummaryCSV() {
-    // 班级列只放班级（去掉学号），学号单独成列，避免"班级格里塞年级+班级+学号"的冗余。
-    // 班级列保留年级前缀（如 初2029级(1)班），因为导入合并靠它解析年级与班号。
-    var head = ['姓名', '年级', '班级', '学号', '通过题数', '总题数', '得分', '满分', '正确率', '最近提交'];
+    // 班级列只放纯班级（如 (3)班）：年级有独立列、学号有独立列，班级格不再重复它们。
+    // 用每周成绩列取代原来的 通过题数/总题数/得分/满分/正确率；表头标注满分，单元格填得分。
+    var weeks = window.OJ_DATA.weeks || [];
+    var weekCols = weeks.map(function (w) {
+      var full = (w.problems || []).reduce(function (a, p) { return a + (Number(p.points) || 0); }, 0);
+      return '第' + w.id + '周(' + (full || 0) + '分)';
+    });
+    var head = ['姓名', '年级', '班级', '学号'].concat(weekCols).concat(['最近提交']);
     var lines = [head.map(csvCell).join(',')];
+    var byId = {};
+    data.students.forEach(function (s) { byId[s.id] = s; });
     leaderboard().forEach(function (r) {
-      lines.push([r.name, r.grade, classLabel(r.klass), r.no == null ? '' : r.no, r.solved, meta.totalProblems, r.score, r.max, r.rate + '%',
-        r.lastAt ? new Date(r.lastAt).toLocaleString('zh-CN') : ''].map(csvCell).join(','));
+      var s = byId[r.id];
+      var byWeek = s ? progress(s).byWeek : [];
+      var cells = weeks.map(function (w, i) {
+        var bw = byWeek[i];
+        return bw ? (bw.score || 0) : 0;
+      });
+      lines.push([r.name, r.grade, classOnly(r.klass), r.no == null ? '' : r.no].concat(cells)
+        .concat([r.lastAt ? new Date(r.lastAt).toLocaleString('zh-CN') : '']).map(csvCell).join(','));
     });
     return lines.join('\n');
   }
@@ -373,7 +392,7 @@
     data.students.forEach(function (s) {
       Object.keys(s.submissions).forEach(function (pid) {
         var r = s.submissions[pid];
-        lines.push([s.name, gradeOf(s.klass), classLabel(s.klass), studentNo(s) == null ? '' : studentNo(s), pid,
+        lines.push([s.name, gradeOf(s.klass), classOnly(s.klass), studentNo(s) == null ? '' : studentNo(s), pid,
           r.bestStatus || r.status, r.bestScore || r.score, r.maxScore, r.tries,
           r.lastAt ? new Date(r.lastAt).toLocaleString('zh-CN') : ''].map(csvCell).join(','));
       });
@@ -402,12 +421,20 @@
       var st = String(r[ix('状态')] || '');
       var n = normRecord({ status: st, score: rawScore, maxScore: rawMax || p.points }, p);
       var score = n.score;
-      // 规范化匹配：姓名 + 年级 + 班号相同（兼容新旧班级写法），退化为原文匹配
-      var cn = classNo(klass), g = gradeOf(klass);
+      // 班级列可能是纯班级「(3)班」（新版导出），也可能是含年级的旧格式。
+      // 纯班级时用独立「年级」列补全，重建规范班级文本，保证匹配与新建都不丢年级。
+      var g = gradeOf(klass);
+      if (!g && ix('年级') >= 0) g = String(r[ix('年级')] || '').trim();
+      var klassFull = g && !gradeOf(klass) ? g + klass : klass;
+      var cn = classNo(klassFull);
       var s = data.students.find(function (x) {
         return x.name === name && gradeOf(x.klass) === g && cn !== null && classNo(x.klass) === cn;
-      }) || findStudent(name, klass);
-      if (!s) { s = { id: uid(), name: name, klass: normalizeKlass(klass), createdAt: Date.now(), submissions: {} }; data.students.push(s); added++; }
+      }) || findStudent(name, klassFull);
+      if (!s) {
+        s = { id: uid(), name: name, klass: normalizeKlass(klassFull), createdAt: Date.now(), submissions: {} };
+        if (ix('学号') >= 0 && String(r[ix('学号')] || '').trim() !== '') s.no = parseInt(r[ix('学号')], 10) || 0;
+        data.students.push(s); added++;
+      }
       var old = s.submissions[pid];
       if (!old) { s.submissions[pid] = { status: n.full ? 'AC' : (st || 'WA'), score: score, bestScore: score, bestStatus: n.full ? 'AC' : (st || 'WA'), maxScore: p.points, tries: tries, lastAt: stamp }; updated++; }
       else {
