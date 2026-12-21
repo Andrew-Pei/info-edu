@@ -356,22 +356,25 @@
   }
 
   function exportSummaryCSV() {
-    var head = ['姓名', '年级', '班级', '通过题数', '总题数', '得分', '满分', '正确率', '最近提交'];
+    // 班级列只放班级（去掉学号），学号单独成列，避免"班级格里塞年级+班级+学号"的冗余。
+    // 班级列保留年级前缀（如 初2029级(1)班），因为导入合并靠它解析年级与班号。
+    var head = ['姓名', '年级', '班级', '学号', '通过题数', '总题数', '得分', '满分', '正确率', '最近提交'];
     var lines = [head.map(csvCell).join(',')];
     leaderboard().forEach(function (r) {
-      lines.push([r.name, r.grade, r.klass, r.solved, meta.totalProblems, r.score, r.max, r.rate + '%',
+      lines.push([r.name, r.grade, classLabel(r.klass), r.no == null ? '' : r.no, r.solved, meta.totalProblems, r.score, r.max, r.rate + '%',
         r.lastAt ? new Date(r.lastAt).toLocaleString('zh-CN') : ''].map(csvCell).join(','));
     });
     return lines.join('\n');
   }
 
   function exportDetailCSV() {
-    var head = ['姓名', '年级', '班级', '题目ID', '状态', '最高分', '满分', '尝试次数', '提交时间'];
+    var head = ['姓名', '年级', '班级', '学号', '题目ID', '状态', '最高分', '满分', '尝试次数', '提交时间'];
     var lines = [head.map(csvCell).join(',')];
     data.students.forEach(function (s) {
       Object.keys(s.submissions).forEach(function (pid) {
         var r = s.submissions[pid];
-        lines.push([s.name, gradeOf(s.klass), s.klass, pid, r.bestStatus || r.status, r.bestScore || r.score, r.maxScore, r.tries,
+        lines.push([s.name, gradeOf(s.klass), classLabel(s.klass), studentNo(s) == null ? '' : studentNo(s), pid,
+          r.bestStatus || r.status, r.bestScore || r.score, r.maxScore, r.tries,
           r.lastAt ? new Date(r.lastAt).toLocaleString('zh-CN') : ''].map(csvCell).join(','));
       });
     });
