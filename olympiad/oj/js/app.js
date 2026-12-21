@@ -969,7 +969,7 @@
       if (old && cloudOK && Cloud.editStudent) {
         Cloud.editStudent(old.name, old.klass, newName, newKlass).then(function (r) {
           if (r.ok) toast('云端已同步（' + r.changed + ' 条）', 'ok');
-          else toast('云端同步失败：' + (r.reason || '接口未部署') + '，本机已改，请先在 Supabase 部署 teacher-edit-rpc.sql', 'warn');
+          else toast('云端同步失败：' + (r.reason || '请求失败') + '（本机已改）。若持续出现，请 Ctrl+F5 强刷页面后重试', 'warn');
         });
       }
     }
@@ -995,7 +995,7 @@
       if (del && cloudOK && Cloud.deleteStudent) {
         Cloud.deleteStudent(del.name, del.klass).then(function (r) {
           if (r.ok) toast('云端已删除（' + r.changed + ' 条）', 'ok');
-          else toast('云端删除失败：' + (r.reason || '接口未部署') + '，本机已删，请部署 RPC 后重试', 'warn');
+          else toast('云端删除失败：' + (r.reason || '请求失败') + '（本机已删）。若持续出现，请 Ctrl+F5 强刷页面后重试', 'warn');
         });
       }
       return;
