@@ -72,13 +72,28 @@
   function pullMine(name, klass) {
     if (!ok) return Promise.resolve({ ok: false, rows: [], reason: 'offline' });
     var n = String(name || '').trim(), k = String(klass || '').trim();
-    var keys = ['student_key.eq.' + studentKey(n, k)];
+    var keys = [studentKey(n, k)];
     var old = canonKlass(k);
-    if (old !== k) keys.push('student_key.eq.' + n + '|' + old);
-    var q = '/rest/v1/oj_scores?select=*&or=' +
-      encodeURIComponent('(' + keys.join(',') + ')') + '&order=pid.asc';
-    return withRetry(function () { return request(q, { headers: headers() }); }, 3)
-      .then(function (r) { return { ok: r.ok, rows: r.rows, reason: r.reason }; });
+    if (old !== k) keys.push(n + '|' + old);
+    // 不能用 or=(...)：student_key 含 | 和 (1)，会被 PostgREST 当成 OR 分隔符与分组括号，
+    // 导致静默返回 0 行。这里按 key 分别用 eq. 精确查询再合并。
+    function fetchKey(sk) {
+      var q = '/rest/v1/oj_scores?select=*&student_key=' +
+        encodeURIComponent('eq.' + sk) + '&order=pid.asc';
+      return withRetry(function () { return request(q, { headers: headers() }); }, 3);
+    }
+    return Promise.all(keys.map(fetchKey)).then(function (rs) {
+      var bad = rs.find(function (r) { return !r.ok; });
+      if (bad) return { ok: false, rows: [], reason: bad.reason };
+      var seen = {}, rows = [];
+      rs.forEach(function (r) {
+        (r.rows || []).forEach(function (row) {
+          if (!seen[row.id]) { seen[row.id] = 1; rows.push(row); }
+        });
+      });
+      rows.sort(function (a, b) { return String(a.pid).localeCompare(String(b.pid)); });
+      return { ok: true, rows: rows, reason: '' };
+    });
   }
 
   /* sinceIso 为空时全量拉取；否则只取该时间之后有变动的记录（增量）
