@@ -1,0 +1,2294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>重庆八中 · 信息学启蒙（第二课）课堂互动平台</title>
+  <style>
+    /* ==========================================================================
+       1. 全局主题变量（深空蓝底色 + 青蓝/琥珀金高亮，零外部 CDN 依赖）
+    ========================================================================== */
+    :root {
+      --bg-deep: #060d1f;
+      --bg-card: rgba(13, 24, 48, 0.9);
+      --bg-panel: rgba(24, 38, 68, 0.85);
+      --border-subtle: rgba(148, 163, 184, 0.24);
+      --border-glow: rgba(34, 211, 238, 0.5);
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --cyan: #22d3ee;
+      --amber: #fbbf24;
+      --emerald: #34d399;
+      --indigo: #818cf8;
+      --rose: #fb7185;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(6, 182, 212, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 84%, rgba(99, 102, 241, 0.18), transparent 40%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    button, input, textarea { font-family: inherit; }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .hidden { display: none !important; }
+
+    /* ==========================================================================
+       2. 顶部固定导航栏与大屏触控按钮
+    ========================================================================== */
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(6, 13, 31, 0.95);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+    }
+
+    .topbar-inner {
+      max-width: 1380px; margin: 0 auto; padding: 12px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 46px; height: 46px; border-radius: 14px;
+      background: linear-gradient(135deg, #22d3ee, #3b82f6);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 18px rgba(34, 211, 238, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.25); flex-shrink: 0;
+    }
+    .brand-title { font-size: 20px; font-weight: 900; letter-spacing: 0.3px; line-height: 1.2; }
+    .brand-title span { color: var(--cyan); }
+    .brand-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    .nav-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .btn {
+      border: none; cursor: pointer; border-radius: 12px; font-weight: 800;
+      transition: transform 0.12s ease, background 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn:active { transform: scale(0.96); }
+
+    .nav-btn {
+      padding: 10px 15px; font-size: 15px;
+      background: rgba(24, 38, 68, 0.88); color: #e2e8f0;
+      border: 1px solid var(--border-subtle);
+    }
+    .nav-btn:hover { background: rgba(40, 58, 96, 0.95); }
+    .nav-btn.active {
+      background: linear-gradient(135deg, #22d3ee, #0284c7);
+      color: #041024; border-color: transparent;
+      box-shadow: 0 6px 18px rgba(34, 211, 238, 0.38);
+    }
+
+    .btn-fullscreen {
+      padding: 10px 16px; font-size: 14px;
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      color: #fff; border: 1px solid rgba(165, 180, 252, 0.4);
+    }
+    .btn-primary {
+      padding: 12px 22px; font-size: 16px;
+      background: linear-gradient(135deg, #22d3ee, #0284c7);
+      color: #041024; box-shadow: 0 6px 18px rgba(34, 211, 238, 0.28);
+    }
+    .btn-amber {
+      padding: 12px 22px; font-size: 16px;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #1c1000; box-shadow: 0 6px 18px rgba(245, 158, 11, 0.28);
+    }
+    .btn-emerald {
+      padding: 12px 22px; font-size: 16px;
+      background: linear-gradient(135deg, #34d399, #10b981);
+      color: #041d15;
+    }
+    .btn-dark {
+      padding: 10px 16px; font-size: 14px;
+      background: #172542; color: #e2e8f0;
+      border: 1px solid var(--border-subtle);
+    }
+    .btn-dark:hover { background: #23365e; }
+
+    /* ==========================================================================
+       3. 主容器与通用布局组件
+    ========================================================================== */
+    .main-wrap { max-width: 1340px; margin: 0 auto; padding: 24px 20px 64px; }
+    .section-stack { display: flex; flex-direction: column; gap: 24px; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl); padding: 26px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+    }
+    .subtabs {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+      background: rgba(13, 24, 48, 0.92); border: 1px solid var(--border-subtle);
+      border-radius: 18px; padding: 10px;
+    }
+    .subtab-btn {
+      padding: 12px 20px; font-size: 16px; border-radius: 13px;
+      background: #172542; color: #cbd5e1; border: 1px solid transparent;
+    }
+    .subtab-btn.active {
+      background: linear-gradient(135deg, #22d3ee, #0ea5e9);
+      color: #041024; box-shadow: 0 6px 16px rgba(34, 211, 238, 0.3);
+    }
+
+    .pill {
+      display: inline-block; padding: 4px 13px; border-radius: 999px;
+      font-size: 13px; font-weight: 800; letter-spacing: 0.3px;
+    }
+    .pill-cyan { background: rgba(34, 211, 238, 0.16); color: #67e8f9; border: 1px solid rgba(34, 211, 238, 0.35); }
+    .pill-amber { background: rgba(251, 191, 36, 0.16); color: #fcd34d; border: 1px solid rgba(251, 191, 36, 0.35); }
+    .pill-emerald { background: rgba(52, 211, 153, 0.16); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.35); }
+    .pill-indigo { background: rgba(129, 140, 248, 0.16); color: #c7d2fe; border: 1px solid rgba(129, 140, 248, 0.35); }
+    .pill-rose { background: rgba(251, 113, 133, 0.16); color: #fda4af; border: 1px solid rgba(251, 113, 133, 0.35); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+
+    @media (max-width: 1024px) {
+      .grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .grid-2, .grid-5 { grid-template-columns: 1fr; }
+    }
+
+    .input-dark {
+      width: 100%; background: #060c1a; border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 12px; padding: 11px 14px; color: #fff; font-size: 15px; outline: none;
+    }
+    .input-dark:focus { border-color: var(--cyan); }
+
+    /* ==========================================================================
+       4. 模块一：代码报国与 AI 未来
+    ========================================================================== */
+    .news-card {
+      background: linear-gradient(155deg, rgba(20, 34, 64, 0.94), rgba(10, 18, 36, 0.96));
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      border-radius: 18px; padding: 20px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .news-card:hover { transform: translateY(-3px); border-color: var(--cyan); }
+
+    .leader-card {
+      background: linear-gradient(150deg, rgba(24, 38, 70, 0.92), rgba(11, 20, 42, 0.96));
+      border: 2px solid rgba(148, 163, 184, 0.22);
+      border-radius: 20px; padding: 22px; cursor: pointer;
+      display: flex; flex-direction: column; gap: 12px;
+      transition: all 0.2s ease;
+    }
+    .leader-card:hover { border-color: var(--amber); transform: translateY(-3px); }
+    .leader-card.expanded { border-color: var(--cyan); box-shadow: 0 12px 28px rgba(34, 211, 238, 0.18); }
+
+    .leader-detail {
+      border-top: 1px dashed rgba(148, 163, 184, 0.3);
+      padding-top: 12px; margin-top: 4px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+
+    .video-card {
+      background: rgba(13, 24, 48, 0.92);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px; padding: 18px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .video-slot {
+      background: #040914; border: 1px dashed rgba(148, 163, 184, 0.35);
+      border-radius: 12px; aspect-ratio: 16 / 9;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; color: var(--text-muted); overflow: hidden; padding: 12px;
+    }
+    .video-slot video, .video-slot iframe { width: 100%; height: 100%; border: 0; border-radius: 10px; background: #000; }
+
+    /* 3D 翻牌 */
+    .flip-card { perspective: 1200px; height: 270px; cursor: pointer; }
+    .flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s ease; transform-style: preserve-3d; }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-front, .flip-back {
+      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      border-radius: 18px; padding: 22px; display: flex; flex-direction: column; justify-content: center;
+    }
+    .flip-front {
+      align-items: center; text-align: center;
+      background: linear-gradient(145deg, #1b2c52, #0d1936);
+      border: 2px solid rgba(34, 211, 238, 0.35);
+    }
+    .flip-back {
+      transform: rotateY(180deg); background: #091328;
+      border: 2px solid var(--amber); gap: 8px;
+    }
+
+    /* 1000万数据竞速 */
+    .race-track { background: #050b18; border: 1px solid var(--border-subtle); border-radius: 16px; padding: 16px 20px; }
+    .race-bar-bg { width: 100%; height: 28px; background: #172542; border-radius: 999px; overflow: hidden; margin-top: 10px; }
+    .race-bar-fill { height: 100%; width: 0%; border-radius: 999px; transition: width 0.08s linear; }
+
+    /* ==========================================================================
+       5. 模块二：八中 OI 之路
+    ========================================================================== */
+    .star-card {
+      background: linear-gradient(145deg, rgba(24, 38, 70, 0.92), rgba(11, 20, 44, 0.96));
+      border: 1px solid rgba(34, 211, 238, 0.38);
+      border-radius: 20px; padding: 24px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+
+    .roadmap-step {
+      text-align: left; padding: 18px; border-radius: 18px;
+      background: rgba(24, 38, 68, 0.85); border: 2px solid var(--border-subtle);
+      color: var(--text-main); cursor: pointer;
+      display: flex; flex-direction: column; justify-content: space-between; min-height: 155px;
+      transition: all 0.2s ease;
+    }
+    .roadmap-step:hover { border-color: var(--cyan); transform: translateY(-3px); }
+    .roadmap-step.active {
+      border-color: var(--cyan);
+      background: linear-gradient(145deg, rgba(6, 182, 212, 0.22), rgba(24, 38, 68, 0.95));
+      box-shadow: 0 10px 26px rgba(6, 182, 212, 0.22);
+    }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(2, 6, 23, 0.82); backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-box {
+      background: #0d1830; border: 1px solid var(--border-glow);
+      border-radius: 20px; width: 100%; max-width: 680px; max-height: 90vh;
+      overflow-y: auto; padding: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    /* ==========================================================================
+       6. 模块三：课堂游乐场
+    ========================================================================== */
+    .range-bar-wrap { position: relative; height: 44px; background: #050b18; border: 1px solid var(--border-subtle); border-radius: 14px; overflow: hidden; }
+    .range-bar-active {
+      position: absolute; top: 0; bottom: 0;
+      background: linear-gradient(90deg, #06b6d4, #6366f1);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; color: #fff; font-size: 15px; transition: all 0.35s ease; white-space: nowrap;
+    }
+
+    .gem-board {
+      min-height: 146px; background: #050b18; border: 1px solid var(--border-subtle);
+      border-radius: 18px; padding: 18px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: center; gap: 10px;
+    }
+    @keyframes gemFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    .gem-svg { width: 46px; height: 46px; animation: gemFloat 2.4s ease-in-out infinite; filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.6)); }
+
+    .chess-grid {
+      display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px;
+      background: #172542; padding: 10px; border-radius: 18px;
+      border: 2px solid rgba(148, 163, 184, 0.35);
+      width: 100%; max-width: 430px; aspect-ratio: 1 / 1;
+    }
+    .chess-cell {
+      border: none; border-radius: 6px; font-weight: 900; font-size: 14px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; transition: transform 0.12s ease;
+    }
+    .chess-cell.hole { background: #020617; border: 1px dashed rgba(251, 113, 133, 0.65); color: #fb7185; cursor: not-allowed; }
+    .chess-cell.selected { outline: 3px solid #22d3ee; transform: scale(0.92); }
+
+    /* ==========================================================================
+       7. 模块四：思维大闯关（倒计时 + 5个交互模拟器）
+    ========================================================================== */
+    .timer-box {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      background: #050b18; border: 1px solid var(--border-subtle); border-radius: 14px; padding: 8px 14px;
+    }
+    .timer-digits {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 26px; font-weight: 900; color: var(--amber); min-width: 82px; text-align: center;
+    }
+
+    .coin-btn {
+      width: 52px; height: 52px; border-radius: 50%; border: 2px solid #f59e0b;
+      background: radial-gradient(circle at 30% 30%, #fde68a, #d97706);
+      color: #451a03; font-size: 18px; font-weight: 900; cursor: pointer;
+      box-shadow: 0 4px 10px rgba(245, 158, 11, 0.35); transition: transform 0.12s;
+    }
+    .coin-btn:hover { transform: scale(1.08); }
+    .coin-btn.in-left { border-color: #22d3ee; box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.5); }
+    .coin-btn.in-right { border-color: #34d399; box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.5); }
+    .pan-box {
+      min-height: 86px; background: #060d1f; border: 2px dashed rgba(148, 163, 184, 0.4);
+      border-radius: 14px; padding: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center;
+    }
+
+    .person-chip {
+      padding: 10px 16px; border-radius: 14px; font-weight: 900; font-size: 16px;
+      border: 2px solid rgba(148, 163, 184, 0.35); background: #172542; color: #f8fafc; cursor: pointer;
+    }
+    .person-chip.picked { border-color: var(--amber); background: rgba(245, 158, 11, 0.25); color: #fde68a; }
+
+    .stair-bar {
+      display: flex; align-items: flex-end; justify-content: center; gap: 10px;
+      min-height: 170px; padding: 14px; background: #050b18; border-radius: 16px; border: 1px solid var(--border-subtle);
+    }
+    .stair-col { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 64px; }
+    .stair-block {
+      width: 100%; border-radius: 8px 8px 0 0; background: #1e293b; border: 1px solid rgba(148, 163, 184, 0.3);
+      display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 16px; color: #94a3b8;
+      transition: all 0.3s ease;
+    }
+    .stair-block.lit { background: linear-gradient(180deg, #22d3ee, #0284c7); color: #041024; border-color: #67e8f9; }
+
+    .dp-grid-screen {
+      display: grid; grid-template-columns: repeat(4, 78px); gap: 8px;
+      background: #050b18; padding: 14px; border-radius: 18px;
+      border: 2px solid rgba(251, 191, 36, 0.45); width: fit-content; margin: 0 auto;
+    }
+    .dp-cell-screen {
+      width: 78px; height: 78px; border-radius: 12px; background: #172542;
+      border: 2px solid rgba(148, 163, 184, 0.3); cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 24px; font-weight: 900; color: #f8fafc; position: relative; transition: all 0.2s ease;
+    }
+    .dp-cell-screen.visited { background: rgba(34, 211, 238, 0.26); border-color: #22d3ee; }
+    .dp-cell-screen.optimal { background: rgba(251, 191, 36, 0.32); border-color: #fbbf24; box-shadow: 0 0 14px rgba(251, 191, 36, 0.4); }
+    .dp-badge { position: absolute; bottom: 3px; right: 5px; font-size: 11px; color: #34d399; font-weight: 900; }
+
+    /* ==========================================================================
+       8. 模块五：双面 A4 纸质任务单（严格 2 页满版，与 Word 100% 同步）
+    ========================================================================== */
+    .print-toolbar {
+      background: var(--bg-card); border: 1px solid var(--border-glow);
+      border-radius: 20px; padding: 20px 24px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .a4-preview-stack { display: flex; flex-direction: column; align-items: center; gap: 30px; padding: 12px 0 40px; }
+    .a4-page-badge {
+      font-size: 14px; font-weight: 800; color: #67e8f9;
+      background: rgba(6, 182, 212, 0.18); border: 1px solid rgba(34, 211, 238, 0.4);
+      padding: 5px 16px; border-radius: 999px; margin-bottom: -16px;
+    }
+    .a4-sheet {
+      width: 210mm; height: 296mm; padding: 13mm 15mm;
+      background: #ffffff; color: #111827; border-radius: 4px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
+      display: flex; flex-direction: column; justify-content: space-between;
+      font-size: 10.4pt; line-height: 1.5; overflow: hidden;
+    }
+    @media screen and (max-width: 860px) {
+      .a4-preview-stack { overflow-x: auto; align-items: flex-start; padding-left: 8px; }
+    }
+    .sheet-header { text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 3mm; margin-bottom: 3mm; }
+    .sheet-title { font-size: 15.5pt; font-weight: 900; color: #000; letter-spacing: 0.4px; }
+    .sheet-sub { font-size: 9.2pt; color: #475569; margin-top: 1mm; }
+    .sheet-meta { margin-top: 2.5mm; font-size: 10.5pt; font-weight: 700; display: flex; justify-content: center; gap: 10mm; }
+    .sheet-back-header {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1.5px solid #0f172a; padding-bottom: 2mm; margin-bottom: 3mm;
+      font-size: 9.8pt; font-weight: 800;
+    }
+    .sheet-sec-title {
+      font-size: 11pt; font-weight: 900; background: #f1f5f9;
+      border-left: 4px solid #0f172a; padding: 1.4mm 3mm; margin-bottom: 2.5mm; color: #000;
+    }
+    .sheet-box { border: 1px solid #334155; border-radius: 5px; padding: 2.4mm 3.2mm; margin-bottom: 2.6mm; }
+    .write-line { border-bottom: 1px solid #64748b; height: 6.4mm; margin-top: 0.8mm; }
+    .free-answer-box {
+      border: 1px dashed #64748b; border-radius: 4px;
+      padding: 1.8mm 2.6mm; margin-top: 1.8mm; font-size: 9.2pt; color: #475569;
+    }
+    .print-chess-8x8 {
+      display: grid; grid-template-columns: repeat(8, 5.2mm); grid-template-rows: repeat(8, 5.2mm);
+      border: 1.5px solid #000; flex-shrink: 0;
+    }
+    .print-chess-cell {
+      border: 0.5px solid #475569; display: flex; align-items: center; justify-content: center;
+      font-size: 8.5pt; font-weight: 900; background: #fff;
+    }
+    .print-chess-cell.missing { background: #cbd5e1; color: #000; }
+
+    .print-dp-table { border-collapse: collapse; border: 1.5px solid #000; flex-shrink: 0; }
+    .print-dp-table td {
+      width: 13mm; height: 13mm; border: 1px solid #1e293b; text-align: center; vertical-align: middle;
+      font-size: 12pt; font-weight: 900; position: relative;
+    }
+    .print-dp-table td.cell-tag::after {
+      content: attr(data-tag); position: absolute; top: 1px; left: 2px; font-size: 6.5pt; font-weight: 700; color: #475569;
+    }
+    .sheet-footer {
+      border-top: 1.5px solid #0f172a; padding-top: 2.5mm; margin-top: 2mm;
+      display: grid; grid-template-columns: 1.35fr 1fr; gap: 5mm; align-items: start;
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 0; }
+      html, body {
+        width: 210mm; background: #fff !important; color: #000 !important;
+        margin: 0 !important; padding: 0 !important; overflow: visible !important;
+        -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
+      }
+      .no-print, .topbar, .modal-backdrop, #section-ai, #section-bzoi, #section-playground, #section-challenges, .a4-page-badge {
+        display: none !important;
+      }
+      .main-wrap, #section-print, .a4-preview-stack {
+        display: block !important; max-width: none !important; margin: 0 !important; padding: 0 !important; gap: 0 !important;
+      }
+      .a4-sheet {
+        width: 210mm !important; height: 296mm !important; padding: 13mm 15mm !important;
+        margin: 0 !important; box-shadow: none !important; border-radius: 0 !important;
+        page-break-inside: avoid !important; break-inside: avoid !important;
+      }
+      .a4-sheet.page-front { page-break-after: always !important; break-after: page !important; }
+      .a4-sheet.page-back { page-break-after: auto !important; break-after: auto !important; }
+    }
+  
+    /* 人物真实网页链接按钮 */
+    .person-links {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      margin-top: 12px; padding-top: 12px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.24);
+    }
+    .person-links-label {
+      width: 100%; font-size: 13px; color: var(--text-muted); font-weight: 700; margin-bottom: 2px;
+    }
+    .person-link {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 7px 12px; border-radius: 9px;
+      background: rgba(34, 211, 238, 0.13); border: 1px solid rgba(34, 211, 238, 0.38);
+      color: #67e8f9 !important; font-size: 13px; font-weight: 800; line-height: 1.35;
+      text-decoration: none !important; cursor: pointer;
+      transition: background 0.18s ease, transform 0.12s ease, border-color 0.18s ease;
+    }
+    .person-link:hover {
+      background: rgba(34, 211, 238, 0.26); border-color: var(--cyan);
+      transform: translateY(-1px); text-decoration: none !important;
+    }
+
+    /* 视频放映厅封面与页内播放 */
+    .video-cover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .video-cover-mask {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(3,8,20,0.88) 0%, rgba(3,8,20,0.12) 48%, rgba(3,8,20,0.22) 100%);
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s ease;
+    }
+    .video-cover-play {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: rgba(34, 211, 238, 0.92); color: #041024;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; font-weight: 900; padding-left: 4px;
+      box-shadow: 0 8px 28px rgba(34, 211, 238, 0.45);
+    }
+    .video-cover-dur {
+      position: absolute; right: 10px; bottom: 10px;
+      background: rgba(4, 9, 20, 0.88); color: #e2e8f0;
+      font-size: 12.5px; font-weight: 800; padding: 4px 9px; border-radius: 7px;
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+</style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       顶部固定导航栏（打印时自动隐藏）
+  ====================================================================== -->
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="26" height="26" fill="none" stroke="#ffffff" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">重庆八中 · <span>信息学启蒙（第二课）</span></div>
+          <div class="brand-sub">代码报国 · 算法启蒙 · 教室一体机大屏互动课堂</div>
+        </div>
+      </div>
+
+      <nav class="nav-group">
+        <button class="btn nav-btn active" id="nav-ai" onclick="switchTab('ai')">① 代码报国与AI未来</button>
+        <button class="btn nav-btn" id="nav-bzoi" onclick="switchTab('bzoi')">② 八中OI之路</button>
+        <button class="btn nav-btn" id="nav-playground" onclick="switchTab('playground')">③ 课堂游乐场</button>
+        <button class="btn nav-btn" id="nav-challenges" onclick="switchTab('challenges')">④ 思维大闯关</button>
+        <button class="btn nav-btn" id="nav-print" onclick="switchTab('print')">⑤ 双面A4任务单</button>
+      </nav>
+
+      <button class="btn btn-fullscreen" onclick="toggleFullscreen()">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+        </svg>
+        <span id="fullscreen-label">全屏授课</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+
+    <!-- ===================================================================
+         模块 ①：代码报国与 AI 未来
+    ==================================================================== -->
+    <section id="section-ai" class="module-section section-stack">
+      <div class="subtabs">
+        <button class="btn subtab-btn active" id="ai-btn-0" onclick="switchAiSubtab(0)">📰 1. 最新AI与信奥热点速递</button>
+        <button class="btn subtab-btn" id="ai-btn-1" onclick="switchAiSubtab(1)">🌟 2. 中国AI信奥领军人物星耀墙</button>
+        <button class="btn subtab-btn" id="ai-btn-2" onclick="switchAiSubtab(2)">🎬 3. 人物传记与纪实视频放映厅</button>
+        <button class="btn subtab-btn" id="ai-btn-3" onclick="switchAiSubtab(3)">⚡ 4. AI时代思辨与1000万竞速</button>
+      </div>
+
+      <!-- 1.1 最新 AI 与信奥热点速递 -->
+      <div id="ai-panel-0" class="ai-panel section-stack">
+        <div class="card" style="text-align:center;">
+          <span class="pill pill-cyan">看见真实的中国科技力量</span>
+          <h2 style="font-size:32px; font-weight:900; margin-top:10px;">自主创新 · 代码报国 · 造福全人类</h2>
+          <p style="color:var(--text-sub); font-size:17px; margin-top:6px;">当世界聚焦人工智能大模型，站在聚光灯下的许多中国青年领军者，都曾从中学信息学机房起步。</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="news-card">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+                <span class="pill pill-cyan">大模型算法突围</span>
+                <span style="font-size:12px; color:var(--text-muted);">国产开源之光</span>
+              </div>
+              <h3 style="font-size:20px; font-weight:900; line-height:1.4;">DeepSeek 以极致算法创新突破算力封锁</h3>
+              <p style="font-size:15px; color:var(--text-sub); margin-top:10px;">
+                在高端芯片受限的背景下，中国科研团队依靠底层架构与算法协同优化，以极低训练成本打造世界一流推理大模型并坚持<strong>开源共享</strong>，让全球开发者与普通人共享中国智慧。
+              </p>
+            </div>
+            <div style="font-size:13px; color:var(--amber); font-weight:800;">💡 启示：算法创新，就是打破算力天花板的利剑！</div>
+          </article>
+
+          <article class="news-card">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+                <span class="pill pill-amber">长文本技术引领</span>
+                <span style="font-size:12px; color:var(--text-muted);">信奥少年创业</span>
+              </div>
+              <h3 style="font-size:20px; font-weight:900; line-height:1.4;">月之暗面 Kimi 引领超长上下文创新</h3>
+              <p style="font-size:15px; color:var(--text-sub); margin-top:10px;">
+                NOIP 一等奖出身的<a href="https://baike.sogou.com/v185457549.htm" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" style="color:inherit;text-decoration:underline;text-underline-offset:3px;" title="点击了解杨植麟的真实故事"><strong>杨植麟</strong></a>带领团队率先突破数百万字无损长文本处理技术，并在多模态与开源模型榜屡登全球前列，让大模型真正成为科研、学习与日常工作的得力助手。
+              </p>
+            </div>
+            <div style="font-size:13px; color:var(--cyan); font-weight:800;">💡 启示：中学机房种下的种子，终能长成参天大树！</div>
+          </article>
+
+          <article class="news-card">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+                <span class="pill pill-emerald">世界赛场荣耀</span>
+                <span style="font-size:12px; color:var(--text-muted);">IOI 国际奥赛</span>
+              </div>
+              <h3 style="font-size:20px; font-weight:900; line-height:1.4;">中国队在 IOI 国际信息学奥林匹克屡创佳绩</h3>
+              <p style="font-size:15px; color:var(--text-sub); margin-top:10px;">
+                中国青少年信息学代表队长期稳居 IOI 国际金牌榜与总分榜世界前列，源源不断地为国家输送顶尖计算机科学家与人工智能领军人才，在国际舞台展现中国青年的硬核实力。
+              </p>
+            </div>
+            <div style="font-size:13px; color:var(--emerald); font-weight:800;">💡 启示：今日机房写代码，明日报效祖国与人类！</div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 1.2 中国 AI 行业信奥领军人物星耀墙 -->
+      <div id="ai-panel-1" class="ai-panel hidden section-stack">
+        <div class="card" style="text-align:center;">
+          <span class="pill pill-amber">从中学机房到世界科技之巅</span>
+          <h2 style="font-size:32px; font-weight:900; margin-top:8px;">中国 AI 行业信奥领军人物星耀墙</h2>
+          <p style="color:var(--text-sub); font-size:16px; margin-top:6px;">点击任意人物卡片展开真实事迹；点击姓名或下方「真实网页」按钮可查看官网介绍与权威报道 👇</p>
+        </div>
+
+        <div class="grid-2">
+          <!-- 杨植麟 -->
+          <div class="leader-card expanded" onclick="toggleLeaderCard(this)">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+              <div>
+                <span class="pill pill-amber">月之暗面 Kimi 创始人</span>
+                <h3 style="font-size:24px; font-weight:900; margin-top:8px;"><a href="https://baike.sogou.com/v185457549.htm" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(34,211,238,.45);text-underline-offset:5px;" title="打开杨植麟百科介绍">杨植麟</a></h3>
+                <div style="font-size:14px; color:var(--cyan); font-weight:700;">NOIP 一等奖保送清华 · 中国大模型领军人</div>
+              </div>
+              <span style="font-size:36px;">🌙</span>
+            </div>
+            <div class="leader-detail">
+              <p style="font-size:15.5px; color:var(--text-sub);">高中获全国信息学联赛一等奖保送清华大学，后深耕自然语言处理。带领团队打造 Kimi 大模型，攻克长文本与开源大模型核心技术，用自主创新让中国 AI 智慧服务全球普通人。</p>
+              <div style="background:#050b18; border-left:4px solid var(--amber); padding:10px 14px; border-radius:0 10px 10px 0; color:#fde68a; font-weight:700; font-size:14.5px;">
+                💬 “用最硬核的算法创新，把人工智能的光芒带给世界每一个普通人。”
+              </div>
+              <div class="person-links" onclick="event.stopPropagation()"><span class="person-links-label">🔗 真实网页了解TA：</span><a class="person-link" href="https://baike.sogou.com/v185457549.htm" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">百科人物词条 ↗</a><a class="person-link" href="https://www.21jingji.com/article/20261208/herald/df9f3ad4f03c92535274be7468601bd5.html" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">21财经·人物深度报道 ↗</a><a class="person-link" href="https://www.moonshot.cn/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">月之暗面官网 ↗</a></div>
+            </div>
+          </div>
+
+          <!-- 楼天城 -->
+          <div class="leader-card" onclick="toggleLeaderCard(this)">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+              <div>
+                <span class="pill pill-cyan">小马智行联合创始人兼 CTO</span>
+                <h3 style="font-size:24px; font-weight:900; margin-top:8px;"><a href="https://pony.ai/about?lang=zh" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(34,211,238,.45);text-underline-offset:5px;" title="打开小马智行官方介绍">楼天城</a></h3>
+                <div style="font-size:14px; color:var(--cyan); font-weight:700;">IOI 2004 金牌 · “楼教主” · 清华姚班传奇</div>
+              </div>
+              <span style="font-size:36px;">🚗</span>
+            </div>
+            <div class="leader-detail hidden">
+              <p style="font-size:15.5px; color:var(--text-sub);">中国信息学界传奇人物“楼教主”，IOI 国际金牌得主、清华姚班校友。他将精益求精的算法工程思维投入自动驾驶核心技术攻坚，推动中国无人驾驶与智慧交通走向世界前列。</p>
+              <div style="background:#050b18; border-left:4px solid var(--cyan); padding:10px 14px; border-radius:0 10px 10px 0; color:#a5f3fc; font-weight:700; font-size:14.5px;">
+                💬 “把每一行代码写到极致，让安全、智慧的出行惠及千家万户。”
+              </div>
+              <div class="person-links" onclick="event.stopPropagation()"><span class="person-links-label">🔗 真实网页了解TA：</span><a class="person-link" href="https://pony.ai/about?lang=zh" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">小马智行官方介绍 ↗</a><a class="person-link" href="https://www.baike.com/wikiid/8818774265852515843" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">楼天城人物百科 ↗</a></div>
+            </div>
+          </div>
+
+          <!-- 唐文斌与范浩强 -->
+          <div class="leader-card" onclick="toggleLeaderCard(this)">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+              <div>
+                <span class="pill pill-emerald">AI 底层算法与视觉领军者</span>
+                <h3 style="font-size:24px; font-weight:900; margin-top:8px;">唐文斌 &amp; 范浩强</h3>
+                <div style="font-size:14px; color:var(--emerald); font-weight:700;">NOI / IOI 金牌 · 清华姚班 · 计算机视觉与具身智能先锋</div>
+              </div>
+              <span style="font-size:36px;">👁️</span>
+            </div>
+            <div class="leader-detail hidden">
+              <p style="font-size:15.5px; color:var(--text-sub);">均从中学信息学竞赛脱颖而出并斩获 IOI 金牌，毕业于清华姚班。他们在计算机视觉、深度学习框架与大模型底层算法领域深耕多年，推动中国原创 AI 技术赋能智慧城市、工业制造与日常生活。</p>
+              <div style="background:#050b18; border-left:4px solid var(--emerald); padding:10px 14px; border-radius:0 10px 10px 0; color:#a7f3d0; font-weight:700; font-size:14.5px;">
+                💬 “扎根底层核心算法，做真正能够推动社会进步的中国原创技术。”
+              </div>
+              <div class="person-links" onclick="event.stopPropagation()"><span class="person-links-label">🔗 分别人物与联合报道：</span><a class="person-link" href="https://baike.sogou.com/v101557680.htm" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">唐文斌 · 百科词条 ↗</a><a class="person-link" href="https://iot.youth.cn/rw/201908/t20190806_12032493.htm" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">范浩强 · 中国青年报专访 ↗</a><a class="person-link" href="https://www.163.com/dy/article/KEJ9558O051492LM.html" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">两人共同创业报道 ↗</a></div>
+            </div>
+          </div>
+
+          <!-- 陈丹琦与邓明扬 -->
+          <div class="leader-card" onclick="toggleLeaderCard(this)">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+              <div>
+                <span class="pill pill-indigo">国际顶尖 AI 学者与青年科学家</span>
+                <h3 style="font-size:24px; font-weight:900; margin-top:8px;">陈丹琦 &amp; 邓明扬</h3>
+                <div style="font-size:14px; color:var(--indigo); font-weight:700;">IOI 金牌 · IMO+IOI 双料满分金牌 · 前沿 AI 基础研究</div>
+              </div>
+              <span style="font-size:36px;">🔬</span>
+            </div>
+            <div class="leader-detail hidden">
+              <p style="font-size:15.5px; color:var(--text-sub);">陈丹琦（IOI 2008 金牌、清华姚班校友）在大模型与自然语言理解领域论文引用超 7 万次；邓明扬（IMO 金牌 + IOI 2021 满分金牌）在前沿 AI 顶会屡获突破。他们以数学与算法为翼，为全人类人工智能科学进步贡献中国智慧。</p>
+              <div style="background:#050b18; border-left:4px solid var(--indigo); padding:10px 14px; border-radius:0 10px 10px 0; color:#c7d2fe; font-weight:700; font-size:14.5px;">
+                💬 “勇闯科学‘无人区’，让世界听见中国青年科学家的声音。”
+              </div>
+              <div class="person-links" onclick="event.stopPropagation()"><span class="person-links-label">🔗 高校官网与本人主页：</span><a class="person-link" href="https://www.tsinghua.edu.cn/info/1660/32862.htm" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">陈丹琦 · 清华官方报道 ↗</a><a class="person-link" href="https://www.cs.princeton.edu/~danqic/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">陈丹琦 · 普林斯顿主页 ↗</a><a class="person-link" href="https://lambertae.github.io/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">邓明扬 · 本人个人主页 ↗</a><a class="person-link" href="https://www.baike.com/wikiid/6989946640946124040" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">邓明扬 · 中文百科 ↗</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.3 人物传记与纪实视频放映厅 -->
+      <div id="ai-panel-2" class="ai-panel hidden section-stack">
+        <div class="card" style="text-align:center;">
+          <span class="pill pill-rose">初一专属信念课 · 信奥励志 + 家国情怀 + AI 时代更要学编程</span>
+          <h2 style="font-size:30px; font-weight:900; margin-top:8px;">🎬 人物传记与纪实视频放映厅</h2>
+          <p style="color:var(--text-sub); margin-top:8px; line-height:1.7;">片单按<strong>“先见信奥榜样 → 感受赛场荣光与逆袭 → 想通 AI 时代为什么学编程 → 领悟大师级长期坚守”</strong>的成长线排列。<br>建议用一节课播放标有「🔥 教师重点推荐」的短片组合（合计约 22 分钟），其余作为课后探索。</p>
+          <p style="color:var(--amber); font-size:13.5px; margin-top:8px; font-weight:700;">点击封面或「▶ 课堂放映」可在页面内直接播放（一次只播一部）；点击「↗ 去 B 站看原片」跳转真实 B 站视频页。</p>
+        </div>
+        <div class="subtabs" role="group" aria-label="视频分类筛选">
+          <button class="subtab-btn btn active" data-vcat="all" onclick="filterTheaterVideos('all')">🎬 全部放映（9）</button>
+          <button class="subtab-btn btn" data-vcat="oi" onclick="filterTheaterVideos('oi')">🏆 信奥少年与家国荣光（4）</button>
+          <button class="subtab-btn btn" data-vcat="code" onclick="filterTheaterVideos('code')">💻 AI 时代为何更要学编程（3）</button>
+          <button class="subtab-btn btn" data-vcat="hinton" onclick="filterTheaterVideos('hinton')">🧠 辛顿：图灵奖得主的坚守（2）</button>
+        </div>
+        <div class="grid-2" id="video-theater-grid"></div>
+      </div>
+
+      <!-- 1.4 AI 时代为什么还要学 C++ 与算法 + 1000万数据竞速 -->
+      <div id="ai-panel-3" class="ai-panel hidden section-stack">
+        <div class="card section-stack">
+          <div style="text-align:center;">
+            <span class="pill pill-amber">破除时代误区</span>
+            <h2 style="font-size:32px; font-weight:900; margin-top:8px;">AI 时代，为什么我们还要学 C++ 与算法？</h2>
+            <p style="font-size:21px; font-weight:800; color:var(--cyan); margin-top:8px;">“有了计算器，为什么我们还要学数学？”</p>
+          </div>
+
+          <div class="grid-3">
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+              <div class="flip-inner">
+                <div class="flip-front">
+                  <div style="font-size:44px; margin-bottom:10px;">🎯</div>
+                  <h3 style="font-size:21px; font-weight:900;">定义真问题</h3>
+                  <p style="color:var(--text-muted); margin-top:8px;">AI 擅长写代码，人类负责定义问题</p>
+                  <span class="pill pill-cyan" style="margin-top:14px;">👆 点击翻转</span>
+                </div>
+                <div class="flip-back">
+                  <h4 style="color:var(--amber); font-size:19px; font-weight:900;">把复杂世界抽象成模型</h4>
+                  <p style="color:var(--text-sub); font-size:15px;">计算器算得比人快，但只有懂数学的人才知道该列什么方程。懂编程与算法，才能驾驭 AI 解决真实难题！</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+              <div class="flip-inner">
+                <div class="flip-front">
+                  <div style="font-size:44px; margin-bottom:10px;">⚡</div>
+                  <h3 style="font-size:21px; font-weight:900;">算法抽象与突破</h3>
+                  <p style="color:var(--text-muted); margin-top:8px;">C++ 与算法是底层硬核基石</p>
+                  <span class="pill pill-cyan" style="margin-top:14px;">👆 点击翻转</span>
+                </div>
+                <div class="flip-back">
+                  <h4 style="color:var(--amber); font-size:19px; font-weight:900;">如 DeepSeek 般以巧破力</h4>
+                  <p style="color:var(--text-sub); font-size:15px;">AI 只能模仿已有套路，真正的底层系统优化、芯片架构与原创算法突破，必须依靠人类敏锐的复杂度直觉。</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+              <div class="flip-inner">
+                <div class="flip-front">
+                  <div style="font-size:44px; margin-bottom:10px;">🧭</div>
+                  <h3 style="font-size:21px; font-weight:900;">家国担当与方向</h3>
+                  <p style="color:var(--text-muted); margin-top:8px;">决定 AI 为谁服务的是人类</p>
+                  <span class="pill pill-cyan" style="margin-top:14px;">👆 点击翻转</span>
+                </div>
+                <div class="flip-back">
+                  <h4 style="color:var(--amber); font-size:19px; font-weight:900;">科技向善，代码报国</h4>
+                  <p style="color:var(--text-sub); font-size:15px;">技术本身没有价值观。守住安全底线、用科技报效祖国、让 AI 造福全人类的，永远是有担当的中国少年！</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1000万数据实时竞速 -->
+        <div class="card" style="border:2px solid var(--border-glow);">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; margin-bottom:18px;">
+            <div>
+              <span class="pill pill-emerald">离线现场震撼实验</span>
+              <h3 style="font-size:26px; font-weight:900; margin-top:6px;">⚡ 1000万数据实时竞速：暴力查找 vs 二分查找</h3>
+              <p style="color:var(--text-sub);">在 <strong>1 ~ 10,000,000</strong> 有序数组中查找目标值 <strong style="color:var(--amber);">9,876,543</strong></p>
+            </div>
+            <div style="display:flex; gap:10px;">
+              <button class="btn btn-amber" onclick="startAlgoRace()">🏁 开始竞速！</button>
+              <button class="btn btn-dark" onclick="resetAlgoRace()">🔄 重置</button>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="race-track">
+              <div style="display:flex; justify-content:space-between; font-weight:800;">
+                <span style="color:var(--rose); font-size:17px;">🐢 暴力顺序查找 O(N)</span>
+                <span>步数：<strong id="race-lin-steps" style="color:var(--rose); font-size:20px;">0</strong> | 耗时：<strong id="race-lin-ms">0 ms</strong></span>
+              </div>
+              <div class="race-bar-bg"><div id="race-lin-bar" class="race-bar-fill" style="background:linear-gradient(90deg, #e11d48, #fb7185);"></div></div>
+            </div>
+            <div class="race-track" style="border-color:rgba(34,211,238,0.45);">
+              <div style="display:flex; justify-content:space-between; font-weight:800;">
+                <span style="color:var(--emerald); font-size:17px;">🚀 二分查找 O(log N)</span>
+                <span>步数：<strong id="race-bin-steps" style="color:var(--emerald); font-size:20px;">0</strong> / 24 步 | 耗时：<strong id="race-bin-ms">0 ms</strong></span>
+              </div>
+              <div class="race-bar-bg"><div id="race-bin-bar" class="race-bar-fill" style="background:linear-gradient(90deg, #10b981, #22d3ee);"></div></div>
+            </div>
+          </div>
+          <div id="race-msg" style="text-align:center; font-size:18px; font-weight:800; color:var(--cyan); margin-top:16px;">
+            点击“开始竞速”，亲眼见证算法带来的数十万倍效率差距！
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         模块 ②：八中 OI 之路
+    ==================================================================== -->
+    <section id="section-bzoi" class="module-section hidden section-stack">
+      <div class="card section-stack">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; border-bottom:1px solid var(--border-subtle); padding-bottom:14px;">
+          <div>
+            <span class="pill pill-amber">重庆八中星光墙</span>
+            <h2 style="font-size:32px; font-weight:900; margin-top:6px;">身边的榜样：重庆八中信息学学长风采</h2>
+          </div>
+          <button class="btn btn-dark" onclick="openStarModal()">✏️ 教师自定义补充/编辑</button>
+        </div>
+        <div id="star-wall-grid" class="grid-2"></div>
+      </div>
+
+      <div class="card section-stack">
+        <div style="text-align:center;">
+          <span class="pill pill-emerald">从初一到终身视野</span>
+          <h2 style="font-size:32px; font-weight:900; margin-top:6px;">信息学竞赛科学培养路径</h2>
+          <p style="color:var(--text-sub); margin-top:4px;">点击各阶段展开详细学习建议与成长目标 👇</p>
+        </div>
+
+        <div class="grid-5">
+          <button class="roadmap-step active" id="rm-0" onclick="selectRoadmap(0)">
+            <div><span class="pill pill-cyan">初一启蒙</span><h3 style="font-size:19px; font-weight:900; margin-top:8px;">C++ 基础</h3></div>
+            <p style="color:#67e8f9; font-size:13.5px; font-weight:700;">语法入门 + 数学思维</p>
+          </button>
+          <button class="roadmap-step" id="rm-1" onclick="selectRoadmap(1)">
+            <div><span class="pill pill-indigo">初二实战</span><h3 style="font-size:19px; font-weight:900; margin-top:8px;">CSP-J/S</h3></div>
+            <p style="color:#c7d2fe; font-size:13.5px; font-weight:700;">数据结构 / 搜索 / DP</p>
+          </button>
+          <button class="roadmap-step" id="rm-2" onclick="selectRoadmap(2)">
+            <div><span class="pill pill-amber">初三 / 高一进阶</span><h3 style="font-size:19px; font-weight:900; margin-top:8px;">NOIP 与省选</h3></div>
+            <p style="color:#fde68a; font-size:13.5px; font-weight:700;">高阶图论 / 树论 / 数论</p>
+          </button>
+          <button class="roadmap-step" id="rm-3" onclick="selectRoadmap(3)">
+            <div><span class="pill pill-rose">高二巅峰</span><h3 style="font-size:19px; font-weight:900; margin-top:8px;">NOI 与强基</h3></div>
+            <p style="color:#fda4af; font-size:13.5px; font-weight:700;">全国决赛 / 清北顶尖高校</p>
+          </button>
+          <button class="roadmap-step" id="rm-4" onclick="selectRoadmap(4)">
+            <div><span class="pill pill-emerald">大学科研</span><h3 style="font-size:19px; font-weight:900; margin-top:8px;">AI 科技报国</h3></div>
+            <p style="color:#6ee7b7; font-size:13.5px; font-weight:700;">ACM-ICPC / 大模型 / 芯片</p>
+          </button>
+        </div>
+
+        <div class="grid-2" style="background:rgba(6,13,31,0.85); border:1px solid var(--border-glow); border-radius:18px; padding:22px;">
+          <div>
+            <div style="color:var(--cyan); font-weight:800; font-size:14px; margin-bottom:6px;">🎯 本阶段核心目标</div>
+            <p id="rm-goal" style="font-size:18px; font-weight:700;"></p>
+          </div>
+          <div style="background:#0f1d3a; border-radius:14px; padding:16px; border:1px solid var(--border-subtle);">
+            <div style="color:var(--amber); font-weight:800; font-size:14px; margin-bottom:6px;">🚀 学习建议与成长规划</div>
+            <p id="rm-tip" style="font-size:15px; color:var(--text-sub);"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         模块 ③：课堂游乐场（与最新 Word 纸质单 100% 同步）
+    ==================================================================== -->
+    <section id="section-playground" class="module-section hidden section-stack">
+      <div style="background:linear-gradient(90deg, rgba(245,158,11,0.18), rgba(6,182,212,0.18), rgba(99,102,241,0.18)); border:1px solid var(--border-glow); border-radius:16px; padding:14px 20px; text-align:center; font-size:17px; font-weight:800;">
+        📌 课堂节奏：<span style="color:var(--amber);">先在纸质单正面思考记录</span> ➔ <span style="color:var(--cyan);">请同学上台触控大屏挑战</span> ➔ <span style="color:var(--emerald);">揭秘背后算法原理</span>
+      </div>
+
+      <div class="subtabs">
+        <button class="btn subtab-btn active" id="game-btn-0" onclick="switchGame(0)">🎯 活动1：极速猜数字 (1~100)</button>
+        <button class="btn subtab-btn" id="game-btn-1" onclick="switchGame(1)">💎 活动2：21颗宝石博弈</button>
+        <button class="btn subtab-btn" id="game-btn-2" onclick="switchGame(2)">♟️ 活动3：8×8 残缺棋盘大挑战</button>
+      </div>
+
+      <!-- 活动1：极速猜数字 -->
+      <div id="game-panel-0" class="game-panel card section-stack">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; border-bottom:1px solid var(--border-subtle); padding-bottom:14px;">
+          <div>
+            <h2 style="font-size:28px; font-weight:900;">🎯 活动 1：极速猜数字（1 ~ 100）</h2>
+            <p style="color:var(--text-sub);">电脑在 1~100 中藏了一个整数，每次猜完只提示“大了”或“小了”，最多几次必中？</p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-dark" style="color:var(--cyan); border-color:rgba(34,211,238,0.4);" onclick="document.getElementById('guess-strategy-box').classList.toggle('hidden')">🔑 揭秘二分策略（最多7次必中）</button>
+            <button class="btn btn-amber" onclick="initGuessGame()">🔄 重新开局</button>
+          </div>
+        </div>
+
+        <div id="guess-strategy-box" class="hidden" style="background:rgba(6,182,212,0.12); border:1px solid rgba(34,211,238,0.45); border-radius:14px; padding:16px; font-size:16px;">
+          <strong style="color:var(--cyan);">二分查找必胜策略：</strong>每次都猜当前候选区间的<strong>正中间</strong>！每次都能排除一半的数：100 → 50 → 25 → 12 → 6 → 3 → 1，因为 2⁷ = 128 &gt; 100，所以最多只需 <strong style="color:var(--amber);">7 次</strong>百分百猜中！
+        </div>
+
+        <div style="background:rgba(24,38,68,0.75); border-radius:16px; padding:18px;">
+          <div style="display:flex; justify-content:space-between; font-weight:800; margin-bottom:10px;">
+            <span style="color:var(--text-muted);">1</span>
+            <span style="color:var(--cyan); font-size:18px;">当前候选区间：<strong id="guess-range-text" style="color:#fff; font-size:22px;">[ 1 , 100 ]</strong></span>
+            <span style="color:var(--text-muted);">100</span>
+          </div>
+          <div class="range-bar-wrap"><div id="guess-bar" class="range-bar-active" style="left:0%; width:100%;">剩余 100 个</div></div>
+          <div style="margin-top:14px; display:flex; align-items:center; gap:14px;">
+            <span style="font-size:14px; color:var(--text-muted); font-weight:700;">滑动选数：</span>
+            <input type="range" id="guess-slider" min="1" max="100" value="50" style="flex:1; accent-color:#22d3ee;" oninput="document.getElementById('guess-input').value=this.value" />
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center;">
+          <input type="number" id="guess-input" class="input-dark" style="flex:1; min-width:160px; font-size:22px; font-weight:900; padding:14px 18px;" value="50" onkeydown="if(event.key==='Enter') submitGuess()" />
+          <button class="btn btn-primary" style="padding:15px 28px; font-size:19px;" onclick="submitGuess()">猜这个！</button>
+          <button class="btn btn-fullscreen" style="padding:15px 22px; font-size:17px;" onclick="guessMiddle()">⚡ 猜中间 (<span id="guess-mid">50</span>)</button>
+          <div style="background:#172542; border:1px solid var(--border-subtle); border-radius:14px; padding:10px 22px; text-align:center;">
+            <div style="font-size:12px; color:var(--text-muted); font-weight:700;">已猜次数</div>
+            <div id="guess-steps" style="font-size:30px; font-weight:900; color:var(--amber); line-height:1.1;">0</div>
+          </div>
+        </div>
+
+        <div id="guess-feedback" style="background:#050b18; border:1px solid var(--border-subtle); border-radius:14px; padding:16px; text-align:center; font-size:20px; font-weight:800;">
+          请滑动选数或点击“猜中间”开始挑战！
+        </div>
+
+        <div id="guess-win-box" class="hidden" style="background:rgba(16,185,129,0.16); border:2px solid var(--emerald); border-radius:16px; padding:18px; text-align:center;">
+          <div id="guess-win-title" style="font-size:24px; font-weight:900; color:var(--emerald);"></div>
+          <p style="font-size:17px; margin-top:6px;">算法揭秘：<strong style="color:var(--cyan);">二分查找</strong> —— 每次排除一半，最多 <strong style="color:var(--amber);">7 次</strong>必胜！</p>
+        </div>
+      </div>
+
+      <!-- 活动2：21颗宝石博弈 -->
+      <div id="game-panel-1" class="game-panel hidden card section-stack">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; border-bottom:1px solid var(--border-subtle); padding-bottom:14px;">
+          <div>
+            <h2 style="font-size:28px; font-weight:900;">💎 活动 2：21 颗宝石博弈</h2>
+            <p style="color:var(--text-sub);">桌上有 21 颗宝石，两人轮流取 <strong>1~3 颗</strong>，拿到<strong style="color:var(--amber);">最后一颗</strong>者获胜！</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn btn-primary" id="gem-first-me" style="padding:9px 14px; font-size:14px;" onclick="initGemGame('me')">🙋 我先手</button>
+            <button class="btn btn-dark" id="gem-first-ai" style="padding:9px 14px; font-size:14px;" onclick="initGemGame('ai')">🤖 AI 先手</button>
+            <button class="btn btn-amber" style="padding:9px 14px; font-size:14px;" onclick="initGemGame(gemStarter)">🔄 重置</button>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; background:rgba(24,38,68,0.75); border-radius:14px; padding:14px 20px;">
+          <div style="font-size:18px; font-weight:800;">剩余宝石：<span id="gem-count" style="font-size:34px; color:var(--cyan); margin:0 6px;">21</span> 颗</div>
+          <div id="gem-status" style="font-size:20px; font-weight:900; color:var(--amber);">轮到你行动！</div>
+        </div>
+
+        <div id="gem-board" class="gem-board"></div>
+
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:16px;">
+          <button class="btn btn-primary" id="btn-take-1" style="padding:16px 32px; font-size:21px;" onclick="takeGems(1)">取 1 颗 💎</button>
+          <button class="btn btn-fullscreen" id="btn-take-2" style="padding:16px 32px; font-size:21px;" onclick="takeGems(2)">取 2 颗 💎💎</button>
+          <button class="btn btn-emerald" id="btn-take-3" style="padding:16px 32px; font-size:21px;" onclick="takeGems(3)">取 3 颗 💎💎💎</button>
+        </div>
+
+        <div style="text-align:center;">
+          <button class="btn btn-dark" style="border-color:rgba(251,191,36,0.5); color:var(--amber);" onclick="document.getElementById('gem-hint').classList.toggle('hidden')">🔑 揭秘必胜策略（抢占 4 的倍数）</button>
+          <div id="gem-hint" class="hidden" style="margin-top:14px; background:rgba(245,158,11,0.12); border:1px solid rgba(251,191,36,0.45); border-radius:14px; padding:16px; text-align:left; font-size:16px;">
+            <strong style="color:var(--amber);">巴什博弈必胜策略：先手必胜！抢占 4 的倍数（留给对手 20、16、12、8、4）！</strong><br />
+            因为 21 % 4 = 1，先手第一步取 <strong>1 颗</strong>，此后无论对手取 x 颗，你都取 <strong>4 - x</strong> 颗，稳稳拿走最后一颗！
+          </div>
+        </div>
+      </div>
+
+      <!-- 活动3：8×8 残缺棋盘大挑战 -->
+      <div id="game-panel-2" class="game-panel hidden card section-stack">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; border-bottom:1px solid var(--border-subtle); padding-bottom:14px;">
+          <div>
+            <h2 style="font-size:28px; font-weight:900;">♟️ 活动 3：8×8 残缺棋盘大挑战</h2>
+            <p style="color:var(--text-sub);">挖去左上角和右下角（剩 62 格），点击<strong>相邻两格</strong>铺放 1×2 多米诺骨牌，能铺满吗？</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn btn-amber" onclick="toggleChessColor()">🎨 一键黑白染色证明</button>
+            <button class="btn btn-dark" onclick="undoDomino()">↩ 撤销</button>
+            <button class="btn btn-dark" style="color:var(--rose);" onclick="resetChess()">🔄 重置</button>
+          </div>
+        </div>
+
+        <div class="grid-2" style="align-items:center;">
+          <div style="display:flex; justify-content:center;"><div id="chess-board" class="chess-grid"></div></div>
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div class="grid-2">
+              <div style="background:#172542; border-radius:14px; padding:16px; text-align:center;">
+                <div style="font-size:13px; color:var(--text-muted); font-weight:700;">已放骨牌</div>
+                <div style="font-size:32px; font-weight:900; color:var(--cyan);"><span id="dom-placed">0</span> / 31</div>
+              </div>
+              <div style="background:#172542; border-radius:14px; padding:16px; text-align:center;">
+                <div style="font-size:13px; color:var(--text-muted); font-weight:700;">剩余空格</div>
+                <div id="dom-empty" style="font-size:32px; font-weight:900; color:var(--amber);">62</div>
+              </div>
+            </div>
+            <div id="chess-reveal-box" style="background:rgba(13,24,48,0.9); border:2px dashed var(--border-subtle); border-radius:16px; padding:18px;">
+              <h3 style="color:var(--amber); font-size:18px; font-weight:900; margin-bottom:10px;">🔍 不变量证明：黑白染色法</h3>
+              <div class="grid-2" style="margin-bottom:10px;">
+                <div style="background:#f8fafc; color:#0f172a; border-radius:12px; padding:12px; text-align:center;">
+                  <div style="font-size:12px; font-weight:700;">⬜ 剩余白格</div>
+                  <div id="cnt-white" style="font-size:30px; font-weight:900;">30</div>
+                </div>
+                <div style="background:#020617; border:1px solid #334155; border-radius:12px; padding:12px; text-align:center;">
+                  <div style="font-size:12px; color:#cbd5e1;">⬛ 剩余黑格</div>
+                  <div id="cnt-black" style="font-size:30px; font-weight:900;">32</div>
+                </div>
+              </div>
+              <p style="font-size:15px; color:var(--text-sub);">每张 1×2 骨牌必盖住 <strong>1白 + 1黑</strong>。挖去的左上角与右下角同为白格，导致 <strong>30 白 ≠ 32 黑</strong>，绝不可能铺满！</p>
+            </div>
+            <div id="chess-msg" style="text-align:center; color:var(--cyan); font-weight:800;">点击任意空格，再点击相邻空格铺放骨牌！</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         模块 ④：思维大闯关（与最新 Word 纸质单 100% 同步）
+    ==================================================================== -->
+    <section id="section-challenges" class="module-section hidden section-stack">
+      <div class="card" style="padding:16px 20px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px;">
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="btn nav-btn active" id="ch-btn-0" onclick="selectChallenge(0)">第1关·9枚硬币</button>
+          <button class="btn nav-btn" id="ch-btn-1" onclick="selectChallenge(1)">第2关·黑夜过桥</button>
+          <button class="btn nav-btn" id="ch-btn-2" onclick="selectChallenge(2)">第3关·爬楼梯</button>
+          <button class="btn nav-btn" id="ch-btn-3" onclick="selectChallenge(3)">第4关·64人淘汰赛</button>
+          <button class="btn nav-btn" id="ch-btn-4" onclick="selectChallenge(4)">第5关·4×4寻宝</button>
+        </div>
+
+        <div class="timer-box" id="timer-box">
+          <span style="font-size:20px;">⏱️</span>
+          <span id="timer-display" class="timer-digits">03:00</span>
+          <button class="btn btn-dark" style="padding:6px 10px; font-size:13px; color:var(--cyan);" onclick="setTimer(180)">3分钟</button>
+          <button class="btn btn-dark" style="padding:6px 10px; font-size:13px; color:var(--indigo);" onclick="setTimer(300)">5分钟</button>
+          <button class="btn btn-dark" style="padding:6px 10px; font-size:13px; color:var(--amber); border-color:rgba(251,191,36,0.45);" onclick="setTimer(1200)">20分钟(独立完成)</button>
+          <button class="btn btn-emerald" id="timer-toggle" style="padding:6px 14px; font-size:13px;" onclick="toggleTimer()">开始</button>
+          <button class="btn btn-dark" style="padding:6px 10px; font-size:13px;" onclick="resetTimer()">重置</button>
+        </div>
+      </div>
+
+      <div class="card section-stack">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span id="ch-badge" class="pill pill-cyan">第 1 关</span>
+          <span style="font-size:14px; color:var(--text-muted); font-weight:700;">与最新 Word / 双面 A4 任务单 100% 同步</span>
+        </div>
+
+        <h2 id="ch-title" style="font-size:32px; font-weight:900;"></h2>
+        <div id="ch-story" style="background:rgba(24,38,68,0.78); border-left:5px solid var(--cyan); border-radius:0 16px 16px 0; padding:20px; font-size:20px; line-height:1.7;"></div>
+
+        <!-- 演示器 1：9枚硬币天平模拟器 -->
+        <div id="demo-0" class="ch-demo" style="background:#050b18; border:1px solid var(--border-subtle); border-radius:18px; padding:20px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+            <strong style="color:var(--amber); font-size:18px;">⚖️ 天平称重模拟器（已称重：<span id="scale-cnt">0</span> 次）</strong>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-primary" style="padding:8px 16px; font-size:14px;" onclick="weighCoins()">⚖️ 开始称重</button>
+              <button class="btn btn-dark" style="padding:8px 14px; font-size:14px;" onclick="clearPans()">清空托盘</button>
+              <button class="btn btn-amber" style="padding:8px 14px; font-size:14px;" onclick="initCoinDemo()">🔄 换一枚假币</button>
+            </div>
+          </div>
+          <p style="font-size:14px; color:var(--text-muted); margin-bottom:12px;">操作：点击硬币在 <strong>场外 → 左盘 → 右盘</strong> 之间切换，分组后点击“开始称重”！</p>
+          <div style="text-align:center; font-size:13px; color:var(--text-muted); margin-bottom:6px;">场外硬币</div>
+          <div id="coin-pool" style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:16px; min-height:56px;"></div>
+          <div class="grid-2">
+            <div><div style="text-align:center; font-weight:800; color:var(--cyan); margin-bottom:6px;">左托盘</div><div id="pan-left" class="pan-box"></div></div>
+            <div><div style="text-align:center; font-weight:800; color:var(--emerald); margin-bottom:6px;">右托盘</div><div id="pan-right" class="pan-box"></div></div>
+          </div>
+          <div id="scale-result" style="text-align:center; font-size:19px; font-weight:900; color:var(--cyan); margin-top:14px;">请把硬币放入左右托盘后点击称重！</div>
+        </div>
+
+        <!-- 演示器 2：黑夜过桥模拟器 -->
+        <div id="demo-1" class="ch-demo hidden" style="background:#050b18; border:1px solid var(--border-subtle); border-radius:18px; padding:20px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+            <strong style="color:var(--amber); font-size:18px;">🔦 黑夜过桥模拟器（累计用时：<span id="bridge-time" style="color:var(--cyan); font-size:24px;">0</span> 分钟）</strong>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-primary" style="padding:8px 16px; font-size:14px;" onclick="crossBridge()">🚶 选中者过桥 / 送电筒</button>
+              <button class="btn btn-dark" style="padding:8px 14px; font-size:14px;" onclick="initBridgeDemo()">🔄 重置</button>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div style="background:#0d1830; border:1px solid var(--border-subtle); border-radius:14px; padding:16px;">
+              <div style="font-weight:800; margin-bottom:10px;">🌉 起点岸 <span id="torch-left">🔦(手电筒在此)</span></div>
+              <div id="bank-left" style="display:flex; flex-wrap:wrap; gap:10px; min-height:54px;"></div>
+            </div>
+            <div style="background:#0d1830; border:1px solid var(--border-subtle); border-radius:14px; padding:16px;">
+              <div style="font-weight:800; margin-bottom:10px;">🏁 对岸 <span id="torch-right" class="hidden">🔦(手电筒在此)</span></div>
+              <div id="bank-right" style="display:flex; flex-wrap:wrap; gap:10px; min-height:54px;"></div>
+            </div>
+          </div>
+          <div id="bridge-log" style="margin-top:12px; font-size:15px; color:var(--text-sub); text-align:center;">勾选有手电筒一岸的 1~2 人，再点击“选中者过桥”！</div>
+        </div>
+
+        <!-- 演示器 3：爬楼梯递推可视化 -->
+        <div id="demo-2" class="ch-demo hidden" style="background:#050b18; border:1px solid var(--border-subtle); border-radius:18px; padding:20px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+            <strong style="color:var(--amber); font-size:18px;">🪜 台阶递推可视化动画：f(n) = f(n-1) + f(n-2)</strong>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-primary" style="padding:8px 16px; font-size:14px;" onclick="stepStair()">▶ 点亮下一级</button>
+              <button class="btn btn-amber" style="padding:8px 14px; font-size:14px;" onclick="showAllStairs()">⚡ 一键全部点亮</button>
+              <button class="btn btn-dark" style="padding:8px 14px; font-size:14px;" onclick="resetStairs()">🔄 重置</button>
+            </div>
+          </div>
+          <div id="stair-bar" class="stair-bar"></div>
+          <div id="stair-msg" style="text-align:center; font-size:17px; font-weight:800; color:var(--cyan); margin-top:12px;">点击“点亮下一级”，观察斐波那契数列如何推导出 34 种走法！</div>
+        </div>
+
+        <!-- 演示器 4：64人淘汰赛双视角切换 -->
+        <div id="demo-3" class="ch-demo hidden" style="background:#050b18; border:1px solid var(--border-subtle); border-radius:18px; padding:20px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-bottom:16px;">
+            <button class="btn btn-primary" onclick="switchKoView(0)">📊 视角一：赛程逐轮计数</button>
+            <button class="btn btn-amber" onclick="switchKoView(1)">💡 视角二：每场淘汰 1 人（逆向思维）</button>
+          </div>
+          <div id="ko-view-0" style="text-align:center; font-size:19px; line-height:2;">
+            第1轮：64→32（<strong>32场</strong>） + 第2轮：32→16（<strong>16场</strong>） + 第3轮：<strong>8场</strong> + 第4轮：<strong>4场</strong> + 半决赛：<strong>2场</strong> + 决赛：<strong>1场</strong><br />
+            <span style="color:var(--cyan); font-weight:900; font-size:22px;">总计 = 32 + 16 + 8 + 4 + 2 + 1 = 63 场</span>
+          </div>
+          <div id="ko-view-1" class="hidden" style="text-align:center; font-size:19px; line-height:2;">
+            🏆 64 人中决出 <strong>1 位冠军</strong>，必须淘汰 <strong>63 名选手</strong>。<br />
+            每打 <strong>1 场比赛</strong>恰好淘汰 <strong>1 人</strong> ➔ 无论怎么排赛程，必然需要 <strong style="color:var(--amber); font-size:24px;">63 场</strong>！<br />
+            推广到 N 人（如 1000 人）：只需 <strong style="color:var(--emerald); font-size:24px;">N - 1 场</strong>（树结构：N 个节点必有 N - 1 条边）！
+          </div>
+        </div>
+
+        <!-- 演示器 5：4×4 网格寻宝 -->
+        <div id="demo-4" class="ch-demo hidden" style="background:#050b18; border:1px solid var(--border-subtle); border-radius:18px; padding:20px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+            <strong style="color:var(--amber); font-size:18px;">🗺️ 4×4 网格寻宝（当前路径总金币：<span id="dp-user-sum" style="color:var(--cyan); font-size:24px;">3</span>）</strong>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-amber" style="padding:8px 16px; font-size:14px;" onclick="playDpAnimation()">✨ 一键 DP 逐格填表动画</button>
+              <button class="btn btn-dark" style="padding:8px 14px; font-size:14px;" onclick="initDpDemo()">🔄 重置路径</button>
+            </div>
+          </div>
+          <div id="dp-grid-screen" class="dp-grid-screen"></div>
+          <div id="dp-msg" style="text-align:center; font-size:16px; font-weight:800; color:var(--cyan); margin-top:12px;">点击当前格的【右方】或【下方】相邻格走路径，或点击“一键 DP 逐格填表动画”！</div>
+        </div>
+
+        <!-- 可折叠：老师点评 -->
+        <div>
+          <button class="btn" style="width:100%; justify-content:space-between; padding:18px 24px; font-size:20px; background:linear-gradient(90deg, rgba(245,158,11,0.18), rgba(234,88,12,0.18)); border:2px solid rgba(251,191,36,0.45); color:var(--amber);" onclick="toggleTeacherReview()">
+            <span>👨‍🏫 老师点评：一题多解 &amp; 算法揭秘（点击展开）</span>
+            <span id="review-arrow">▼</span>
+          </button>
+
+          <div id="review-panel" class="hidden" style="margin-top:16px; background:rgba(13,24,48,0.95); border:1px solid rgba(251,191,36,0.4); border-radius:18px; padding:24px; display:flex; flex-direction:column; gap:16px;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px;">
+              <span class="pill pill-emerald" style="font-size:15px;">参考答案</span>
+              <span id="ch-answer" style="font-size:23px; font-weight:900; color:var(--emerald);"></span>
+            </div>
+            <div id="ch-solutions" class="grid-2"></div>
+            <div style="background:rgba(79,70,229,0.22); border:1px solid rgba(129,140,248,0.45); border-radius:14px; padding:16px 20px; display:flex; align-items:center; gap:14px;">
+              <span style="font-size:30px;">🚀</span>
+              <div>
+                <div style="font-size:12px; color:#c7d2fe; font-weight:800;">直通信息学竞赛 (OI) 核心算法</div>
+                <div id="ch-oi" style="font-size:19px; font-weight:900;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         模块 ⑤：双面 A4 任务单（与最新 Word 文档完全同步）
+    ==================================================================== -->
+    <section id="section-print" class="module-section hidden section-stack">
+      <div class="print-toolbar no-print">
+        <div>
+          <h2 style="font-size:24px; font-weight:900;">🖨️ 双面 A4 任务单（与最新 Word 文档 100% 同步）</h2>
+          <p style="color:var(--amber); font-size:14px; font-weight:700; margin-top:6px;">
+            💡 打印提示：纸张 A4 · 双面打印（长边翻转）· 缩放 100% · 勾选“背景图形” · 严格 2 页满版打印
+          </p>
+        </div>
+        <button class="btn btn-primary" style="padding:15px 26px; font-size:18px;" onclick="window.print()">🖨️ 打印双面 A4 任务单</button>
+      </div>
+
+      <div class="a4-preview-stack">
+        <!-- ==================== A4 正面（第 1 页） ==================== -->
+        <div class="a4-page-badge no-print">📄 第 1 页 · A4 正面</div>
+        <div class="a4-sheet page-front">
+          <div>
+            <div class="sheet-header">
+              <div class="sheet-title">重庆八中 · 信息学启蒙（第二课）思维探索任务单</div>
+              <div class="sheet-sub">从趣味游戏到算法思维 · 欢迎一题多解，记录你的每一个灵感火花</div>
+              <div class="sheet-meta">
+                <span>校区：_______________</span>
+                <span>班级：_______________</span>
+                <span>姓名：_______________</span>
+              </div>
+            </div>
+
+            <div class="sheet-sec-title">一、课堂游乐场（先独立思考并记录，再上台挑战大屏）</div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:3mm; margin-bottom:2.6mm;">
+              <div class="sheet-box" style="margin-bottom:0;">
+                <p><strong>活动 1：极速猜数字（1 ~ 100）</strong></p>
+                <p style="font-size:9.4pt;">电脑藏了一个整数，每次只提示“大了”或“小了”。</p>
+                <p style="margin-top:1mm;">● 最多猜 ____ 次就能百分百猜中。</p>
+                <p>● 我的必胜策略：</p>
+                <div class="write-line"></div>
+                <div class="write-line"></div>
+              </div>
+              <div class="sheet-box" style="margin-bottom:0;">
+                <p><strong>活动 2：21 颗宝石博弈</strong></p>
+                <p style="font-size:9.4pt;">两人轮流取 1~3 颗，拿到最后一颗者胜。</p>
+                <p style="margin-top:1mm;">● 想稳赢应选：□ 先手　□ 后手</p>
+                <p>● 我的制胜秘诀：</p>
+                <div class="write-line"></div>
+                <div class="write-line"></div>
+              </div>
+            </div>
+
+            <div class="sheet-box" style="display:flex; gap:5mm; align-items:center;">
+              <div style="flex:1;">
+                <p><strong>活动 3：8×8 残缺棋盘大挑战</strong></p>
+                <p style="font-size:9.5pt;">8×8 棋盘挖去左上角和右下角（剩 62 格），能否用 31 张 1×2 多米诺骨牌不重叠地刚好铺满？</p>
+                <p style="margin-top:1mm;">● 我的判断：□ 能铺满　　□ 不能铺满</p>
+                <p>● 我的理由（可在右图尝试画图或标记）：</p>
+                <div class="write-line"></div>
+                <div class="write-line"></div>
+                <div class="write-line"></div>
+              </div>
+              <div id="print-chess-8x8" class="print-chess-8x8"></div>
+            </div>
+
+            <div class="sheet-sec-title" style="margin-top:3mm;">二、思维大闯关（一题多解，自由发挥）</div>
+
+            <div class="sheet-box">
+              <p><strong>第 1 关：9 枚硬币找假币</strong>　有 9 枚外观一模一样的金币，其中 1 枚是假币（比真币轻）。现在只有一架没有砝码的天平，最少称几次就能百分百保证找出这枚假币？请写出你的称量方案。</p>
+              <div class="free-answer-box" style="height:31mm;">【自由作答区】最少 ____ 次。我的称量方案（可自由书写一种或多种解法）：</div>
+            </div>
+
+            <div class="sheet-box" style="margin-bottom:0;">
+              <p><strong>第 2 关：黑夜过桥</strong>　4 个人夜晚过独木桥，只有 1 支手电筒，每次最多走 2 人且速度以较慢者为准。4 人单独过桥分别需 <strong>1、2、5、10 分钟</strong>，全部过桥最少需要多少分钟？请写出详细步骤。</p>
+              <div class="free-answer-box" style="height:31mm;">【自由作答区】最少 ____ 分钟。我的过桥步骤（可自由书写一种或多种解法）：</div>
+            </div>
+          </div>
+          <div style="text-align:right; font-size:8.6pt; color:#64748b;">第 1 页（共 2 页）· 请翻面完成第 3 ~ 5 关 ➔</div>
+        </div>
+
+        <!-- ==================== A4 反面（第 2 页） ==================== -->
+        <div class="a4-page-badge no-print">📄 第 2 页 · A4 反面</div>
+        <div class="a4-sheet page-back">
+          <div>
+            <div class="sheet-back-header">
+              <span>重庆八中 · 信息学启蒙（第二课）思维探索任务单（反面）</span>
+              <span>姓名：____________</span>
+            </div>
+
+            <div class="sheet-sec-title">二、思维大闯关（续：进阶挑战 · 课末 20 分钟完成全部题目并上交）</div>
+
+            <div class="sheet-box" style="margin-bottom:4mm;">
+              <p><strong>第 3 关：爬楼梯的奥秘</strong>　一段台阶共有 <strong>8 级</strong>，小明每次可以跨 <strong>1 级</strong>或者 <strong>2 级</strong>台阶。请问他从地面走到第 8 级台阶，一共有多少种不同的走法？（提示：试着从 1 级、2 级、3 级开始找规律，或用其他方法计算！）</p>
+              <div class="free-answer-box" style="height:44mm;">【自由作答区】共有 ____ 种走法。我的思考与推导过程：</div>
+            </div>
+
+            <div class="sheet-box" style="margin-bottom:4mm;">
+              <p><strong>第 4 关：64 人淘汰赛</strong>　学校举办乒乓球单打淘汰赛，共有 <strong>64 名</strong>同学报名，每场输者淘汰、胜者晋级，直到决出唯一冠军。请问一共需要进行多少场比赛？如果报名人数变成 <strong>N 人</strong>（如 1000 人），需要多少场？</p>
+              <div class="free-answer-box" style="height:44mm;">【自由作答区】64 人需 ____ 场，N 人需 ______ 场。我的思考过程：</div>
+            </div>
+
+            <div class="sheet-box" style="margin-bottom:3mm;">
+              <p><strong>第 5 关：4×4 网格寻宝</strong>　机器人从左上角「起点」出发，每次只能<strong>向右</strong>或<strong>向下</strong>走一格，走到右下角「终点」。格子里的数字代表金币数，请问最多能捡到多少枚金币？请在左图画路径或标数，右侧写思路。</p>
+              <div style="display:flex; gap:5mm; align-items:center; margin-top:2.5mm;">
+                <table class="print-dp-table">
+                  <tr><td class="cell-tag" data-tag="起" style="background:#f1f5f9;">3</td><td>2</td><td>1</td><td>4</td></tr>
+                  <tr><td>1</td><td>4</td><td>3</td><td>2</td></tr>
+                  <tr><td>2</td><td>5</td><td>1</td><td>1</td></tr>
+                  <tr><td>1</td><td>2</td><td>5</td><td class="cell-tag" data-tag="终" style="background:#f1f5f9;">4</td></tr>
+                </table>
+                <div class="free-answer-box" style="flex:1; height:52mm; margin-top:0;">
+                  【自由作答区】最多能捡到 ____ 枚金币。我的寻找方法与思考过程：
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sheet-footer">
+            <div>
+              <div style="font-weight:900; font-size:10pt; margin-bottom:1mm;">三、今日收获 &amp; 教师寄语</div>
+              <div style="font-size:9pt; color:#334155;">最让我眼前一亮的思路、或对信息学竞赛的新想法：</div>
+              <div class="write-line"></div>
+              <div class="write-line"></div>
+            </div>
+            <div style="border:1px solid #475569; border-radius:6px; padding:2.6mm 3.4mm; background:#f8fafc;">
+              <div style="font-weight:900; font-size:9.8pt; margin-bottom:1.5mm;">🌟 教师评价与寄语</div>
+              <div style="font-size:9.4pt; font-weight:700; line-height:1.75;">
+                ☐ 思维敏捷　　☐ 一题多解<br />
+                ☐ 逻辑严谨　　☐ 创意十足
+              </div>
+              <div style="font-size:8.6pt; color:#475569; margin-top:1mm;">评语：_______________________</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 教师自定义补充/编辑星光墙弹窗 -->
+  <div id="star-modal" class="modal-backdrop hidden no-print">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-subtle); padding-bottom:12px; margin-bottom:16px;">
+        <h3 style="font-size:20px; font-weight:900;">✏️ 教师自定义补充 / 编辑重庆八中星光墙</h3>
+        <button class="btn btn-dark" style="padding:4px 12px;" onclick="closeStarModal()">✕</button>
+      </div>
+      <div id="star-edit-list" style="display:flex; flex-direction:column; gap:14px;"></div>
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-top:18px; padding-top:14px; border-top:1px solid var(--border-subtle);">
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-dark" onclick="addNewStarField()">➕ 新增一位学长</button>
+          <button class="btn btn-dark" style="color:var(--rose);" onclick="resetStarsDefault()">恢复默认</button>
+        </div>
+        <button class="btn btn-primary" onclick="saveStarsFromModal()">💾 保存到本地</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. 顶部导航与全屏授课
+    ========================================================================= */
+    function switchTab(tab) {
+      document.querySelectorAll('.module-section').forEach(el => el.classList.add('hidden'));
+      document.getElementById('section-' + tab).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('nav-' + tab).classList.add('active');
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+        document.getElementById('fullscreen-label').textContent = '退出全屏';
+      } else {
+        document.exitFullscreen().catch(() => {});
+        document.getElementById('fullscreen-label').textContent = '全屏授课';
+      }
+    }
+
+    /* =========================================================================
+       2. 模块 ①：代码报国与 AI 未来
+    ========================================================================= */
+    function switchAiSubtab(idx) {
+      document.querySelectorAll('.ai-panel').forEach((p, i) => p.classList.toggle('hidden', i !== idx));
+      for (let i = 0; i < 4; i++) document.getElementById('ai-btn-' + i).classList.toggle('active', i === idx);
+    }
+
+    function toggleLeaderCard(card) {
+      card.classList.toggle('expanded');
+      card.querySelector('.leader-detail').classList.toggle('hidden');
+    }
+
+    const videoCatalog = [
+      {
+            "badge": "信奥起点 · 01",
+            "pill": "pill-emerald",
+            "cat": "oi",
+            "person": "周康阳（IOI 满分冠军）",
+            "dur": "6分11秒",
+            "durSec": 371,
+            "must": true,
+            "bvid": "BV1oKtUzDELr",
+            "bili": "https://www.bilibili.com/video/BV1oKtUzDELr",
+            "title": "《IOI 满分冠军周康阳：我的信息学竞赛经历分享》",
+            "up": "信友队编程教育（赛场实录）",
+            "pic": "https://i2.hdslb.com/bfs/archive/a77c7141e5612142ef6f4cf2c549e7a1f86d3cb5.jpg",
+            "desc": "世界第一也有和我们一样的起点！IOI 满分金牌得主周康阳在青少年计算机教育研讨会上的真实分享：他怎样走上信息学竞赛之路、训练中遇到过什么困难、又是怎么一步步坚持下来的。6 分钟讲完，初一同学听起来零压力。",
+            "tip": "💡 课堂思考：世界冠军并不是一开始就会写难题，他的经历里哪一点最值得现在的你学习？"
+      },
+      {
+            "badge": "从信奥到 AI · 02",
+            "pill": "pill-rose",
+            "cat": "oi",
+            "person": "吴翼（NOI 金牌 / OpenAI 前研究员）",
+            "dur": "29分24秒",
+            "durSec": 1764,
+            "must": false,
+            "bvid": "BV1RxWnzbE7g",
+            "bili": "https://www.bilibili.com/video/BV1RxWnzbE7g",
+            "title": "《一席演讲 · 吴翼：AI 的目标是明确的，人类的真实目标却总是含糊的》",
+            "up": "AI2060（一席官方演讲）",
+            "pic": "https://i0.hdslb.com/bfs/archive/1400e26d737034097bddc87eecc27107b2031d6b.jpg",
+            "desc": "最懂 AI 的人，告诉我们为什么还要有人类的判断：吴翼高中获 NOI 金牌、入选 IOI 国家队，保送清华姚班，后来赴伯克利读博、加入 OpenAI 研究强化学习。听他讲一个信奥少年如何走进 AI 核心圈，以及“算法之外，人为什么重要”。（建议课堂节选前 8–10 分钟，或布置课后完整观看）",
+            "tip": "💡 课堂思考：AI 能按目标快速解题，但“确定什么目标值得追求、什么是对的”为什么仍然要靠人？"
+      },
+      {
+            "badge": "家国荣光 · 03",
+            "pill": "pill-amber",
+            "cat": "oi",
+            "person": "许淇文 & 中国国家队（IOI 2026）",
+            "dur": "1分44秒",
+            "durSec": 104,
+            "must": true,
+            "bvid": "BV1Lfs86rEPV",
+            "bili": "https://www.bilibili.com/video/BV1Lfs86rEPV",
+            "title": "《IOI 2026 最后9分钟绝杀！许淇文从第7名逆袭世界第一，中国队3金1银》",
+            "up": "yangqy1919（真实榜单复盘）",
+            "pic": "https://i2.hdslb.com/bfs/archive/dc0413f877d71d8d45e397e167af2de8980ec93b.jpg",
+            "desc": "全场只有 1 分 44 秒，却比电影还燃！按 IOI 2026 真实比赛提交记录复盘：中国队拿下 3 金 1 银，许淇文在最后 9 分钟顶住压力再交一发，以 498.27 分冲上世界第一！更让我们自豪的是：据重庆第1眼新闻报道，本届中国队的金牌刘家炜（重庆巴蜀中学）与银牌何宇翔同样来自重庆——家乡少年也能站上世界之巅！",
+            "tip": "💡 课堂思考：落后 66 分、最后只剩几分钟时，支撑他冷静再交一发的底气从哪里来？"
+      },
+      {
+            "badge": "破疑励志 · 04",
+            "pill": "pill-cyan",
+            "cat": "oi",
+            "person": "叶开（NOI 金牌）",
+            "dur": "7分56秒",
+            "durSec": 476,
+            "must": false,
+            "bvid": "BV1jw4m1S7t6",
+            "bili": "https://www.bilibili.com/video/BV1jw4m1S7t6",
+            "title": "《NOI金牌叶开：信奥起步晚？如何逆袭成功？》",
+            "up": "信友队编程教育",
+            "pic": "https://i1.hdslb.com/bfs/archive/dc9fa8e3d6b47ab68cf4c36225a1a94984f112f9.jpg",
+            "desc": "专门回答初一同学最大的顾虑：“别人小学就开始学 C++ 了，我现在初一才起步，还来得及吗？”NOI 金牌得主叶开用自己的亲身经历告诉你：信奥拼的从来不只是谁起步早，而是谁能把问题想透、把错题吃透、在挫败后一次次坚持复盘。",
+            "tip": "💡 课堂思考：“起步晚”真的是劣势吗？和起步早的同学比，初一才开始的你有什么优势？"
+      },
+      {
+            "badge": "破除迷思 · 05",
+            "pill": "pill-emerald",
+            "cat": "code",
+            "person": "吴恩达（DeepLearning.AI 创始人）",
+            "dur": "2分36秒",
+            "durSec": 156,
+            "must": true,
+            "bvid": "BV12y3kzkEU3",
+            "bili": "https://www.bilibili.com/video/BV12y3kzkEU3",
+            "title": "《吴恩达：“AI时代不要学编程”是误人子弟》",
+            "up": "科技脉动（人物原声访谈片段）",
+            "pic": "https://i0.hdslb.com/bfs/archive/74a0ea8550971178d1a0a98aefc4e9527913bbf3.jpg",
+            "desc": "“AI 都会写代码了，学编程还有什么用？”——这句话你听过吗？谷歌大脑创始人、前百度首席科学家、全球 AI 教育领军人物吴恩达直接反驳：说“AI 时代不要学编程”是误人子弟！代码是人类精确告诉计算机“要做什么”的语言，AI 让编程更容易，而不是让编程没意义。",
+            "tip": "💡 课堂思考：当 AI 能帮我们写出代码时，一个懂编程的人是不是反而更能驾驭 AI？"
+      },
+      {
+            "badge": "深度解答 · 06",
+            "pill": "pill-cyan",
+            "cat": "code",
+            "person": "编程与思维（HexUp）",
+            "dur": "5分07秒",
+            "durSec": 307,
+            "must": false,
+            "bvid": "BV1EcdZBPEWL",
+            "bili": "https://www.bilibili.com/video/BV1EcdZBPEWL",
+            "title": "《AI编程时代，还需要学习编程吗》",
+            "up": "HexUp",
+            "pic": "https://i0.hdslb.com/bfs/archive/d711c67ffa2ab02ff3d56ad6631f3189a8b4604d.jpg",
+            "desc": "正面回答“编程是不是快没必要学了”：作者认为编程这件事并没有过时，而是在升级——未来真正重要的不再只是敲出几行代码，而是能不能理解需求、把复杂系统拆解清楚、判断结果对不对、组织 AI 把东西真正做出来。这恰恰是信息学竞赛每天训练的核心能力！",
+            "tip": "💡 课堂思考：AI 给出的代码偶尔会出错，不懂算法和编程的人能不能发现？"
+      },
+      {
+            "badge": "家国栋梁 · 07",
+            "pill": "pill-amber",
+            "cat": "code",
+            "person": "姚期智（图灵奖唯一华人得主）",
+            "dur": "3分55秒",
+            "durSec": 235,
+            "must": true,
+            "bvid": "BV1Qx411U7P9",
+            "bili": "https://www.bilibili.com/video/BV1Qx411U7P9",
+            "title": "《【家国栋梁】姚期智：创建世界一流计算机学科》（央视专题片）",
+            "up": "央视《家国栋梁》系列（央视网原片）",
+            "pic": "https://i1.hdslb.com/bfs/archive/d53637c4637d1e107b4bd94cf29ac64f0c66dfe0.jpg",
+            "desc": "姚期智院士是迄今唯一获得计算机界最高荣誉“图灵奖”的华人科学家。他毅然放弃美国名校终身教职回国，在清华创办“姚班”，为中国创建世界一流计算机学科——前面提到的吴翼、以及人物卡里的陈丹琦、唐文斌，都是姚班走出的学子！学好编程与算法，也能成为国家科技自强的底气。",
+            "tip": "💡 课堂思考：姚期智爷爷放弃了国外优厚条件回国教书，他图的是什么？"
+      },
+      {
+            "badge": "AI 教父 · 08",
+            "pill": "pill-indigo",
+            "cat": "hinton",
+            "person": "杰弗里·辛顿（图灵奖 + 诺贝尔奖双料得主）",
+            "dur": "15分01秒",
+            "durSec": 901,
+            "must": false,
+            "bvid": "BV1xnDCBxEDb",
+            "bili": "https://www.bilibili.com/video/BV1xnDCBxEDb",
+            "title": "《从异端到诺奖，辛顿与神经网络的80年》【硅基诗篇】",
+            "up": "硅基诗篇（中文旁白人物纪录片）",
+            "pic": "https://i0.hdslb.com/bfs/archive/dc13c3916f21b5e9adcc57380ae7ff84d71690aa.jpg",
+            "desc": "今天 AI 背后的神经网络，曾是被人人嘲笑的“死胡同”。辛顿在长达数十年的寒冬里坐冷板凳、被视为“异端”，却始终没有放弃自己相信的方向——最终引爆深度学习革命，2018 年获图灵奖，2024 年又获诺贝尔物理学奖。这是一部关于“长期主义”最好的励志片。",
+            "tip": "💡 课堂思考：当身边的人都不理解、甚至嘲笑你的热爱时，你会怎么选择？"
+      },
+      {
+            "badge": "亲口讲述 · 09",
+            "pill": "pill-indigo",
+            "cat": "hinton",
+            "person": "杰弗里·辛顿（彭博社跟拍纪实）",
+            "dur": "8分45秒",
+            "durSec": 525,
+            "must": true,
+            "bvid": "BV1YW411S76a",
+            "bili": "https://www.bilibili.com/video/BV1YW411S76a",
+            "title": "《生命中的一天：和神经网络之父待一天》（中英字幕）",
+            "up": "智能观（Bloomberg 纪实专访双语字幕）",
+            "pic": "https://i2.hdslb.com/bfs/archive/fc4171d2b85efb0094f34fbe94380a11920726c1.jpg",
+            "desc": "近 40 年里，几乎所有人都觉得辛顿想让计算机像人一样学习是“疯狂而注定失败”的事。彭博记者问：“当大家都放弃的时候，是什么让你坚持？”辛顿说：“我觉得其他人都错了。”问他有没有怀疑过自己，他说：“很多时候，我只是想让它行得通。”8 分 45 秒课堂可完整放映。",
+            "tip": "💡 课堂思考：辛顿说“我觉得其他人都错了”，这种底气来自盲目的固执，还是来自对算法与事实的深刻理解？"
+      }
+];
+
+    let currentVideoFilter = 'all';
+    let playingBiliIdx = -1;
+
+    function filterTheaterVideos(cat) {
+      currentVideoFilter = cat;
+      playingBiliIdx = -1;
+      document.querySelectorAll('#ai-panel-2 .subtab-btn').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-vcat') === cat);
+      });
+      renderVideoTheater();
+    }
+
+    function toggleBiliPlay(idx) {
+      playingBiliIdx = (playingBiliIdx === idx) ? -1 : idx;
+      renderVideoTheater();
+      if (playingBiliIdx === idx) {
+        var el = document.getElementById('video-box-' + idx);
+        if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    }
+
+    function renderTheaterCover(v, i) {
+      if (playingBiliIdx === i) {
+        return '<div class="video-slot" id="video-box-' + i + '" style="padding:0; border:1px solid rgba(34,211,238,0.5); border-radius:12px;">' +
+          '<iframe src="https://player.bilibili.com/player.html?bvid=' + v.bvid + '&page=1&autoplay=1&high_quality=1&danmaku=0" allowfullscreen allow="autoplay; fullscreen" referrerpolicy="no-referrer" style="width:100%;height:100%;border:0;background:#000;"></iframe>' +
+          '</div>';
+      }
+      return '<div class="video-slot" id="video-box-' + i + '" onclick="toggleBiliPlay(' + i + ')" style="position:relative; padding:0; cursor:pointer; border:1px solid rgba(34,211,238,0.25); border-radius:12px;">' +
+        '<img class="video-cover-img" src="' + v.pic + '" alt="' + v.title + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'" />' +
+        '<div class="video-cover-mask">' +
+          '<div style="display:flex; flex-direction:column; align-items:center; gap:10px;">' +
+            '<div class="video-cover-play">▶</div>' +
+            '<span style="font-size:12.5px; font-weight:800; color:#a5f3fc; background:rgba(4,9,20,0.72); padding:3px 10px; border-radius:999px;">点击页内直接播放</span>' +
+          '</div>' +
+        '</div>' +
+        '<span class="video-cover-dur">⏱ ' + v.dur + '</span>' +
+        '</div>';
+    }
+
+    function renderVideoTheater() {
+      const grid = document.getElementById('video-theater-grid');
+      if (!grid) return;
+      grid.innerHTML = videoCatalog.map((v, i) => ({ v: v, i: i }))
+        .filter(item => currentVideoFilter === 'all' || item.v.cat === currentVideoFilter)
+        .map(({ v, i }) => `
+          <div class="video-card" style="border-color:${playingBiliIdx === i ? 'rgba(34,211,238,0.65)' : 'var(--border-subtle)'};">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+              <span class="pill ${v.pill}">${v.badge}</span>
+              <span style="font-size:12.5px; font-weight:700; color:var(--text-muted);">人物：${v.person}</span>
+            </div>
+            ${renderTheaterCover(v, i)}
+            <div>
+              <h3 style="font-size:19px; font-weight:900; line-height:1.4;">
+                <a href="${v.bili}" target="_blank" rel="noopener noreferrer" style="color:#f8fafc; text-decoration:none;" title="前往 B 站打开原视频">${v.title}</a>
+              </h3>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:7px; font-size:12.5px; color:var(--text-muted);">
+                <span>UP主：${v.up}</span>
+                <span>·</span>
+                <span>时长 ${v.dur}</span>
+                ${v.must ? '<span class="pill pill-rose" style="font-size:11.5px; padding:2px 8px;">🔥 教师重点推荐</span>' : ''}
+                ${v.durSec <= 600 ? '<span class="pill pill-emerald" style="font-size:11.5px; padding:2px 8px;">⚡ 10分钟内短片</span>' : '<span class="pill pill-amber" style="font-size:11.5px; padding:2px 8px;">建议节选或课后看</span>'}
+              </div>
+            </div>
+            <p style="font-size:14.5px; color:var(--text-sub); line-height:1.68;">${v.desc}</p>
+            <div style="background:rgba(251,191,36,0.08); border-left:3px solid var(--amber); border-radius:0 10px 10px 0; padding:8px 12px; font-size:13px; color:#fde68a; line-height:1.55;">${v.tip}</div>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:auto;">
+              <button class="btn ${playingBiliIdx === i ? 'btn-dark' : 'btn-primary'}" style="flex:1; padding:10px 12px; font-size:14px;" onclick="toggleBiliPlay(${i})">
+                ${playingBiliIdx === i ? '⏹ 停止并收起播放器' : '▶ 课堂放映（页内播放）'}
+              </button>
+              <a class="btn btn-amber" style="flex:1; padding:10px 12px; font-size:14px;" href="${v.bili}" target="_blank" rel="noopener noreferrer">↗ 去 B 站看原片</a>
+            </div>
+          </div>
+        `).join('');
+    }
+
+    let raceInterval = null;
+    function resetAlgoRace() {
+      clearInterval(raceInterval); raceInterval = null;
+      document.getElementById('race-lin-steps').textContent = '0';
+      document.getElementById('race-bin-steps').textContent = '0';
+      document.getElementById('race-lin-ms').textContent = '0 ms';
+      document.getElementById('race-bin-ms').textContent = '0 ms';
+      document.getElementById('race-lin-bar').style.width = '0%';
+      document.getElementById('race-bin-bar').style.width = '0%';
+      document.getElementById('race-msg').textContent = '点击“开始竞速”，亲眼见证算法带来的数十万倍效率差距！';
+    }
+
+    function startAlgoRace() {
+      resetAlgoRace();
+      const target = 9876543, maxBin = 24;
+      let lin = 0, bin = 0, ticks = 0;
+      raceInterval = setInterval(() => {
+        ticks++;
+        if (bin < maxBin) {
+          bin = Math.min(maxBin, bin + 3);
+          document.getElementById('race-bin-steps').textContent = bin;
+          document.getElementById('race-bin-ms').textContent = '< 0.01 ms';
+          document.getElementById('race-bin-bar').style.width = (bin / maxBin * 100) + '%';
+        }
+        if (lin < target) {
+          lin = Math.min(target, lin + 195000);
+          document.getElementById('race-lin-steps').textContent = lin.toLocaleString();
+          document.getElementById('race-lin-ms').textContent = (ticks * 55) + ' ms';
+          document.getElementById('race-lin-bar').style.width = (lin / target * 100) + '%';
+        }
+        if (bin === maxBin && lin < target) {
+          document.getElementById('race-msg').innerHTML = '🚀 <span style="color:#34d399;">二分查找仅用 24 步瞬间完成！</span>暴力查找仍在苦苦遍历...';
+        }
+        if (lin >= target) {
+          clearInterval(raceInterval);
+          document.getElementById('race-msg').innerHTML = '🏆 结果：二分查找 <strong>24 步</strong> vs 暴力查找 <strong>9,876,543 步</strong> —— 效率相差超过 <strong>41 万倍</strong>！';
+        }
+      }, 55);
+    }
+
+    /* =========================================================================
+       3. 模块 ②：八中 OI 之路
+    ========================================================================= */
+    const defaultStars = [
+      {
+            "icon": "🤝",
+            "name": "熊英翔 & 熊俊翔（双胞胎兄弟学长）",
+            "tag": "NOI 全国金牌 · 入选国家集训队 · 双双保送北大",
+            "story": "初中一起加入重庆八中编程社，共同选择信息学竞赛。高二首次参加 NOI 便双双摘金（全国第 27 名与第 15 名）并入选国家集训队，最终双双保送北京大学——哥哥进入生命科学学院，弟弟进入信息科学技术学院图灵班！",
+            "quote": "“一个人可以走得很快，但一群志同道合的伙伴，能一起走得更远！”",
+            "links": [
+                  {
+                        "label": "人民网专访：兄弟如何双双摘金",
+                        "url": "http://cq.people.com.cn/n2/2023/0223/c365402-40312015.html"
+                  },
+                  {
+                        "label": "中国青年报：三对双胞胎上北大",
+                        "url": "https://news.youth.cn/jsxw/202308/t20230817_14724424.htm"
+                  },
+                  {
+                        "label": "重庆八中官网表彰报道",
+                        "url": "https://cqbz.cn/article/7291"
+                  }
+            ]
+      },
+      {
+            "icon": "🌟",
+            "name": "陶立宇（重庆八中优秀学长）",
+            "tag": "CSP-S 473 分全市高一第一 · NOI 全国银牌",
+            "story": "初中就读八中宏帆校区时，便以超过高二选手的省选成绩夺下重庆市第一；高一在 CSP-S 提高组考取 473 分勇夺全市高一年级组冠军，并在第 37 届 NOI 获全国银牌、获清华北大强基破格入围最高认定，NOI2021 省选再夺全市第二。",
+            "quote": "“把每一道好题真正想透，比盲目刷十道水题更有力量。”",
+            "links": [
+                  {
+                        "label": "八中官网：CSP-S 473 分全市高一冠军",
+                        "url": "https://cqbz.cn/article/5580"
+                  },
+                  {
+                        "label": "八中官网：NOI2021 省选全市第二",
+                        "url": "https://cqbz.cn/article/6346"
+                  },
+                  {
+                        "label": "八中官网：NOI 银牌开学典礼表彰",
+                        "url": "https://cqbz.cn/article/5760/"
+                  }
+            ]
+      }
+];
+
+    let starList = [];
+    function loadStars() {
+      try {
+        const saved = localStorage.getItem('bz_oi_stars_v5');
+        starList = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(defaultStars));
+      } catch (e) {
+        starList = JSON.parse(JSON.stringify(defaultStars));
+      }
+      applyDefaultStarLinks();
+      renderStars();
+    }
+
+    // 若本地缓存里没有 links 字段，自动按姓名匹配默认真实链接（不影响教师自定义姓名）
+    function applyDefaultStarLinks() {
+      starList.forEach(function (s) {
+        if (s.links && s.links.length) return;
+        var def = defaultStars.find(function (d) { return d.name === s.name; }) ||
+                  defaultStars.find(function (d) { return s.name && s.name.indexOf(d.name.slice(0, 3)) !== -1; });
+        s.links = def ? JSON.parse(JSON.stringify(def.links)) : [];
+      });
+    }
+
+    function escHtmlAttr(v) {
+      return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function safeHttpUrl(u) {
+      u = String(u || '').trim();
+      return /^https?:\/\//i.test(u) ? u : '';
+    }
+    function renderStarLinks(s) {
+      var items = (s.links || []).map(function (l) {
+        var u = safeHttpUrl(l.url);
+        if (!u) return '';
+        return '<a class="person-link" href="' + escHtmlAttr(u) + '" target="_blank" rel="noopener noreferrer">' + escHtmlAttr(l.label || '查看人物介绍') + ' ↗</a>';
+      }).join('');
+      if (!items) return '';
+      return '<div class="person-links" onclick="event.stopPropagation()"><span class="person-links-label">🔗 真实网页与官方报道：</span>' + items + '</div>';
+    }
+
+    function renderStars() {
+      document.getElementById('star-wall-grid').innerHTML = starList.map(s => `
+        <div class="star-card">
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; align-items:center; gap:14px;">
+              <div style="width:54px; height:54px; border-radius:16px; background:rgba(34,211,238,0.16); border:1px solid rgba(34,211,238,0.4); display:flex; align-items:center; justify-content:center; font-size:28px; flex-shrink:0;">${s.icon || '🌟'}</div>
+              <div>
+                <h3 style="font-size:22px; font-weight:900;">${s.name}</h3>
+                <div style="font-size:14px; font-weight:700; color:var(--cyan);">${s.tag}</div>
+              </div>
+            </div>
+            <p style="font-size:15.5px; color:var(--text-sub); line-height:1.7;">${s.story}</p>
+            <div style="background:rgba(5,11,24,0.8); border-left:4px solid var(--amber); border-radius:0 12px 12px 0; padding:10px 14px; font-size:14px; color:#fde68a; font-weight:700;">
+              💬 ${s.quote}
+            </div>
+            ${renderStarLinks(s)}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openStarModal() {
+      const list = document.getElementById('star-edit-list');
+      list.innerHTML = '';
+      starList.forEach(s => appendStarEditRow(s));
+      document.getElementById('star-modal').classList.remove('hidden');
+    }
+
+    function appendStarEditRow(s) {
+      const div = document.createElement('div');
+      div.className = 'star-edit-row';
+      div.style.cssText = 'background:#050b18; border:1px solid rgba(148,163,184,0.25); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:8px;';
+      div.innerHTML = `
+        <div style="display:flex; gap:8px;">
+          <input class="input-dark st-name" placeholder="学长姓名" value="${(s.name || '').replace(/"/g, '&quot;')}" />
+          <input class="input-dark st-tag" placeholder="荣誉标签" value="${(s.tag || '').replace(/"/g, '&quot;')}" />
+        </div>
+        <textarea class="input-dark st-story" rows="2" placeholder="成长与拼搏故事...">${s.story || ''}</textarea>
+        <input class="input-dark st-quote" placeholder="精神寄语" value="${(s.quote || '').replace(/"/g, '&quot;')}" />
+        <textarea class="input-dark st-links" rows="2" placeholder="资料链接（选填，每行一条：名称|https://网址）">${(s.links || []).map(l => escHtmlAttr((l.label || '') + '|' + (l.url || ''))).join('\n')}</textarea>
+      `;
+      document.getElementById('star-edit-list').appendChild(div);
+    }
+
+    function addNewStarField() { appendStarEditRow({ icon: '✨', name: '', tag: '', story: '', quote: '' }); }
+
+    function saveStarsFromModal() {
+      const updated = [];
+      document.querySelectorAll('.star-edit-row').forEach((r, i) => {
+        const name = r.querySelector('.st-name').value.trim();
+        if (!name) return;
+        updated.push({
+          icon: i === 0 ? '🤝' : (i === 1 ? '🌟' : '✨'),
+          name,
+          tag: r.querySelector('.st-tag').value.trim() || '重庆八中优秀学长',
+          story: r.querySelector('.st-story').value.trim(),
+          quote: r.querySelector('.st-quote').value.trim() || '保持热爱，奔赴山海！',
+          links: (function () {
+            const arr = [];
+            r.querySelector('.st-links').value.split(/\r?\n/).forEach(line => {
+              line = line.trim();
+              if (!line) return;
+              const sep = line.indexOf('|');
+              const label = sep > 0 ? line.slice(0, sep).trim() : '资料网页';
+              const url = safeHttpUrl(sep > 0 ? line.slice(sep + 1).trim() : line);
+              if (url) arr.push({ label: label || '资料网页', url });
+            });
+            return arr;
+          })()
+        });
+      });
+      if (updated.length > 0) {
+        starList = updated;
+        localStorage.setItem('bz_oi_stars_v5', JSON.stringify(starList));
+        renderStars();
+      }
+      closeStarModal();
+    }
+
+    function resetStarsDefault() {
+      localStorage.removeItem('bz_oi_stars_v5');
+      starList = JSON.parse(JSON.stringify(defaultStars));
+      renderStars();
+      closeStarModal();
+    }
+    function closeStarModal() { document.getElementById('star-modal').classList.add('hidden'); }
+
+    const roadmapData = [
+      { goal: '初一启蒙与 C++ 基础：掌握 C++ 基础语法与数学思维，养成画图推演、规范写代码的好习惯。', tip: '保护好奇心！先在草稿纸上理清逻辑，再动手敲代码，享受每一次绿色 AC 的成就感。' },
+      { goal: '初二 CSP-J/S 实战：系统攻克栈、队列、树、图、搜索剪枝与动态规划（DP），完成思维跃升。', tip: '学会分析时间复杂度，多与机房伙伴讨论“一题多解”，体会算法优化的魅力。' },
+      { goal: '初三 / 高一 NOIP 与省选进阶：深入高阶数据结构、图论、数论与组合数学，站稳全市与全省前列。', tip: '通过模拟赛锤炼抗压能力与严谨推理能力，做到稳扎稳打、步步为营。' },
+      { goal: '高二 NOI 与高校强基：冲击全国决赛奖牌，通过国家集训队保送或高校强基计划迈入清北等顶尖学府。', tip: '向八中优秀学长看齐，用扎实过硬的竞赛实力敲开理想大学的大门。' },
+      { goal: '大学科研与 AI 科技报国：征战 ACM-ICPC，投身大模型、自动驾驶、芯片架构与基础科研，造福人类。', tip: '信息学竞赛是受益终身的底层操作系统，助力中国少年在世界科技舞台绽放光芒！' }
+    ];
+
+    function selectRoadmap(idx) {
+      document.getElementById('rm-goal').textContent = roadmapData[idx].goal;
+      document.getElementById('rm-tip').textContent = roadmapData[idx].tip;
+      for (let i = 0; i < 5; i++) document.getElementById('rm-' + i).classList.toggle('active', i === idx);
+    }
+
+    /* =========================================================================
+       4. 模块 ③：课堂游乐场
+    ========================================================================= */
+    function switchGame(idx) {
+      document.querySelectorAll('.game-panel').forEach((p, i) => p.classList.toggle('hidden', i !== idx));
+      for (let i = 0; i < 3; i++) document.getElementById('game-btn-' + i).classList.toggle('active', i === idx);
+    }
+
+    // 活动 1：极速猜数字
+    let gTarget = 50, gLow = 1, gHigh = 100, gSteps = 0, gOver = false;
+    function initGuessGame() {
+      gTarget = Math.floor(Math.random() * 100) + 1;
+      gLow = 1; gHigh = 100; gSteps = 0; gOver = false;
+      document.getElementById('guess-steps').textContent = '0';
+      document.getElementById('guess-input').value = '50';
+      document.getElementById('guess-slider').value = '50';
+      document.getElementById('guess-win-box').classList.add('hidden');
+      document.getElementById('guess-feedback').textContent = '神秘数字已藏好在 1~100 中，请开始猜测！';
+      updateGuessUI();
+    }
+    function updateGuessUI() {
+      const mid = Math.floor((gLow + gHigh) / 2);
+      document.getElementById('guess-mid').textContent = mid;
+      document.getElementById('guess-range-text').textContent = `[ ${gLow} , ${gHigh} ]`;
+      const bar = document.getElementById('guess-bar');
+      bar.style.left = ((gLow - 1) / 100 * 100) + '%';
+      bar.style.width = Math.max(5, (gHigh - gLow + 1)) + '%';
+      bar.textContent = `剩余 ${gHigh - gLow + 1} 个`;
+    }
+    function guessMiddle() {
+      if (gOver) return;
+      const mid = Math.floor((gLow + gHigh) / 2);
+      document.getElementById('guess-input').value = mid;
+      document.getElementById('guess-slider').value = mid;
+      submitGuess();
+    }
+    function submitGuess() {
+      if (gOver) return;
+      const val = parseInt(document.getElementById('guess-input').value, 10);
+      if (isNaN(val) || val < 1 || val > 100) {
+        document.getElementById('guess-feedback').innerHTML = '<span style="color:#fb7185;">请输入 1 ~ 100 之间的整数！</span>';
+        return;
+      }
+      gSteps++;
+      document.getElementById('guess-steps').textContent = gSteps;
+      if (val === gTarget) {
+        gOver = true; gLow = val; gHigh = val; updateGuessUI();
+        document.getElementById('guess-feedback').innerHTML = `<span style="color:#34d399;">🎉 恭喜猜中目标数字 ${gTarget}！</span>`;
+        document.getElementById('guess-win-title').textContent = `🎉 猜中 ${gTarget}！本次一共只用了 ${gSteps} 步！`;
+        document.getElementById('guess-win-box').classList.remove('hidden');
+      } else if (val < gTarget) {
+        if (val + 1 > gLow) gLow = val + 1;
+        updateGuessUI();
+        document.getElementById('guess-feedback').innerHTML = `<span style="color:#fbbf24;">📈 ${val} 猜小了！左侧区间已排除！</span>`;
+      } else {
+        if (val - 1 < gHigh) gHigh = val - 1;
+        updateGuessUI();
+        document.getElementById('guess-feedback').innerHTML = `<span style="color:#22d3ee;">📉 ${val} 猜大了！右侧区间已排除！</span>`;
+      }
+    }
+
+    // 活动 2：21 颗宝石博弈
+    let gemCount = 21, gemStarter = 'me', gemOver = false, gemLocked = false;
+    function initGemGame(starter) {
+      gemStarter = starter; gemCount = 21; gemOver = false; gemLocked = false;
+      document.getElementById('gem-first-me').className = starter === 'me' ? 'btn btn-primary' : 'btn btn-dark';
+      document.getElementById('gem-first-ai').className = starter === 'ai' ? 'btn btn-primary' : 'btn btn-dark';
+      document.getElementById('gem-first-me').style.cssText = 'padding:9px 14px; font-size:14px;';
+      document.getElementById('gem-first-ai').style.cssText = 'padding:9px 14px; font-size:14px;';
+      renderGems();
+      if (starter === 'ai') aiMoveGem();
+      else document.getElementById('gem-status').textContent = '🙋 轮到你行动（先手）！';
+    }
+    function renderGems() {
+      const board = document.getElementById('gem-board');
+      board.innerHTML = '';
+      document.getElementById('gem-count').textContent = gemCount;
+      for (let i = 0; i < gemCount; i++) {
+        board.innerHTML += `<svg class="gem-svg" style="animation-delay:${(i % 4) * 0.25}s" viewBox="0 0 64 64"><polygon points="16,10 48,10 60,26 32,58 4,26" fill="#06b6d4" stroke="#e0f2fe" stroke-width="2.5"/><polygon points="16,10 48,10 32,26" fill="#67e8f9"/></svg>`;
+      }
+      [1, 2, 3].forEach(n => {
+        const b = document.getElementById('btn-take-' + n);
+        b.disabled = gemOver || gemLocked || gemCount < n;
+        b.style.opacity = b.disabled ? '0.4' : '1';
+      });
+    }
+    function takeGems(n) {
+      if (gemOver || gemLocked || n > gemCount) return;
+      gemCount -= n;
+      if (gemCount === 0) {
+        gemOver = true; renderGems();
+        document.getElementById('gem-status').textContent = '🎉 太棒了！你拿走了最后一颗宝石，获得胜利！';
+        return;
+      }
+      aiMoveGem();
+    }
+    function aiMoveGem() {
+      gemLocked = true; renderGems();
+      document.getElementById('gem-status').textContent = '🤖 AI 思考中...';
+      setTimeout(() => {
+        let aiTake = gemCount % 4;
+        if (aiTake === 0) aiTake = Math.min(gemCount, Math.floor(Math.random() * 3) + 1);
+        gemCount -= aiTake;
+        gemLocked = false;
+        if (gemCount === 0) {
+          gemOver = true; renderGems();
+          document.getElementById('gem-status').textContent = `🤖 AI 取走了最后 ${aiTake} 颗宝石，AI 获胜！`;
+        } else {
+          renderGems();
+          document.getElementById('gem-status').textContent = `🤖 AI 取走了 ${aiTake} 颗！轮到你了！`;
+        }
+      }, 520);
+    }
+
+    // 活动 3：8×8 残缺棋盘（(r+c)%2 === 0 为白格，挖去左上角和右下角后剩 30 白格、32 黑格）
+    let chessColor = false, chessSel = null, dominoes = [];
+    const domPalette = ['#22d3ee', '#fb923c', '#a78bfa', '#34d399', '#f472b6', '#facc15'];
+    function isHole(r, c) { return (r === 0 && c === 0) || (r === 7 && c === 7); }
+    function findDom(r, c) { return dominoes.find(d => (d.r1 === r && d.c1 === c) || (d.r2 === r && d.c2 === c)); }
+    function renderChess() {
+      const board = document.getElementById('chess-board');
+      board.innerHTML = '';
+      let bCnt = 0, wCnt = 0;
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const btn = document.createElement('button');
+          btn.className = 'chess-cell';
+          const hole = isHole(r, c), dom = findDom(r, c), isWhite = (r + c) % 2 === 0;
+          if (!hole && !dom) { if (isWhite) wCnt++; else bCnt++; }
+          if (hole) {
+            btn.classList.add('hole'); btn.textContent = '×'; btn.disabled = true;
+          } else if (dom) {
+            btn.style.background = dom.color; btn.style.color = '#0f172a'; btn.textContent = '●';
+          } else {
+            btn.style.background = chessColor ? (isWhite ? '#f8fafc' : '#0f172a') : '#293a5c';
+            if (chessSel && chessSel.r === r && chessSel.c === c) btn.classList.add('selected');
+            btn.onclick = () => clickChess(r, c);
+          }
+          board.appendChild(btn);
+        }
+      }
+      document.getElementById('dom-placed').textContent = dominoes.length;
+      document.getElementById('dom-empty').textContent = 62 - dominoes.length * 2;
+      document.getElementById('cnt-white').textContent = wCnt;
+      document.getElementById('cnt-black').textContent = bCnt;
+    }
+    function clickChess(r, c) {
+      if (!chessSel) { chessSel = { r, c }; renderChess(); return; }
+      if (chessSel.r === r && chessSel.c === c) { chessSel = null; renderChess(); return; }
+      if (Math.abs(chessSel.r - r) + Math.abs(chessSel.c - c) === 1) {
+        dominoes.push({ r1: chessSel.r, c1: chessSel.c, r2: r, c2: c, color: domPalette[dominoes.length % domPalette.length] });
+        chessSel = null;
+        document.getElementById('chess-msg').textContent = `已铺放第 ${dominoes.length} 张多米诺骨牌！`;
+      } else { chessSel = { r, c }; }
+      renderChess();
+    }
+    function undoDomino() { dominoes.pop(); chessSel = null; renderChess(); }
+    function resetChess() { dominoes = []; chessSel = null; renderChess(); }
+    function toggleChessColor() {
+      chessColor = !chessColor;
+      document.getElementById('chess-reveal-box').style.borderColor = chessColor ? '#fbbf24' : 'rgba(148,163,184,0.22)';
+      renderChess();
+    }
+
+    /* =========================================================================
+       5. 模块 ④：思维大闯关
+    ========================================================================= */
+    const challenges = [
+      {
+        badge: '第 1 关', title: '9 枚硬币找假币',
+        story: '有 <strong>9 枚</strong>外观一模一样的金币，其中 <strong>1 枚是假币（比真币轻）</strong>。现在只有一架没有砝码的天平，最少称几次就能百分百保证找出这枚假币？请写出你的称量方案。',
+        answer: '最少只需称 2 次！',
+        sols: [
+          { t: '解法一：二分法（称 3 次）', d: '若按 4 vs 4 分两堆，虽然直觉自然，但最坏情况需要称 3 次，没有充分利用天平的信息量。' },
+          { t: '解法二：三分法（称 2 次）★', d: '把 9 枚平均分成 <strong>3、3、3</strong> 三组！第 1 次称 3 vs 3，无论平衡还是倾斜，都能精准锁定假币所在的 3 枚；第 2 次从这 3 枚中任取 1 vs 1 即可确定假币！' }
+        ],
+        oi: '分治思想（三分法）与香农信息熵（天平一次称重有左轻、右轻、平衡 3 种结果，3² = 9）'
+      },
+      {
+        badge: '第 2 关', title: '黑夜过桥',
+        story: '4 个人在黑夜里过一座独木桥，只有 <strong>1 支手电筒</strong>。桥每次最多同时走 2 人，过桥必须带手电筒，且两人同行速度以较慢者为准。4 人单独过桥分别需要 <strong>1 分钟、2 分钟、5 分钟、10 分钟</strong>。请问 4 人全部过桥最少需要多少分钟？',
+        answer: '最少 17 分钟！（不是 19 分钟哦！）',
+        sols: [
+          { t: '解法一：最快者来回带（19 分钟）', d: '1 带 10 过(10) → 1 回(1) → 1 带 5 过(5) → 1 回(1) → 1 带 2 过(2)，总计 19 分钟。' },
+          { t: '解法二：双快护送最慢法（17 分钟）★', d: '1 和 2 先过(2) → 1 回(1) → <strong>5 和 10 一起过(10)</strong> → 2 回(2) → 1 和 2 一起过(2)。总计 2+1+10+2+2 = <strong>17 分钟</strong>！' }
+        ],
+        oi: '贪心策略与状态空间搜索（局部看似最优的选择，未必带来全局最优）'
+      },
+      {
+        badge: '第 3 关', title: '爬楼梯的奥秘',
+        story: '一段台阶共有 <strong>8 级</strong>，小明每次可以跨 <strong>1 级</strong>或者 <strong>2 级</strong>台阶。请问他从地面走到第 8 级台阶，一共有多少种不同的走法？',
+        answer: '共有 34 种走法！',
+        sols: [
+          { t: '解法一：分类枚举 / 组合数学', d: '按跨“2 级”的次数（0次、1次、2次、3次、4次）分类计算：C(8,0)+C(7,1)+C(6,2)+C(5,3)+C(4,4) = 1+7+15+10+1 = 34 种。' },
+          { t: '解法二：倒推递推 / 斐波那契数列 ★', d: '到达第 n 级，最后一步只能从 n-1 跨 1 级，或从 n-2 跨 2 级！故 f(n) = f(n-1) + f(n-2)。逐级写出：1, 2, 3, 5, 8, 13, 21, <strong>34</strong>！' }
+        ],
+        oi: '递推思想与动态规划（Dynamic Programming）入门经典模型'
+      },
+      {
+        badge: '第 4 关', title: '64 人淘汰赛',
+        story: '学校举办乒乓球单打淘汰赛，共有 <strong>64 名</strong>同学报名参加。每场比赛输者淘汰、胜者晋级，直到决出唯一的冠军。请问一共需要进行多少场比赛？如果报名人数变成 <strong>N 人</strong>（如 1000 人），需要多少场？',
+        answer: '64 人需 63 场；N 人需 N - 1 场！',
+        sols: [
+          { t: '解法一：赛程逐轮计数', d: '32 + 16 + 8 + 4 + 2 + 1 = <strong>63 场</strong>。当 N 不是 2 的幂（如 1000 人）时，逐轮计算轮空会很繁琐。' },
+          { t: '解法二：逆向思维（每场淘汰 1 人）★', d: '每打 1 场比赛必然恰好淘汰 1 名选手。要从 N 人中决出 1 位冠军，必须淘汰 <strong>N - 1</strong> 人，因此一共只需打 <strong>N - 1</strong> 场！' }
+        ],
+        oi: '逆向思维与图论/树结构（一棵有 N 个节点的树，必然恰好有 N - 1 条边）'
+      },
+      {
+        badge: '第 5 关', title: '4×4 网格寻宝',
+        story: '机器人从左上角「起点 (3)」出发，每次只能<strong>向右</strong>或<strong>向下</strong>移动一格，走到右下角「终点 (4)」。格子里的数字代表能捡到的金币数，请问机器人最多一共能捡到多少枚金币？',
+        answer: '最多能捡到 25 枚金币！（最优路径：3 → 2 → 4 → 5 → 2 → 5 → 4）',
+        sols: [
+          { t: '解法一：局部贪心的陷阱', d: '如果在每一步只看眼前右/下哪个数字大，容易忽略后续隐藏的连续高金币通道，从而错过全局最优。' },
+          { t: '解法二：动态规划（DP）逐格填表 ★', d: '每个格子的最大累计金币 = 本格金币 + max(上方最大, 左方最大)。逐格推演：<br>第1行：3, 5, 6, 10 ｜ 第2行：4, 9, 12, 14<br>第3行：6, 14, 15, 16 ｜ 第4行：7, 16, 21, <strong>25</strong>！' }
+        ],
+        oi: '二维网格动态规划（Grid DP）、最优子结构与无后效性'
+      }
+    ];
+
+    function selectChallenge(idx) {
+      const ch = challenges[idx];
+      for (let i = 0; i < 5; i++) {
+        document.getElementById('ch-btn-' + i).classList.toggle('active', i === idx);
+        document.getElementById('demo-' + i).classList.toggle('hidden', i !== idx);
+      }
+      document.getElementById('ch-badge').textContent = ch.badge;
+      document.getElementById('ch-title').textContent = ch.title;
+      document.getElementById('ch-story').innerHTML = ch.story;
+      document.getElementById('review-panel').classList.add('hidden');
+      document.getElementById('review-arrow').textContent = '▼';
+      document.getElementById('ch-answer').textContent = ch.answer;
+      document.getElementById('ch-oi').textContent = ch.oi;
+      document.getElementById('ch-solutions').innerHTML = ch.sols.map(s => `
+        <div style="background:#050b18; border:1px solid var(--border-subtle); border-radius:14px; padding:16px;">
+          <div style="color:var(--amber); font-weight:900; font-size:18px; margin-bottom:6px;">${s.t}</div>
+          <p style="color:var(--text-sub); font-size:16px; line-height:1.65;">${s.d}</p>
+        </div>
+      `).join('');
+    }
+
+    function toggleTeacherReview() {
+      const p = document.getElementById('review-panel');
+      document.getElementById('review-arrow').textContent = p.classList.toggle('hidden') ? '▼' : '▲';
+    }
+
+    // 演示器 1：9枚硬币天平
+    let fakeCoin = 5, coinPos = Array(9).fill(0), scaleCnt = 0;
+    function initCoinDemo() {
+      fakeCoin = Math.floor(Math.random() * 9);
+      coinPos = Array(9).fill(0);
+      scaleCnt = 0;
+      document.getElementById('scale-cnt').textContent = '0';
+      document.getElementById('scale-result').textContent = '已随机藏好 1 枚较轻的假币，请点击硬币放入左右托盘！';
+      renderCoins();
+    }
+    function clearPans() { coinPos = Array(9).fill(0); renderCoins(); }
+    function renderCoins() {
+      const pool = document.getElementById('coin-pool');
+      const left = document.getElementById('pan-left');
+      const right = document.getElementById('pan-right');
+      pool.innerHTML = ''; left.innerHTML = ''; right.innerHTML = '';
+      for (let i = 0; i < 9; i++) {
+        const b = document.createElement('button');
+        b.className = 'coin-btn' + (coinPos[i] === 1 ? ' in-left' : coinPos[i] === 2 ? ' in-right' : '');
+        b.textContent = i + 1;
+        b.onclick = () => { coinPos[i] = (coinPos[i] + 1) % 3; renderCoins(); };
+        if (coinPos[i] === 0) pool.appendChild(b);
+        else if (coinPos[i] === 1) left.appendChild(b);
+        else right.appendChild(b);
+      }
+    }
+    function weighCoins() {
+      let lw = 0, rw = 0, lc = 0, rc = 0;
+      for (let i = 0; i < 9; i++) {
+        const w = (i === fakeCoin) ? 9 : 10;
+        if (coinPos[i] === 1) { lw += w; lc++; }
+        if (coinPos[i] === 2) { rw += w; rc++; }
+      }
+      if (lc === 0 || rc === 0) {
+        document.getElementById('scale-result').innerHTML = '<span style="color:#fb7185;">左右托盘都至少要放 1 枚硬币才能称重！</span>';
+        return;
+      }
+      scaleCnt++;
+      document.getElementById('scale-cnt').textContent = scaleCnt;
+      if (lw < rw) document.getElementById('scale-result').innerHTML = '⚖️ 结果：<span style="color:#22d3ee;">左盘翘起（左盘更轻）</span>！假币在左盘！';
+      else if (rw < lw) document.getElementById('scale-result').innerHTML = '⚖️ 结果：<span style="color:#34d399;">右盘翘起（右盘更轻）</span>！假币在右盘！';
+      else document.getElementById('scale-result').innerHTML = '⚖️ 结果：<span style="color:#fbbf24;">天平完全平衡</span>！假币在场外！';
+    }
+
+    // 演示器 2：黑夜过桥
+    const bTimes = [1, 2, 5, 10];
+    let bSide = [0, 0, 0, 0], bTorch = 0, bPicked = [], bTotal = 0;
+    function initBridgeDemo() {
+      bSide = [0, 0, 0, 0]; bTorch = 0; bPicked = []; bTotal = 0;
+      document.getElementById('bridge-time').textContent = '0';
+      document.getElementById('bridge-log').textContent = '勾选有手电筒一岸的 1~2 人，再点击“选中者过桥”！';
+      renderBridge();
+    }
+    function renderBridge() {
+      const bl = document.getElementById('bank-left'), br = document.getElementById('bank-right');
+      bl.innerHTML = ''; br.innerHTML = '';
+      document.getElementById('torch-left').classList.toggle('hidden', bTorch !== 0);
+      document.getElementById('torch-right').classList.toggle('hidden', bTorch !== 1);
+      bTimes.forEach((t, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'person-chip' + (bPicked.includes(i) ? ' picked' : '');
+        btn.textContent = `${t}分钟`;
+        btn.onclick = () => {
+          if (bSide[i] !== bTorch) return;
+          if (bPicked.includes(i)) bPicked = bPicked.filter(x => x !== i);
+          else if (bPicked.length < 2) bPicked.push(i);
+          renderBridge();
+        };
+        (bSide[i] === 0 ? bl : br).appendChild(btn);
+      });
+    }
+    function crossBridge() {
+      if (bPicked.length === 0) return;
+      const cost = Math.max(...bPicked.map(i => bTimes[i]));
+      bTotal += cost;
+      const names = bPicked.map(i => bTimes[i] + '分').join(' 和 ');
+      bPicked.forEach(i => bSide[i] = 1 - bTorch);
+      bTorch = 1 - bTorch;
+      bPicked = [];
+      document.getElementById('bridge-time').textContent = bTotal;
+      if (bSide.every(s => s === 1)) {
+        document.getElementById('bridge-log').innerHTML = `🎉 全部成功过桥！总耗时 <strong style="color:#34d399;">${bTotal} 分钟</strong>${bTotal === 17 ? '（完美达到 17 分钟最优解！）' : '（还能更短哦，试试 17 分钟！）'}`;
+      } else {
+        document.getElementById('bridge-log').textContent = `${names} 过桥，本趟耗时 ${cost} 分钟。`;
+      }
+      renderBridge();
+    }
+
+    // 演示器 3：爬楼梯递推
+    const fibVals = [1, 2, 3, 5, 8, 13, 21, 34];
+    let stairStep = 0;
+    function renderStairs() {
+      const bar = document.getElementById('stair-bar');
+      bar.innerHTML = fibVals.map((v, i) => {
+        const lit = i < stairStep;
+        return `<div class="stair-col">
+          <div class="stair-block ${lit ? 'lit' : ''}" style="height:${34 + i * 15}px;">${lit ? v : '?'}</div>
+          <div style="font-size:12px; color:var(--text-muted); font-weight:700;">第${i + 1}级</div>
+        </div>`;
+      }).join('');
+    }
+    function stepStair() {
+      if (stairStep < 8) stairStep++;
+      renderStairs();
+      if (stairStep >= 3) {
+        document.getElementById('stair-msg').innerHTML = `第 ${stairStep} 级走法 = 第 ${stairStep - 1} 级(${fibVals[stairStep - 2]}) + 第 ${stairStep - 2} 级(${fibVals[stairStep - 3]}) = <strong style="color:#fbbf24;">${fibVals[stairStep - 1]} 种</strong>！`;
+      } else {
+        document.getElementById('stair-msg').textContent = `第 ${stairStep} 级有 ${fibVals[stairStep - 1]} 种走法。`;
+      }
+    }
+    function showAllStairs() { stairStep = 8; renderStairs(); document.getElementById('stair-msg').innerHTML = '🎉 第 8 级台阶共有 <strong style="color:#34d399;">34 种</strong>走法！'; }
+    function resetStairs() { stairStep = 0; renderStairs(); document.getElementById('stair-msg').textContent = '点击“点亮下一级”，观察斐波那契数列如何推导出 34 种走法！'; }
+
+    // 演示器 4：64人淘汰赛
+    function switchKoView(v) {
+      document.getElementById('ko-view-0').classList.toggle('hidden', v !== 0);
+      document.getElementById('ko-view-1').classList.toggle('hidden', v !== 1);
+    }
+
+    // 演示器 5：4×4 网格寻宝
+    const dpGridData = [[3,2,1,4],[1,4,3,2],[2,5,1,1],[1,2,5,4]];
+    const dpTable = [[3,5,6,10],[4,9,12,14],[6,14,15,16],[7,16,21,25]];
+    const optPath = ['0,0','0,1','1,1','2,1','3,1','3,2','3,3'];
+    let userPath = [[0,0]], dpAnimMode = false, dpRevealed = 0, dpTimer = null;
+
+    function initDpDemo() {
+      clearInterval(dpTimer); dpAnimMode = false; dpRevealed = 0; userPath = [[0,0]];
+      document.getElementById('dp-user-sum').textContent = '3';
+      document.getElementById('dp-msg').textContent = '点击当前格的【右方】或【下方】相邻格走路径，或点击“一键 DP 逐格填表动画”！';
+      renderDpGrid();
+    }
+    function renderDpGrid() {
+      const box = document.getElementById('dp-grid-screen');
+      box.innerHTML = '';
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 4; c++) {
+          const idx = r * 4 + c;
+          const cell = document.createElement('div');
+          const inUser = userPath.some(p => p[0] === r && p[1] === c);
+          const inOpt = dpAnimMode && dpRevealed >= 16 && optPath.includes(`${r},${c}`);
+          cell.className = 'dp-cell-screen' + (inOpt ? ' optimal' : (inUser ? ' visited' : ''));
+          const tag = (r === 0 && c === 0) ? '<span style="font-size:10px;color:#67e8f9;position:absolute;top:3px;left:5px;">起</span>' :
+                      (r === 3 && c === 3) ? '<span style="font-size:10px;color:#6ee7b7;position:absolute;top:3px;left:5px;">终</span>' : '';
+          const dpBadge = (dpAnimMode && idx < dpRevealed) ? `<span class="dp-badge">=${dpTable[r][c]}</span>` : '';
+          cell.innerHTML = `${tag}${dpGridData[r][c]}${dpBadge}`;
+          cell.onclick = () => clickDpCell(r, c);
+          box.appendChild(cell);
+        }
+      }
+    }
+    function clickDpCell(r, c) {
+      if (dpAnimMode) initDpDemo();
+      const last = userPath[userPath.length - 1];
+      if ((r === last[0] && c === last[1] + 1) || (r === last[0] + 1 && c === last[1])) {
+        userPath.push([r, c]);
+        const sum = userPath.reduce((acc, p) => acc + dpGridData[p[0]][p[1]], 0);
+        document.getElementById('dp-user-sum').textContent = sum;
+        renderDpGrid();
+        if (r === 3 && c === 3) {
+          document.getElementById('dp-msg').innerHTML = `🏁 抵达终点！你的路径共捡到 <strong style="color:#fbbf24;">${sum} 枚金币</strong>${sum === 25 ? '（恭喜找到 25 枚最大值！）' : '（还能更多哦，试试播放 DP 填表！）'}`;
+        }
+      }
+    }
+    function playDpAnimation() {
+      clearInterval(dpTimer); dpAnimMode = true; dpRevealed = 0; userPath = [];
+      renderDpGrid();
+      dpTimer = setInterval(() => {
+        dpRevealed++;
+        renderDpGrid();
+        if (dpRevealed >= 16) {
+          clearInterval(dpTimer);
+          document.getElementById('dp-user-sum').textContent = '25';
+          document.getElementById('dp-msg').innerHTML = '✨ DP 填表完成！金色高亮即最优路径，最多可捡到 <strong style="color:#34d399;">25 枚金币</strong>！';
+        }
+      }, 150);
+    }
+
+    // 倒计时器 + 柔和 Web Audio 提示音
+    let tSec = 180, tBase = 180, tInt = null;
+    function playSoftChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.type = 'sine'; osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.18, ctx.currentTime + i * 0.2);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.2 + 0.6);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.2); osc.stop(ctx.currentTime + i * 0.2 + 0.6);
+        });
+      } catch (e) {}
+    }
+    function updateTimerDisplay() {
+      const m = String(Math.floor(tSec / 60)).padStart(2, '0');
+      const s = String(tSec % 60).padStart(2, '0');
+      const el = document.getElementById('timer-display');
+      el.textContent = `${m}:${s}`;
+      el.style.color = (tSec <= 15 && tSec > 0) ? '#fb7185' : '#fbbf24';
+    }
+    function setTimer(sec) {
+      clearInterval(tInt); tInt = null; tBase = sec; tSec = sec;
+      document.getElementById('timer-toggle').textContent = '开始';
+      document.getElementById('timer-box').style.borderColor = 'rgba(148,163,184,0.22)';
+      updateTimerDisplay();
+    }
+    function toggleTimer() {
+      const btn = document.getElementById('timer-toggle');
+      if (tInt) { clearInterval(tInt); tInt = null; btn.textContent = '继续'; }
+      else {
+        if (tSec <= 0) tSec = tBase;
+        btn.textContent = '暂停';
+        tInt = setInterval(() => {
+          if (tSec > 0) { tSec--; updateTimerDisplay(); }
+          else {
+            clearInterval(tInt); tInt = null; btn.textContent = '开始';
+            document.getElementById('timer-box').style.borderColor = '#fb7185';
+            playSoftChime();
+          }
+        }, 1000);
+      }
+    }
+    function resetTimer() { setTimer(tBase); }
+
+    /* =========================================================================
+       6. 初始化打印版 8×8 残缺棋盘与页面启动
+    ========================================================================= */
+    function buildPrintChess() {
+      const box = document.getElementById('print-chess-8x8');
+      box.innerHTML = '';
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const cell = document.createElement('div');
+          const missing = (r === 0 && c === 0) || (r === 7 && c === 7);
+          cell.className = 'print-chess-cell' + (missing ? ' missing' : '');
+          if (missing) cell.textContent = '×';
+          box.appendChild(cell);
+        }
+      }
+    }
+
+    window.onload = function () {
+      renderVideoTheater();
+      loadStars();
+      selectRoadmap(0);
+      initGuessGame();
+      initGemGame('me');
+      renderChess();
+      initCoinDemo();
+      initBridgeDemo();
+      renderStairs();
+      initDpDemo();
+      selectChallenge(0);
+      updateTimerDisplay();
+      buildPrintChess();
+    };
+  </script>
+</body>
+</html>
