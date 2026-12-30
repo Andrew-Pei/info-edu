@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 3 课 · 信息学启蒙课堂互动平台</title>
+<style>
+  :root { --bg:#060d1f; --card:rgba(13,24,48,.92); --line:rgba(148,163,184,.24); --fg:#f8fafc; --muted:#94a3b8; --cyan:#22d3ee; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; }
+  body { background:var(--bg); color:var(--fg); font-family:-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif; display:flex; flex-direction:column; height:100vh; }
+  header {
+    flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;
+    padding:.7rem 1.2rem; background:rgba(6,13,31,.96); border-bottom:1px solid var(--line);
+  }
+  .brand { display:flex; align-items:center; gap:.7rem; }
+  .logo { width:34px; height:34px; border-radius:10px; background:linear-gradient(135deg,#22d3ee,#3b82f6); display:flex; align-items:center; justify-content:center; flex:0 0 auto; }
+  .t1 { font-size:1.02rem; font-weight:800; letter-spacing:.2px; }
+  .t1 b { color:var(--cyan); }
+  .t2 { font-size:.76rem; color:var(--muted); margin-top:1px; }
+  nav { display:flex; gap:.45rem; flex-wrap:wrap; }
+  nav a {
+    font-size:.82rem; padding:.42rem .8rem; border-radius:9px; text-decoration:none; white-space:nowrap;
+    background:rgba(24,38,68,.9); color:#e2e8f0; border:1px solid var(--line); transition:all .16s ease;
+  }
+  nav a:hover { border-color:var(--cyan); color:var(--cyan); }
+  nav a.main { background:linear-gradient(135deg,#22d3ee,#0284c7); color:#041024; border-color:transparent; font-weight:800; }
+  .stage { flex:1 1 auto; min-height:0; }
+  iframe { width:100%; height:100%; border:0; display:block; background:var(--bg); }
+  @media (max-width:720px) { .t2 { display:none; } header { padding:.55rem .8rem; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">
+      <svg width="19" height="19" fill="none" stroke="#fff" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/></svg>
+    </div>
+    <div>
+      <div class="t1">第 03 课 · <b>信息学启蒙课堂互动平台</b></div>
+      <div class="t2">代码报国与 AI 未来 · 八中 OI 之路 · 课堂游乐场 · 思维大闯关 · 双面 A4 任务单</div>
+    </div>
+  </div>
+  <nav>
+    <a class="main" href="interactive.html" target="_blank" rel="noopener">全屏打开 ↗</a>
+    <a href="../">课程目录</a>
+    <a href="../week02/">上一课</a>
+  </nav>
+</header>
+<div class="stage">
+  <iframe src="interactive.html" title="第 3 课信息学启蒙课堂互动平台" allow="fullscreen; autoplay; picture-in-picture" allowfullscreen></iframe>
+</div>
+</body>
+</html>
