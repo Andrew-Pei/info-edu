@@ -6,6 +6,9 @@
   var pending = {};
   var seq = 0;
   var workerBroken = false;
+  /* Worker 第一次启动要先加载 600KB 多的解释器，这段初始化时间不该算进学生的运行时限。
+   * 页面一打开就发一个空程序预热，等它跑完才算「热」；未热之前的提交额外放宽等待。 */
+  var warm = false;
 
   function normalize(s) {
     return String(s == null ? '' : s)
@@ -103,7 +106,7 @@
       worker = new Worker('js/judge-worker.js?v=2');
       worker.onmessage = function (e) {
         var d = e.data, p = pending[d.id];
-        if (!p) return;
+        if (!p) { if (d.id === 0) warm = true; return; }
         delete pending[d.id];
         clearTimeout(p.timer);
         p.resolve(d.ok ? { status: 'OK', output: d.out } : { status: classify(d.err), output: '', error: explainCompileError(d.err, p.original) });
@@ -118,6 +121,8 @@
           runLocal(p.code, p.input, p.timeout, p.original).then(p.resolve);
         });
       };
+      /* 预热：空程序，结果丢弃，只用来把解释器加载进内存 */
+      try { worker.postMessage({ id: 0, code: 'int main(){return 0;}', input: '', timeout: 1000 }); } catch (e) {}
       return worker;
     } catch (e) { workerBroken = true; return null; }
   }
@@ -149,6 +154,7 @@
     if (!w) return runLocal(code, input, t, original);
     return new Promise(function (resolve) {
       var id = ++seq;
+      var grace = warm ? 1200 : 6000;
       var timer = setTimeout(function () {
         var p = pending[id];
         if (!p) return;
@@ -156,7 +162,7 @@
         resolve({ status: 'TLE', output: '', error: '程序运行超过 ' + (t / 1000).toFixed(1) + ' 秒，可能有死循环' });
         try { worker.terminate(); } catch (e) {}
         worker = null;
-      }, t + 1200);
+      }, t + grace);
       pending[id] = { resolve: resolve, timer: timer, code: code, original: original, input: input || '', timeout: t };
       try { w.postMessage({ id: id, code: code, input: input || '', timeout: t }); }
       catch (e) {
@@ -220,6 +226,18 @@
     var score = Math.round(problem.points * passCount / tests.length);
     return { status: status, score: score, maxScore: problem.points, details: details, passed: passCount, total: tests.length };
   }
+
+  /* 页面加载后悄悄预热判题线程，避免学生第一次提交付「加载解释器」的时间 */
+  function prewarm() {
+    if (workerBroken) return;
+    setTimeout(function () { if (!worker) spawnWorker(); }, 600);
+  }
+  try {
+    if (typeof document !== 'undefined' && typeof window.addEventListener === 'function') {
+      if (document.readyState === 'complete') prewarm();
+      else window.addEventListener('load', prewarm);
+    }
+  } catch (e) {}
 
   window.OJJudge = {
     runCode: runCode,
