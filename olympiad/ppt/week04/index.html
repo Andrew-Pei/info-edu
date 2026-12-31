@@ -54,9 +54,34 @@
 
 <section class="slide cover"><div class="rule"></div><h1>数学思维与<span class="a">分支判断</span><br>先想明白，再让程序去判断</h1><div class="sub">初一信息竞赛入门 · 第 4 课 · 选拔班</div></section>
 
-<section class="slide"><div class="kicker">上节回顾</div><h2>上节课的三个游戏，背后是三种数学</h2><ul class="points"><li><b>极速猜数字</b>：1~100 里猜一个数，为什么最多 7 次一定猜中？<small>每问一次，就把范围砍掉一半</small></li><li><b>21 颗宝石</b>：每次拿 1~3 颗，先手凭什么一定赢？<small>因为能把局面一直凑成 4 的倍数</small></li><li><b>8×8 残缺棋盘</b>：切掉对角两格，为什么 31 块骨牌一定铺不满？<small>因为剩下黑白格数不相等，而一块骨牌永远盖一黑一白</small></li></ul><div class="box"><span class="lb">这节课要解决的问题</span>三个游戏你都玩赢了，但那是你在用脑子算。能不能把“想明白的道理”写成一两行代码，让电脑替全班判断？答案是可以——今天只学两样小工具：<code>%</code> 和 <code>if</code>。</div></section>
+<section class="slide"><div class="kicker">上节回顾</div><h2>第 3 课的三个游戏，背后是三种数学</h2><ul class="points"><li><b>极速猜数字</b>：1~100 里猜一个数，为什么最多 7 次一定猜中？<small>每问一次，就把范围砍掉一半</small></li><li><b>21 颗宝石</b>：每次拿 1~3 颗，先手凭什么一定赢？<small>因为能把局面一直凑成 4 的倍数</small></li><li><b>8×8 残缺棋盘</b>：切掉对角两格，为什么 31 块骨牌一定铺不满？<small>因为剩下黑白格数不相等，而一块骨牌永远盖一黑一白</small></li></ul><div class="box"><span class="lb">这节课要解决的问题</span>三个游戏你都玩赢了，但那是你在用脑子算。能不能把“想明白的道理”写成一两行代码，让电脑替全班判断？答案是可以——今天只学两样小工具：<code>%</code> 和 <code>if</code>。</div></section>
 
-<section class="slide"><div class="kicker">本节目标</div><h2>这节课学什么</h2><ul class="points"><li>用<b>折半</b>估算“最少几次”：2 的幂越过了，次数就够了</li><li>用<b>周期和必败局面</b>找出“先手怎么做才对”</li><li>用<b>染色</b>判断“能不能铺满”，学会找不变量</li><li>把上面的结论写成算式：<code>n % 4</code>、<code>(i + j) % 2</code></li><li>学两个新工具：<code>%</code> 求余数，<code>if … else …</code> 分情况</li></ul></section>
+<section class="slide"><div class="kicker">第 3 课回顾 · 编程视角</div><h2>思维大闯关的三个活动，其实是三句程序</h2><ul class="points"><li><b>活动 1 猜数字</b>：你问“比 50 大吗”，就是在砍一半——程序里叫 <b>二分查找</b>，用 <code>while</code> 反复缩范围</li><li><b>活动 2 21 颗宝石</b>：你其实在数“离 4 的倍数还差几颗”——程序里就是 <code>n % 4</code></li><li><b>活动 3 残缺棋盘</b>：你在给格子分颜色——程序里把格子写成坐标 <code>(i, j)</code>，再看 <code>(i + j) % 2</code></li><li>平台最后那页“1000 万数据竞速”是同一件事：暴力一个个找 vs 折半找，一个 1000 万次，一个 24 次</li></ul><div class="box"><span class="lb">桥搭起来</span>你在平台上用手和眼睛做的事，程序里都有对应的写法。下面三页把这座桥搭完，后半节课再用它去闯五道新题。</div></section>
+
+<section class="slide"><div class="kicker">活动 1 · 极速猜数字</div><h2>让电脑来猜：同一句话重复 7 次</h2><ul class="points"><li>你玩的时候，是同学提示“大了 / 小了”；电脑玩的时候，就是自己跟自己比</li><li>循环三要素：<b>起点</b>（lo = 1、hi = 100）、<b>条件</b>（lo &lt; hi，还剩不止一个）、<b>每步变化</b>（范围砍一半）</li><li>每次问中间值 mid：mid 比答案小，就把 lo 提到 mid + 1；否则把 hi 降到 mid</li><li>最多跑 7 次就停——因为 2⁷ = 128 ≥ 100，正是上节课算出来的 7 次</li></ul><pre>int target;
+cin &gt;&gt; target;                 // 心里想的那个数
+int lo = 1, hi = 100, t = 0;
+while (lo &lt; hi) {
+    int mid = (lo + hi) / 2;    // 每次问中间那个
+    t = t + 1;
+    if (mid &lt; target) lo = mid + 1;
+    else hi = mid;
+}
+cout &lt;&lt; lo &lt;&lt; " " &lt;&lt; t &lt;&lt; endl;  // 猜中的数 + 问了几次</pre><div class="box gold"><span class="lb">这一页只要求看懂</span><code>while</code> 的完整写法第 6 课才学，今天先认出“起点、条件、变化”这三样，后面算 3 的幂、算平方数要用到它。</div></section>
+
+<section class="slide"><div class="kicker">活动 3 · 残缺棋盘</div><h2>给格子编个号：一张棋盘变成两个数</h2><ul class="points"><li>棋盘上任意一格都能用“第 i 行、第 j 列”说清楚，这就是<b>坐标</b></li><li>颜色规律：(i + j) 是偶数 → 白格，是奇数 → 黑格（左上角 (1,1) 是白）</li><li>“能不能铺满”也不用一格一格试：只要 n × m 是偶数就能，奇数就不能</li><li>骨牌永远盖一黑一白，所以“黑白格数必须相等”是<b>不变量</b>——把它写成一个条件就够了</li></ul><pre>int i, j;
+cin &gt;&gt; i &gt;&gt; j;
+if ((i + j) % 2 == 0) cout &lt;&lt; "WHITE" &lt;&lt; endl;   // 白格
+else cout &lt;&lt; "BLACK" &lt;&lt; endl;                    // 黑格
+
+int n, m;
+cin &gt;&gt; n &gt;&gt; m;
+if ((n * m) % 2 == 0) cout &lt;&lt; "YES" &lt;&lt; endl;    // 偶数格，能铺满
+else cout &lt;&lt; "NO" &lt;&lt; endl;</pre></section>
+
+<section class="slide"><div class="kicker">平台最后一页 · 效率</div><h2>1000 万条数据：暴力 1000 万次，折半 24 次</h2><ul class="points"><li><b>暴力查找</b>：从头一个个比，最坏要 1000 万次</li><li><b>折半查找</b>：每次砍一半，2²⁴ ≈ 1677 万 ≥ 1000 万，所以最多 24 次</li><li>差 40 万倍：同一台电脑，一个等半分钟，一个眨眼就完</li><li>所以算法不玄：<b>把次数算出来</b>，谁快谁慢一眼可见</li></ul><div class="box gold"><span class="lb">竞赛考什么</span>不是“能不能算出来”，而是“用多少次算出来”。上节课的 7 次、这节课的 24 次，都是这么算的。</div></section>
+
+<section class="slide"><div class="kicker">本节目标</div><h2>这节课学什么</h2><ul class="points"><li>补上第 3 课欠的那一笔：<b>三个活动分别写成程序</b>（循环、坐标、取余）</li><li>三种思维各压成一行算式：折半 <code>2ᵏ ≥ n</code>、必败 <code>n % 4</code>、染色 <code>(i + j) % 2</code></li><li>两个新工具 <code>%</code> 与 <code>if … else …</code>，再认识 <code>while</code> 循环的骨架</li><li>再闯五关：<b>假币、灯泡、鸡兔同笼、取石子、抽屉原理</b><small>每关都是“先想一想 → 再看答案”，答案后面都跟着能跑的程序</small></li><li>五关共一条路：<b>先手算 → 找规律 → 写算式 → 套分支或循环</b></li></ul></section>
 
 <section class="slide"><div class="kicker">思维一 · 折半</div><h2>猜数字：为什么要 7 次</h2><ul class="points"><li>不折半的话，一个一个问，最坏要问 100 次</li><li>折半问：先问 50，范围立刻只剩 49 个；再问 25……每次砍一半</li><li>100 → 50 → 25 → 13 → 7 → 4 → 2 → 1，一共 <b>7 次</b><small>范围里有 1 个数时，就不用再问了</small></li><li>换成算式：只要 <b>2 的 k 次方 ≥ 100</b>，k 次就够。2⁶ = 64 &lt; 100，2⁷ = 128 ≥ 100，所以是 7 次</li></ul><div class="box gold"><span class="lb">这就是数学思维</span>不是背一个数字，而是抓住“每次砍一半”这个规律，把“要几次”变成“2 的几次方能盖住 100”。</div></section>
 
@@ -82,6 +107,14 @@ if (n % 4 == 0) {
 } else {
     cout &lt;&lt; "先手先取 " &lt;&lt; n % 4 &lt;&lt; " 颗" &lt;&lt; endl;
 }</pre><div class="box gold"><span class="lb">对照第 2 课</span>第 2 课写的是“一条一条往下算”；今天开始，程序可以“看情况选一条路走”了。</div></section>
+
+<section class="slide"><div class="kicker">新工具三 · 认识循环</div><h2>while：同一件事重复做</h2><ul class="points"><li>骨架：<code>while (条件) { 要做的事 }</code>，条件成立就再跑一遍</li><li>三要素缺一不可：<b>起点</b>（先给变量赋值）、<b>条件</b>（什么时候停）、<b>变化</b>（每遍改一点）</li><li>例：算 3 的几次方能盖住 n——p 从 1 开始，每遍乘 3，够大就停</li><li><b>死循环</b>是最常见的错：忘了写变化，页面就一直转（OJ 上判 TLE，0 分）</li></ul><pre>int n, k = 0, p = 1;        // p 是 3 的 k 次方
+cin &gt;&gt; n;
+while (p &lt; n) {             // 还没盖住 n，就再乘一次 3
+    p = p * 3;
+    k = k + 1;
+}
+cout &lt;&lt; k &lt;&lt; endl;          // n = 9 → 2，n = 27 → 3</pre><div class="box"><span class="lb">两个骨架</span><b>if 选路，while 重复</b>——后面五关的程序，只用这两样就能全部写完。</div></section>
 
 <section class="slide"><div class="kicker">读程序</div><h2>跟着分支走一遍</h2><pre>int a = 7, b = 3;
 cout &lt;&lt; a % b &lt;&lt; " " &lt;&lt; a / b &lt;&lt; endl;
@@ -109,11 +142,49 @@ if (______ ) {                        // 补全：这一格是白格
 <section class="slide"><div class="kicker">方法</div><h2>思维题怎么翻译成程序：三步</h2><ul class="points"><li><b>第一步 手算小例子</b>：拿 n = 1、2、3、4、5 一个个试，把答案列出来，规律自然浮出来</li><li><b>第二步 写算式</b>：把规律压成一行，比如“4 的倍数必败”→<code>n % 4 == 0</code></li><li><b>第三步 套分支</b>：算式放进 <code>if</code>，成立走一条，不成立走 <code>else</code>，各自输出题目要的答案</li><li>写完拿自己手算的那几组数据对一遍，对得上再交</li></ul><pre>n       1  2  3  4  5  6  7  8
 n % 4   1  2  3  0  1  2  3  0    ← 4 的倍数这一列是 0（必败）</pre><div class="box gold"><span class="lb">别跳步</span>先想清楚再写代码。跳过手算直接猜，往往是“能跑但答案是错的”。</div></section>
 
-<section class="slide"><div class="kicker">避坑</div><h2>三个最常见的坑</h2><ul class="points"><li><b>把 <code>==</code> 写成 <code>=</code></b>：<code>if (n % 4 = 0)</code> 直接编译错误<small>编译报错时先看这一条，命中率最高</small></li><li><b>该加括号没加</b>：<code>if (i + j % 2 == 0)</code> 先算了 <code>j % 2</code>，颜色判断全反</li><li><b>两条路都输出</b>：忘了写 <code>else</code>，或者 <code>else</code> 后面又接了别的语句，结果两句话一起打印</li><li>还有一条老规矩：变量要先 <code>cin</code> 读进来，再参与判断</li></ul></section>
+<section class="slide"><div class="kicker">再闯一关 · 1 / 5</div><h2>9 枚硬币称 2 次，怎么找出那枚轻的</h2><ul class="points"><li><b>先想一想</b>：天平一次能给出几种结果？（左轻 / 右轻 / 一样重——<b>三种</b>）</li><li>所以称一次能把候选分成 3 堆；称两次最多管 3 × 3 = <b>9</b> 枚</li><li>做法：9 枚分 3、3、3，先称两堆，哪堆轻就锁定那 3 枚；再称其中两枚即可</li><li>换成算式：<b>3ᵏ ≥ n</b>，k 次就够——和折半的 2ᵏ ≥ n 一个模子，只是底数从 2 换成 3</li><li>用第 14 页那段 while 就能算：n = 9 输出 2，n = 27 输出 3</li></ul><pre>k      1    2    3    4     5     6
+3ᵏ     3    9    27   81    243   729</pre><div class="box gold"><span class="lb">底数就是“一次能排除多少”</span>折半是“两种结果”的版本，三分是“三种结果”的版本。天平、猜大小、判断题，本质都是这句话。</div></section>
 
-<section class="slide"><div class="kicker">课堂练习</div><h2>打开 OJ，做第 4 课的题</h2><div class="ojwrap"><a class="ojlink" href="../../oj/#/week/4" target="_blank" rel="noopener">进入信息竞赛 OJ 第 4 课 →</a><div class="ojurl">andrew-pei.github.io/info-edu/olympiad/oj/#/week/4</div></div><ul class="points" style="margin-top:1.4rem"><li>基础任务 100 分：3 道单选、2 道判断、1 道读程序、<b>2 道代码填空</b>、1 道编程</li><li>进阶挑战 100 分：黑白格判定 → 能不能铺满 → n 天后星期几 → 白格比黑格多几个 → 配对求和</li><li>填空和判断都不用写代码，先在脑子里把算式想清楚</li></ul></section>
+<section class="slide"><div class="kicker">再闯一关 · 2 / 5</div><h2>100 盏灯拉 100 次，最后亮着几盏</h2><ul class="points"><li>规则：第 i 轮把所有编号是 i 的倍数的灯拉一下（开 ↔ 关），一开始全灭</li><li><b>先想一想</b>：第 j 号灯被拉了几次？就是 j 的<b>约数个数</b>——奇数次亮，偶数次灭</li><li>约数总是成对出现的（2 × 6 = 12），只有<b>完全平方数</b>多出一个“自己乘自己”的约数</li><li>所以亮的是 1、4、9、16 … 一共 <b>√n 取整</b> 盏；100 盏里亮 10 盏</li></ul><pre>int n, r = 0;
+cin &gt;&gt; n;
+while ((r + 1) * (r + 1) &lt;= n) r = r + 1;   // 找最大的 r 使 r² ≤ n
+cout &lt;&lt; r &lt;&lt; endl;                          // n = 100 → 10</pre><div class="box"><span class="lb">看到“配对”就想落单</span>成对出现的数，只有平方数会剩一个。这类题的钥匙不在代码，在“约数成对”这句话。</div></section>
 
-<section class="slide end"><div class="kicker">本课小结</div><h2>这节课要记住的</h2><ul class="points"><li>折半：每问一次砍掉一半，2ᵏ ≥ n 的最小 k 就是最少次数</li><li>必败局面：每次取 1~3 颗时，4 的倍数是危险位置，先手拿 n % 4 颗</li><li>染色：一块骨牌永远盖一黑一白，黑白不等就一定铺不满</li><li><code>%</code> 求余数，<code>a % b == 0</code> 表示能整除；判断相等用 <code>==</code></li><li><code>if (条件) … else …</code> 分情况走，两条路只走一条</li></ul><div class="box"><span class="lb">下节课</span>第 5 课《多分支与逻辑运算》：一条 <code>if</code> 只有两条路，多条路怎么分开走、条件怎么组合。课后作业：把第 4 课的 9 道基础题做完，进阶题至少过 2 道。</div></section>
+<section class="slide"><div class="kicker">再闯一关 · 3 / 5</div><h2>35 个头、94 只脚，鸡兔各几只</h2><ul class="points"><li><b>先想一想</b>：设鸡 x、兔 y，x + y = 35，2x + 4y = 94——不用硬解，<b>消元</b>更快</li><li>全当鸡算：脚是 2 × 35 = 70；实际多出 94 − 70 = <b>24</b> 只脚，全是兔子多出来的</li><li>每只兔比鸡多 2 只脚，所以兔 = 24 ÷ 2 = <b>12</b> 只，鸡 = 35 − 12 = <b>23</b> 只</li><li>写成算式：<code>d = f − 2h</code>，兔 = <code>d / 2</code>，鸡 = <code>h − 兔</code>；d 必须是偶数、不能为负</li></ul><pre>int h, f;
+cin &gt;&gt; h &gt;&gt; f;
+int d = f - 2 * h;                  // 多出来的脚，全是兔子的
+if (d &lt; 0 || d % 2 != 0 || d / 2 &gt; h) {
+    cout &lt;&lt; "无解" &lt;&lt; endl;
+} else {
+    int rabbit = d / 2;
+    cout &lt;&lt; h - rabbit &lt;&lt; " " &lt;&lt; rabbit &lt;&lt; endl;   // 先鸡后兔
+}</pre><div class="box gold"><span class="lb">别忘了判“有没有解”</span>数学上要问“这组数据合理吗”，程序里就是先检查 d 是否为负、是否为奇数。</div></section>
+
+<section class="slide"><div class="kicker">再闯一关 · 4 / 5</div><h2>每次拿 1~m 颗，先手还赢吗</h2><ul class="points"><li><b>先想一想</b>：21 颗、每次 1~3 颗时答案是“凑 4”；4 是 3 + 1，也就是 <b>m + 1</b></li><li>换成任意 m：你能凑出的安全周期永远是 <b>m + 1</b></li><li>所以判断只剩一句 <code>n % (m + 1)</code>：等于 0 先手必败，否则先拿这么多颗</li><li>验证：m = 3、n = 21 → 21 % 4 = 1（先拿 1 颗）；m = 5、n = 12 → 12 % 6 = 0（先手必败）</li></ul><pre>int n, m;
+cin &gt;&gt; n &gt;&gt; m;
+if (n % (m + 1) == 0) {
+    cout &lt;&lt; "后手必胜" &lt;&lt; endl;
+} else {
+    cout &lt;&lt; "先手先取 " &lt;&lt; n % (m + 1) &lt;&lt; " 颗" &lt;&lt; endl;
+}</pre><div class="box"><span class="lb">不要背答案</span>要背的是“<b>找那个凑得出来的周期</b>”。题目一改，周期跟着改，思路不动。</div></section>
+
+<section class="slide"><div class="kicker">再闯一关 · 5 / 5</div><h2>至少几个人，才能保证有两人同月出生</h2><ul class="points"><li><b>先想一想</b>：问的是“<b>保证</b>”，那就要看最坏情况能撑多久</li><li>最坏：12 个人的生日分别落在 12 个不同的月份，一个都不重</li><li>第 <b>13</b> 个人不管生在哪个月，都会撞上已经占了的月份</li><li>这就是抽屉原理：12 个抽屉放 13 个苹果，必有一个抽屉放两个</li><li>程序里更好写：答案是阈值，判断 <code>n &gt;= 13</code> 就行，不用一个一个数</li></ul><pre>int n;
+cin &gt;&gt; n;
+if (n &gt;= 13) cout &lt;&lt; "YES" &lt;&lt; endl;   // 一定有两人同月
+else cout &lt;&lt; "NO" &lt;&lt; endl;</pre><div class="box gold"><span class="lb">“保证”类问题的套路</span>先算最坏情况能撑多久，撑破的那一刻就是答案。这和前几关“凑周期”“找不变量”是同一种思维。</div></section>
+
+<section class="slide"><div class="kicker">五关连起来看</div><h2>五道题，一套动作</h2><pre>题目        想清楚的那句话        算式              程序
+假币        一次三种结果          3ᵏ ≥ n            循环算次数
+灯泡        约数成对，平方数落单  亮 ⌊√n⌋ 盏        循环找平方根
+鸡兔同笼    消元：多的脚全是兔    兔 = (f − 2h) / 2  分支判有没有解
+取石子      凑 m + 1              n % (m + 1)        分支
+抽屉原理    最坏情况先撑满 12 个   13 &gt; 12            分支</pre><ul class="points" style="margin-top:.8rem"><li>五道题都不是“多写代码”解决的，而是先说清一句<b>人话</b>，再把这句话翻成算式</li><li>翻成算式之后，剩下的只有两种结构：<b>要么分情况（if），要么重复做（while）</b></li></ul><div class="box gold"><span class="lb">一句话记住</span>先找不变量和周期，再写算式，最后套 if 或 while。</div></section>
+
+<section class="slide"><div class="kicker">避坑</div><h2>三个最常见的坑</h2><ul class="points"><li><b>把 <code>==</code> 写成 <code>=</code></b>：<code>if (n % 4 = 0)</code> 直接编译错误<small>编译报错时先看这一条，命中率最高</small></li><li><b>该加括号没加</b>：<code>if (i + j % 2 == 0)</code> 先算了 <code>j % 2</code>，颜色判断全反</li><li><b>两条路都输出</b>：忘了写 <code>else</code>，或者 <code>else</code> 后面又接了别的语句，结果两句话一起打印</li><li>用 <code>while</code> 时忘了写“变化”，条件永远成立，就成了死循环</li></ul></section>
+
+<section class="slide"><div class="kicker">课堂练习</div><h2>打开 OJ，做第 4 课的题</h2><div class="ojwrap"><a class="ojlink" href="../../oj/#/week/4" target="_blank" rel="noopener">进入信息竞赛 OJ 第 4 课 →</a><div class="ojurl">andrew-pei.github.io/info-edu/olympiad/oj/#/week/4</div></div><ul class="points" style="margin-top:1.4rem"><li>基础任务 100 分：3 道单选、2 道判断、1 道读程序、<b>2 道代码填空</b>、1 道编程</li><li>进阶挑战 100 分：黑白格判定 → 能不能铺满 → n 天后星期几 → 白格比黑格多几个 → 配对求和</li><li>今天讲的五关，和进阶里的题是同一套思路：先找规律，再写算式</li></ul></section>
+
+<section class="slide end"><div class="kicker">本课小结</div><h2>这节课要记住的</h2><ul class="points"><li>第 3 课的三个活动都有程序写法：猜数字 → <code>while</code> 折半，宝石 → <code>n % 4</code>，棋盘 → <code>(i + j) % 2</code>、铺满看 <code>n × m</code> 的奇偶</li><li>折半 <b>2ᵏ ≥ n</b>，三分 <b>3ᵏ ≥ n</b>——底数变了，思路不变</li><li>必败局面：每次 1~m 颗时安全周期是 <b>m + 1</b>，看 <code>n % (m + 1)</code></li><li>约数成对，只有完全平方数落单；问“保证”就看最坏情况</li><li>两个骨架：<b>if 选路、while 重复</b>；判断相等用 <code>==</code></li></ul><div class="box"><span class="lb">下节课与作业</span>第 5 课《多分支与逻辑运算》：一条 <code>if</code> 只有两条路，多条路怎么分开走、条件怎么组合。作业：第 4 课基础 9 题做完、进阶至少过 2 题；挑战题——n 级台阶，每次上 1 级或 2 级，有多少种走法？想想为什么答案会是斐波那契数列。</div></section>
 
 <script>
   const slides=document.querySelectorAll('.slide'); let cur=0;
