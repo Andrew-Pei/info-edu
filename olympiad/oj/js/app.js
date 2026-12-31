@@ -90,6 +90,8 @@
   function unlockCheck(weekId) {
     if (!Store.settings.sequentialUnlock || weekId <= 1) return true;
     var prev = weekById(weekId - 1);
+    // 上一课没有配套题库（例如只做课堂互动平台的课）时直接开放，避免因缺号卡住
+    if (!prev) return true;
     // 解锁只看基础任务，进阶题不拦人
     var basic = prev.problems.filter(function (p) { return !p.adv; });
     var got = basic.reduce(function (a, p) { return a + scoreOf(p.id); }, 0);
@@ -282,7 +284,10 @@
         (locked ? '<div class="wc-lock">未解锁</div>' : '') + '</a>';
     }).join('');
     var body = '<section class="hero"><div class="hero-txt"><h1>信息竞赛入门</h1>' +
-      '<div class="hero-actions"><a class="btn primary" href="#/week/' + Math.min(allWeeks.length, allWeeks.findIndex(function (w) { var p = weekBasicStats(w, sub); return p.done < p.total; }) + 1 || 1) + '">继续学习</a>' +
+      '<div class="hero-actions"><a class="btn primary" href="#/week/' + (function () {
+        var next = allWeeks.find(function (w) { var st = weekBasicStats(w, sub); return st.done < st.total; });
+        return (next || allWeeks[allWeeks.length - 1]).id;
+      })() + '">继续学习</a>' +
       '<a class="btn ghost" href="#/progress">成绩</a></div></div>' +
       '<div class="hero-stats"><div><b>' + pg.solved + '</b><span>通过题数</span></div><div><b>' + pg.score + '</b><span>累计得分</span></div>' +
       '<div><b>' + Math.round(pg.score / pg.max * 100) + '%</b><span>课程进度</span></div></div></section>' +
@@ -313,8 +318,15 @@
     var body = '<div class="crumb"><a href="#/home">课程</a> / 第 ' + w.id + ' 周</div>' +
       '<section class="week-head"><div><span class="tag big-tag">' + (w.exam ? '阶段测评' : 'W' + String(w.id).padStart(2, '0')) + '</span>' +
       '<h1>' + esc(w.title) + '</h1><p class="muted">' + esc(w.topic) + '</p></div>' +
-      '<a class="btn ghost" href="#/week/' + (w.id > 1 ? w.id - 1 : 1) + '">上一周</a>' +
-      '<a class="btn ghost" href="#/week/' + (w.id < 16 ? w.id + 1 : 16) + '">下一周</a></section>' +
+      (function () {
+        // 按实际存在的课程取前后一课，缺号（如只做平台的课）时也不会跳到空页面
+        var ids = allWeeks.map(function (x) { return x.id; }).sort(function (a, b) { return a - b; });
+        var pos = ids.indexOf(w.id);
+        var before = pos > 0 ? ids[pos - 1] : null;
+        var after = pos >= 0 && pos < ids.length - 1 ? ids[pos + 1] : null;
+        return (before ? '<a class="btn ghost" href="#/week/' + before + '">上一课</a>' : '') +
+          (after ? '<a class="btn ghost" href="#/week/' + after + '">下一课</a>' : '');
+      })() + '</section>' +
       '<section class="knowledge no-copy"><h2>知识点</h2><ul>' + w.knowledge.map(function (k) { return '<li>' + mdInline(k) + '</li>'; }).join('') + '</ul></section>' +
       '<section class="section"><div class="section-head"><h2>基础任务</h2><span class="muted">' + basics.length + ' 题 · ' + basics.reduce(function (a, p) { return a + p.points; }, 0) + ' 分</span></div>' +
       '<div class="prob-list">' + basics.map(probRow).join('') + '</div></section>' +

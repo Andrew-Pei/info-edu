@@ -286,6 +286,350 @@ module.exports = {
           solution: '#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int a, b;\n    cin >> a >> b;\n    cout << b - 2 * a << endl;\n    return 0;\n}',
           analysis: '设 x 年后满足条件，那么 b + x = 2 × (a + x)，展开得 b + x = 2a + 2x，所以 x = b - 2a。把式子算出来直接输出即可。' }
       ]
+    },
+{
+  "id": 4,
+  "title": "数学思维与分支判断",
+  "topic": "折半 · 周期与必败 · 黑白染色 · % 与 if",
+  "knowledge": [
+    "数学思维先想清楚，再让程序去算：折半、周期、染色都能把游戏变成算式",
+    "折半：每问一次砍掉一半，满足 2^k ≥ n 的最小 k 就是最少次数（100 个数最多 7 次）",
+    "必败局面：每次取 1~3 颗时，把局面凑成 4 的倍数，就能一直“跟着走”，n % 4 就是先手第一步该取几颗",
+    "染色：1×2 骨牌永远盖一黑一白，所以黑白格数不相等时一定铺不满",
+    "新工具 %：求余数，n % 4 == 0 表示 n 是 4 的倍数",
+    "新工具 if/else：if (条件) 成立走前面，否则走 else；比较相等要写 ==，= 是赋值"
+  ],
+  "problems": [
+    {
+      "id": "c4-1",
+      "type": "choice",
+      "title": "猜数最少几次",
+      "points": 10,
+      "desc": "1 到 100 之间有一个整数，你每次报一个数，只被告知“大了”“小了”或“对了”。最少问几次，才能保证一定猜中？",
+      "options": [
+        "6 次",
+        "7 次",
+        "8 次",
+        "50 次"
+      ],
+      "answer": 1,
+      "analysis": "每问一次就把范围砍掉一半：100 → 50 → 25 → 13 → 7 → 4 → 2 → 1，一共 7 次。也可以看 2 的幂：2⁶ = 64 < 100，2⁷ = 128 ≥ 100，所以 7 次就够。"
+    },
+    {
+      "id": "c4-2",
+      "type": "choice",
+      "title": "21 颗宝石的第一步",
+      "points": 10,
+      "desc": "桌上有 21 颗宝石，两人轮流拿，每次可以拿 1~3 颗，谁拿到最后一颗谁赢。先手第一次应该拿几颗，才能保证取胜？",
+      "options": [
+        "1 颗",
+        "2 颗",
+        "3 颗",
+        "先手无论怎么拿都会输"
+      ],
+      "answer": 0,
+      "analysis": "21 = 4 × 5 + 1。先手先拿 1 颗，之后对方拿 x 颗，你就拿 4 - x 颗，每一轮两人合计正好拿走 4 颗，最后第 21 颗一定落在你手上。先手第一步要拿的颗数就是 21 % 4 = 1。"
+    },
+    {
+      "id": "c4-3",
+      "type": "choice",
+      "title": "切掉两格还能铺满吗",
+      "points": 10,
+      "desc": "8×8 的棋盘切掉左上角、右下角两个格子，还剩 62 格。用 31 块 1×2 骨牌（每块正好盖住相邻的两格）能不能正好铺满？",
+      "options": [
+        "能，62 是偶数，一定能铺满",
+        "不能，切掉的两个角同色，剩下的黑白格数不相等",
+        "能，从边上一块一块往里铺就行",
+        "不能，因为棋盘太大，铺到中途一定不够"
+      ],
+      "answer": 1,
+      "analysis": "相邻的两格一定一黑一白，所以一块骨牌永远盖住一黑一白。8×8 棋盘原来黑白各 32 格；左上角和右下角在棋盘上是同一种颜色，切掉后剩白 30 黑 32（或反过来），配不成 31 对，所以一定铺不满。这就是“染色”找不变量的思路。"
+    },
+    {
+      "id": "c4-4",
+      "type": "judge",
+      "title": "n 天后的星期几",
+      "points": 10,
+      "desc": "今天是星期三，想知道 n 天后是星期几，可以用 (3 - 1 + n) % 7 + 1 这个式子算出来。",
+      "answer": true,
+      "analysis": "一星期 7 天一个循环。先把星期编号减 1 变成从 0 开始，加上 n 天，对 7 取余，再加 1 还原成 1~7。n = 0 时算出 (3-1+0) % 7 + 1 = 3，还是星期三，说明式子对得上。"
+    },
+    {
+      "id": "c4-5",
+      "type": "judge",
+      "title": "= 和 ==",
+      "points": 10,
+      "desc": "要判断 n 是不是 4 的倍数，写成 if (n % 4 = 0) 和写成 if (n % 4 == 0) 效果一样。",
+      "answer": false,
+      "analysis": "= 是赋值（把右边的值存到左边），== 才是比较相等。写成 n % 4 = 0，编译时就会报错，程序根本跑不起来。判断“是不是”一律用 ==。"
+    },
+    {
+      "id": "c4-6",
+      "type": "output",
+      "title": "读程序：取余与分支",
+      "points": 10,
+      "desc": "写出下面程序的运行结果（每一行输出都要写出来）。",
+      "snippet": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int a = 7, b = 3;\n    cout << a % b << \" \" << a / b << endl;\n    if (a % b == 0) cout << \"能整除\" << endl;\n    else cout << \"不能整除\" << endl;\n    return 0;\n}",
+      "answer": "1 2\n不能整除",
+      "analysis": "7 % 3 = 1（余数），7 / 3 = 2（两个整数相除只留整数部分）。条件 1 == 0 不成立，所以走 else，输出“不能整除”。"
+    },
+    {
+      "id": "c4-7",
+      "type": "fill",
+      "title": "填空：4 的倍数",
+      "points": 10,
+      "desc": "下面是“21 颗宝石，先手是否必败”的判断程序。把横线处补全，让程序判断 n 是不是 4 的倍数。只填横线里的条件，不要写分号。",
+      "snippet": "int n;\ncin >> n;\nif (____) {                       // 补全：n 是 4 的倍数\n    cout << \"后手必胜\" << endl;\n} else {\n    cout << \"先手先取 \" << n % 4 << \" 颗\" << endl;\n}",
+      "answer": [
+        "n%4==0",
+        "n % 4 == 0"
+      ],
+      "analysis": "n 是 4 的倍数，就是 n 除以 4 的余数为 0，写成 n % 4 == 0。注意比较相等用 ==，别写成 =。"
+    },
+    {
+      "id": "c4-8",
+      "type": "fill",
+      "title": "填空：这一格是什么颜色",
+      "points": 10,
+      "desc": "棋盘的格子按行、列编号，左上角 (1,1) 是白格，黑白相间。下面程序要判断第 i 行第 j 列是不是白格，请补全横线处的条件。只填条件，不要写分号。",
+      "snippet": "int i, j;\ncin >> i >> j;\nif (____) {                       // 补全：这一格是白格\n    cout << \"WHITE\" << endl;\n} else {\n    cout << \"BLACK\" << endl;\n}",
+      "answer": [
+        "(i+j)%2==0",
+        "0==(i+j)%2"
+      ],
+      "analysis": "白格的行号与列号之和是偶数：(1,1) 得 2，(1,2) 得 3 是黑格。所以条件是 (i + j) % 2 == 0。括号不能丢，写成 i + j % 2 == 0 就先算 j % 2 了。"
+    },
+    {
+      "id": "c4-9",
+      "type": "code",
+      "title": "先手取几颗",
+      "points": 20,
+      "desc": "桌上有 n 颗宝石，两人轮流拿，每次可以拿 1~3 颗，谁拿到最后一颗谁赢。问先手有没有必胜策略：有的话，输出先手第一次应该拿的颗数；没有（先手必败）输出 0。\n输入格式：一行，一个整数 n（1 ≤ n ≤ 1000）。\n输出格式：一个整数。",
+      "snippet": "输入：21\n输出：1",
+      "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int n;\n    cin >> n;\n    // n 除以 4 的余数就是先手第一步该拿的颗数；余数是 0 说明先手必败\n\n    return 0;\n}",
+      "tests": [
+        {
+          "in": "21\n"
+        },
+        {
+          "in": "4\n"
+        },
+        {
+          "in": "1\n"
+        },
+        {
+          "in": "2\n"
+        },
+        {
+          "in": "3\n"
+        },
+        {
+          "in": "5\n"
+        },
+        {
+          "in": "100\n"
+        },
+        {
+          "in": "999\n"
+        },
+        {
+          "in": "7\n"
+        }
+      ],
+      "solution": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int n;\n    cin >> n;\n    cout << n % 4 << endl;\n    return 0;\n}",
+      "analysis": "每次两人合计能凑成 4 颗，所以 4 的倍数是“谁轮到谁倒霉”的位置。n % 4 不为 0 时，先手先取 n % 4 颗，把 4 的倍数留给对手；n % 4 == 0 时怎么拿都被对手凑成 4，先手必败，输出 0。"
+    },
+    {
+      "id": "c4-a1",
+      "type": "code",
+      "adv": true,
+      "title": "黑白格判定",
+      "points": 20,
+      "desc": "棋盘上每个格子按行、列编号，左上角 (1,1) 是白格，黑白相间。输入一个格子的行号 i 和列号 j，判断它是白格还是黑格：白格输出 WHITE，黑格输出 BLACK。\n输入格式：一行，两个整数 i、j（1 ≤ i, j ≤ 8）。\n输出格式：一行，WHITE 或 BLACK。",
+      "snippet": "输入：1 2\n输出：BLACK",
+      "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int i, j;\n    cin >> i >> j;\n    // 行号 + 列号是偶数 → 白格，否则黑格\n\n    return 0;\n}",
+      "tests": [
+        {
+          "in": "1 1\n"
+        },
+        {
+          "in": "1 2\n"
+        },
+        {
+          "in": "8 8\n"
+        },
+        {
+          "in": "2 3\n"
+        },
+        {
+          "in": "4 5\n"
+        },
+        {
+          "in": "8 1\n"
+        },
+        {
+          "in": "3 4\n"
+        },
+        {
+          "in": "5 5\n"
+        }
+      ],
+      "solution": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int i, j;\n    cin >> i >> j;\n    if ((i + j) % 2 == 0) cout << \"WHITE\" << endl;\n    else cout << \"BLACK\" << endl;\n    return 0;\n}",
+      "analysis": "相邻格子颜色相反，所以颜色只由 i + j 的奇偶决定：(1,1) 和是 2，白；(1,2) 和是 3，黑。记住括号：(i + j) % 2 == 0。"
+    },
+    {
+      "id": "c4-a2",
+      "type": "code",
+      "adv": true,
+      "title": "能不能铺满",
+      "points": 20,
+      "desc": "有一块 n 行 m 列的棋盘，要用 1×2 的骨牌（每块正好盖住相邻两格）把所有格子盖满，不能重叠、不能露格。判断能不能做到：能输出 YES，不能输出 NO。\n输入格式：一行，两个整数 n、m（1 ≤ n, m ≤ 1000）。\n输出格式：一行，YES 或 NO。",
+      "snippet": "输入：3 3\n输出：NO",
+      "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int n, m;\n    cin >> n >> m;\n    // 一块骨牌盖 2 格：总格数是偶数才可能铺满\n\n    return 0;\n}",
+      "tests": [
+        {
+          "in": "8 8\n"
+        },
+        {
+          "in": "3 3\n"
+        },
+        {
+          "in": "1 2\n"
+        },
+        {
+          "in": "5 7\n"
+        },
+        {
+          "in": "1 1\n"
+        },
+        {
+          "in": "1000 1000\n"
+        },
+        {
+          "in": "2 3\n"
+        },
+        {
+          "in": "999 1000\n"
+        }
+      ],
+      "solution": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int n, m;\n    cin >> n >> m;\n    if (n * m % 2 == 0) cout << \"YES\" << endl;\n    else cout << \"NO\" << endl;\n    return 0;\n}",
+      "analysis": "一块骨牌占 2 格，所以总格数必须是偶数；只要行数或列数有一个是偶数，就能沿着那一个方向一路铺过去，所以“总格数是偶数”既是必要条件也是充分条件。"
+    },
+    {
+      "id": "c4-a3",
+      "type": "code",
+      "adv": true,
+      "title": "n 天后星期几",
+      "points": 20,
+      "desc": "今天是星期 k（1 表示星期一，7 表示星期日）。请问 n 天后是星期几？\n输入格式：一行，两个整数 k 和 n（1 ≤ k ≤ 7，0 ≤ n ≤ 1000000000）。\n输出格式：一个整数（1~7）。",
+      "snippet": "输入：3 1\n输出：4",
+      "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int k, n;\n    cin >> k >> n;\n    // 星期 7 天一个循环：先减 1，加 n 天，取余 7，再加 1\n\n    return 0;\n}",
+      "tests": [
+        {
+          "in": "3 0\n"
+        },
+        {
+          "in": "3 7\n"
+        },
+        {
+          "in": "3 1\n"
+        },
+        {
+          "in": "7 1\n"
+        },
+        {
+          "in": "1 6\n"
+        },
+        {
+          "in": "1 1000000000\n"
+        },
+        {
+          "in": "6 15\n"
+        },
+        {
+          "in": "2 100\n"
+        }
+      ],
+      "solution": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int k, n;\n    cin >> k >> n;\n    cout << (k - 1 + n) % 7 + 1 << endl;\n    return 0;\n}",
+      "analysis": "一周 7 天是周期。把星期编号减 1 变成 0~6，加上 n 天，对 7 取余，再加 1 变回 1~7。n 最大到 10 亿也照算不误，因为取余先把大数压回 0~6。"
+    },
+    {
+      "id": "c4-a4",
+      "type": "code",
+      "adv": true,
+      "title": "白格比黑格多几个",
+      "points": 20,
+      "desc": "一块 n 行 n 列的棋盘，左上角 (1,1) 是白格，黑格白格相间。问白格比黑格多几个？输出这个差值（可能是 0）。\n输入格式：一行，一个整数 n（1 ≤ n ≤ 1000）。\n输出格式：一个整数。",
+      "snippet": "输入：3\n输出：1",
+      "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int n;\n    cin >> n;\n    // 先想 n 是偶数、奇数两种情况，再看四个角是什么颜色\n\n    return 0;\n}",
+      "tests": [
+        {
+          "in": "1\n"
+        },
+        {
+          "in": "2\n"
+        },
+        {
+          "in": "3\n"
+        },
+        {
+          "in": "4\n"
+        },
+        {
+          "in": "8\n"
+        },
+        {
+          "in": "999\n"
+        },
+        {
+          "in": "1000\n"
+        },
+        {
+          "in": "7\n"
+        }
+      ],
+      "solution": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int n;\n    cin >> n;\n    if (n * n % 2 == 1) cout << 1 << endl;\n    else cout << 0 << endl;\n    return 0;\n}",
+      "analysis": "n 是偶数时黑白一样多，差 0；n 是奇数时总格数是奇数，白格开头白格结尾，四个角全是白格，白格正好多 1 个。所以只要看 n×n 是奇数还是偶数。"
+    },
+    {
+      "id": "c4-a5",
+      "type": "code",
+      "adv": true,
+      "title": "配对求和",
+      "points": 20,
+      "desc": "求 1 + 2 + 3 + … + n 的和。\n输入格式：一行，一个整数 n（1 ≤ n ≤ 1000000000）。\n输出格式：一个整数，表示这个和。\n提示：n 到 10 亿时答案接近 5×10¹⁷，`int` 存不下，要用 `long long`。",
+      "snippet": "输入：10\n输出：55",
+      "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    long long n;\n    cin >> n;\n    // 配对：1+n、2+(n-1)……一共 n/2 对，每对都是 n+1\n\n    return 0;\n}",
+      "tests": [
+        {
+          "in": "1\n"
+        },
+        {
+          "in": "2\n"
+        },
+        {
+          "in": "10\n"
+        },
+        {
+          "in": "100\n"
+        },
+        {
+          "in": "1000000000\n"
+        },
+        {
+          "in": "999999999\n"
+        },
+        {
+          "in": "123456789\n"
+        },
+        {
+          "in": "500000000\n"
+        }
+      ],
+      "solution": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    long long n;\n    cin >> n;\n    cout << n * (n + 1) / 2 << endl;\n    return 0;\n}",
+      "analysis": "把首尾配对：1 + n、2 + (n-1)……每对都是 n+1，一共 n/2 对，所以总和是 n × (n + 1) ÷ 2。10 亿 × 10 亿已经是 10¹⁸ 量级，超过 int 的 21 亿，必须两边都用 long long。"
     }
+  ]
+}
   ]
 };
