@@ -34,7 +34,7 @@
     color:var(--accent);font-size:13.5px;font-weight:700}
   .moves button:hover{background:var(--accent);color:#fff}
   .moves button:disabled{opacity:.35;cursor:not-allowed;background:#fff;color:var(--accent)}
-  .now{font-size:13px;margin:7px 0 2px}
+  .now{font-size:13px;margin:7px 0 2px;white-space:nowrap}
   .now b{color:var(--accent)}
   .msg{min-height:1.6em;font-size:14px;font-weight:700;color:#16a34a}
   .msg.bad{color:#dc2626}
@@ -89,7 +89,7 @@
       <button data-k="2">报 2 个</button>
       <button data-k="3">报 3 个</button>
     </div>
-    <div class="now">现在报到 <b id="last">0</b>，轮到 <b id="turn">你</b></div>
+    <div class="now">现在报到 <b id="last">0</b> · 轮到<b id="turn">你</b></div>
     <div class="msg" id="msg"></div>
   </div>
 
