@@ -22,7 +22,7 @@
 
   .buckets{display:flex;gap:22px;justify-content:center;align-items:flex-end;padding:0}
   .bk{width:104px;text-align:center}
-  .glass{position:relative;height:104px;border:2px solid #cfd6df;border-top:none;
+  .glass{position:relative;height:88px;border:2px solid #cfd6df;border-top:none;
     border-radius:0 0 14px 14px;background:linear-gradient(#fbfcfd,#fff);overflow:hidden}
   .water{position:absolute;left:0;right:0;bottom:0;height:0;transition:height .35s ease;
     background:linear-gradient(180deg,#93c5fd,#3b82f6)}
@@ -35,25 +35,25 @@
   .goal b{color:#16a34a}
 
   .ops{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px}
-  .ops button{padding:5px 4px;border-radius:9px;border:1px solid var(--line);background:#fff;
+  .ops button{padding:4px 3px;border-radius:9px;border:1px solid var(--line);background:#fff;
     font-size:12.5px;color:#333}
   .ops button:hover{border-color:var(--accent);color:var(--accent)}
   .ops button:disabled{opacity:.4;cursor:not-allowed}
-  .steps{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
+  .steps{font-size:12.5px;color:var(--muted);text-align:center;margin-top:6px}
   .steps b{color:var(--fg);font-size:15px}
   .msg{min-height:1.5em;font-size:13.5px;font-weight:700;color:#16a34a;text-align:center;margin-top:2px}
   .msg.bad{color:#dc2626}
   .side h2{font-size:12.5px;letter-spacing:.12em;color:var(--muted);font-weight:700;margin-bottom:8px}
-  .log{font-size:12px;color:#444;max-height:150px;overflow:auto;line-height:1.7}
+  .log{font-size:12px;color:#444;max-height:104px;overflow:auto;line-height:1.7}
   .log i{color:var(--muted);font-style:normal}
 
-  .ask{margin-top:8px;border:1px dashed #c7d7fb;background:#f7f9ff;border-radius:10px;padding:8px 12px}
-  .ask .q{font-size:12.8px;color:#334155}
+  .ask{margin-top:8px;border:1px dashed #c7d7fb;background:#f7f9ff;border-radius:10px;padding:7px 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .ask .q{flex:1 1 auto;font-size:12.8px;color:#334155}
   .ask b{color:var(--accent)}
-  .ask .go{margin-top:8px;padding:7px 15px;border-radius:999px;border:1px solid var(--accent);
+  .ask .go{margin-top:0;flex:0 0 auto;padding:6px 14px;border-radius:999px;border:1px solid var(--accent);
     background:#fff;color:var(--accent);font-size:13px;font-weight:700}
   .ask .go:hover{background:var(--accent);color:#fff}
-  .ans{display:none;margin-top:10px;padding-top:10px;border-top:1px solid #dbe4ff;font-size:13.5px;line-height:1.85}
+  .ans{display:none;flex:1 1 100%;margin-top:6px;padding-top:8px;border-top:1px solid #dbe4ff;font-size:12.5px;line-height:1.75;max-height:150px;overflow:auto}
   .ans.show{display:block}
   .ans ol{margin:4px 0 0 1.25em}
   .ans li{margin-bottom:2px}
@@ -122,22 +122,10 @@
   <div class="q">先想一想：为什么 3 升和 5 升<b>一定能</b>量出 4 升？如果换成 4 升桶和 6 升桶，还能量出 4 升吗？</div>
   <button class="go" id="go">我想好了，看答案</button>
   <div class="ans" id="ans">
-    <b>最少 6 步</b>（一步一步照着做就能量出 4 升）：
-    <ol>
-      <li>装满 5 升桶（这时 5 升桶 5 升，3 升桶 0 升）</li>
-      <li>5 升往 3 升里倒，3 升装满就停——5 升桶里剩 <b>2 升</b></li>
-      <li>倒空 3 升桶</li>
-      <li>把 5 升桶里那 2 升倒进 3 升桶（3 升桶里 2 升）</li>
-      <li>再装满 5 升桶</li>
-      <li>5 升往 3 升里倒，只差 1 升就满——倒过去 1 升，<b>5 升桶里正好 4 升</b></li>
-    </ol>
-    <p style="margin-top:6px">为什么一定能：3 和 5 的最大公因数是 <b>1</b>，而 4 是 1 的倍数，所以量得出来。换成 4 升和 6 升就不行了——它们的公因数是 2，只能量出 2、4、6 这些“2 的倍数”，4 升恰好可以；但要量 1 升、3 升就永远不行。</p>
-    <p style="margin-top:6px"><b>一句话判定</b>：目标 c 能倒出来 ⟺ <code>c ≤ 大桶容量</code> 且 <code>c % 最大公因数 == 0</code>。</p>
+    <b>最少 6 步</b>：装满 5 → 倒满 3（5 桶剩 2）→ 倒空 3 → 把 2 倒进 3 → 再装满 5 → 5 往 3 里倒 1 升，<b>5 桶正好 4 升</b>。
+    判定一句话：<code>c ≤ 大桶容量</code> 且 <code>c % gcd(a, b) == 0</code> —— 所以 3 和 5 能量出 4，4 和 6 能量出 2、4，量不出 1。
     <button class="play" id="play">照最快的方法倒一遍</button>
-    <div class="code">
-      <pre><span class="l" data-n="1">int a, b, c;</span><span class="l" data-n="2">cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;              // 两个桶的容量、要量的水量</span><span class="l" data-n="3">int g = 1;</span><span class="l" data-n="4">for (int i = 1; i &lt;= a &amp;&amp; i &lt;= b; i = i + 1) {</span><span class="l" data-n="5">    if (a % i == 0 &amp;&amp; b % i == 0) {</span><span class="l" data-n="6">        g = i;                    // 一直换，最后留下的就是最大公因数</span><span class="l" data-n="7">    }</span><span class="l" data-n="8">}</span><span class="l" data-n="9">int big = a &gt; b ? a : b;       // 大桶：能装多少水的上限</span><span class="l" data-n="10">if (c &gt; 0 &amp;&amp; c &lt;= big &amp;&amp; c % g == 0) {</span><span class="l" data-n="11">    cout &lt;&lt; "YES" &lt;&lt; endl;</span><span class="l" data-n="12">} else {</span><span class="l" data-n="13">    cout &lt;&lt; "NO" &lt;&lt; endl;</span><span class="l" data-n="14">}</span></pre>
-      <div class="cap2">输入 3 5 4 输出 YES；输入 4 6 3 输出 NO。</div>
-    </div>
+  </div>
   </div>
 </div>
 
