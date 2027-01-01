@@ -22,6 +22,8 @@
   ul.points li { font-size:1.15rem; line-height:1.6; margin-bottom:.8rem; padding-left:1.65em; position:relative; }
   ul.points li::before { content:""; position:absolute; left:0; top:.6em; width:.5em; height:.5em; background:var(--accent); border-radius:50%; }
   ul.points li b { color:var(--accent); font-weight:600; }
+  .slide ul.points li, .slide p, .slide .box { overflow-wrap:break-word; max-width:100%; }
+  .slide { max-width:100vw; }
   ul.points li small { display:block; font-size:.9rem; color:var(--muted); line-height:1.5; margin-top:.1rem; }
   .box { margin-top:1.3rem; padding:1rem 1.4rem; background:var(--soft); border-left:3px solid var(--accent); font-size:1.02rem; color:#444; line-height:1.7; max-width:48em; }
   .box .lb { display:block; font-size:.8rem; letter-spacing:.2em; color:var(--accent); margin-bottom:.35rem; font-weight:600; }
@@ -64,9 +66,14 @@
   .sub { margin-top:1.6rem; font-size:1.05rem; color:var(--muted); letter-spacing:.1em; }
   /* 注意：ojwrap 直接挂在 section.slide 上，这里不能再写 display:flex，否则会盖过 .slide{display:none}，让这页叠在每页下面 */
   .ojwrap { flex-direction:column; align-items:flex-start; }
-  .ojlink { display:inline-flex; align-items:center; padding:1.1rem 2.2rem; background:var(--accent); color:#fff; font-size:1.4rem; font-weight:600; text-decoration:none; border-radius:10px; }
+  /* 蓝色入口按钮：不用 flex，改成行内块 + 强制白字，任何字体/浏览器下文字都不会丢 */
+  .ojlink { display:inline-block; padding:1.05rem 2.2rem; background:var(--accent); color:#fff;
+    -webkit-text-fill-color:#fff; font-size:1.4rem; font-weight:600; line-height:1.35;
+    text-decoration:none; border-radius:10px; white-space:nowrap; max-width:100%; box-sizing:border-box; }
+  .ojlink span { color:#fff; -webkit-text-fill-color:#fff; }
   .ojlink:hover { filter:brightness(1.08); }
-  .ojurl { margin-top:1rem; font-size:.95rem; color:var(--muted); }
+  .ojurl { margin-top:1rem; font-size:.95rem; color:var(--muted);
+    max-width:100%; overflow-wrap:anywhere; word-break:break-all; }   /* 长网址在窄窗口不许把版面撑宽 */
   #progress { position:fixed; top:0; left:0; height:3px; background:var(--accent); transition:width .3s; z-index:10; }
   #pager { position:fixed; bottom:1.6rem; right:2.4rem; font-size:.85rem; color:var(--muted); letter-spacing:.1em; z-index:10; }
   #nav { position:fixed; bottom:1.2rem; left:2.4rem; z-index:10; display:flex; gap:.6rem; }
@@ -285,7 +292,7 @@ cout &lt;&lt; ans &lt;&lt; endl;</pre><div class="box"><span class="lb">连到 O
 鸡兔同笼    消元：多的脚全是兔    兔 = (f − 2h) / 2  分支判有没有解
 取石子      凑 m + 1              n % (m + 1)        分支
 抽屉原理    最坏情况先撑满 12 个   13 &gt; 12            分支</pre><ul class="points" style="margin-top:.8rem"><li>五道题都不是“多写代码”解决的，而是先说清一句<b>人话</b>，再把这句话翻成算式</li><li>翻成算式之后，剩下的只有两种结构：<b>要么分情况（if），要么重复做（while）</b></li></ul><div class="box gold"><span class="lb">一句话记住</span>先找不变量和周期，再写算式，最后套 if 或 while。</div></section>
-<section class="slide ojwrap" data-note="<p><span class='tag'>现场打开</span>先做基础题，做得快的去进阶。说明思维加练 60 分是选做，但题目和今天课上推的规律一一对应。</p>"><div class="kicker">课堂练习</div><h2>打开 OJ，做第 4 课的题</h2><ul class="points"><li>基础 16 题 170 分：3 道单选、2 道判断、1 道读程序、2 道代码填空、1 道编程，外加 <b>7 道思维加练</b></li><li>进阶 5 题 100 分（逐题解锁）：黑白格判定 → 能不能铺满 → n 天后星期几 → 白格比黑格多几个 → 配对求和</li><li><b>新增「思维加练」7 题 70 分</b>：抢 30 的第一步、两个桶量水、汉诺塔、握手、上台阶、天平称 3 次、猜数最少次数——都是今天课上现推的规律，课上没听懂就先做这两道：抢 30、量水</li></ul><a class="ojlink" href="https://andrew-pei.github.io/info-edu/olympiad/oj/#/week/4" target="_blank" rel="noopener">进入信息竞赛 OJ 第 4 课 →</a><div class="ojurl">andrew-pei.github.io/info-edu/olympiad/oj/#/week/4</div></section>
+<section class="slide ojwrap" data-note="<p><span class='tag'>现场打开</span>先做基础题，做得快的去进阶。说明思维加练 70 分是选做，但题目和今天课上推的规律一一对应。</p>"><div class="kicker">课堂练习</div><h2>打开 OJ，做第 4 课的题</h2><ul class="points"><li>基础 16 题 170 分：3 道单选、2 道判断、1 道读程序、2 道代码填空、1 道编程，外加 <b>7 道思维加练</b></li><li>进阶 5 题 100 分（逐题解锁）：黑白格判定 → 能不能铺满 → n 天后星期几 → 白格比黑格多几个 → 配对求和</li><li><b>新增「思维加练」7 题 70 分</b>：抢 30 的第一步、两个桶量水、汉诺塔、握手、上台阶、天平称 3 次、猜数最少次数——都是今天课上现推的规律，课上没听懂就先做这两道：抢 30、量水</li></ul><a class="ojlink" href="https://andrew-pei.github.io/info-edu/olympiad/oj/#/week/4" target="_blank" rel="noopener" style="display:inline-block;background:#2563eb;color:#fff !important;-webkit-text-fill-color:#fff;font-size:1.35rem;font-weight:600;line-height:1.35;padding:1rem 2rem;border-radius:10px;text-decoration:none;white-space:nowrap;max-width:100%;box-sizing:border-box;animation:none;opacity:1 !important;"><span style="color:#fff;-webkit-text-fill-color:#fff">进入信息竞赛 OJ 第 4 课 →</span></a><div class="ojurl" style="animation:none;opacity:1 !important;overflow-wrap:anywhere;word-break:break-all;max-width:100%;">andrew-pei.github.io/info-edu/olympiad/oj/#/week/4</div></section>
 <section class="slide" data-note="<p><span class='tag'>让学生说</span>请三位学生各说一个今天学到的算式，说不全的当场翻回对应页。</p><p><b>作业说清</b>基础 9 题 + 思维加练至少 3 题；下节课讲多分支与逻辑运算。</p>"><div class="kicker">本课小结</div><h2>这节课要记住的</h2><ul class="points"><li>第 3 课三道题只留一句话，各翻成一段程序：折半 → while 挪边界；宝石 → <code>n % 4</code>；棋盘 → <code>(i + j) % 2</code></li><li>折半 2ᵏ ≥ n、三分 3ᵏ ≥ n——底数变了，思路不变</li><li>实验室里发现的规律：抢 30 是“凑 4”，量水是“最大公因数”，天平是“三分 3ᵏ”，灯泡是“约数成对”，汉诺塔是“乘 2 加 1”</li><li>两个骨架：<code>if</code> 选路、<code>while</code> 重复；语句体一律加花括号 <code>{ }</code>，判断相等用 <code>==</code></li><li>下节课与作业：第 5 课《多分支与逻辑运算》；作业——基础 9 题 + 思维加练至少 3 题</li></ul></section>
 
 <script>
