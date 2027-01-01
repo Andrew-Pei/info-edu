@@ -27,7 +27,7 @@
   .board{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
   .pegs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
   .peg{border:1px solid var(--line);border-radius:8px;background:#fcfcfd;padding:6px;cursor:pointer;
-    display:flex;flex-direction:column;justify-content:flex-end;min-height:132px;position:relative}
+    display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-height:132px;position:relative}
   .peg.sel{outline:2px solid var(--accent);outline-offset:-2px;background:#f5f8ff}
   .peg .name{position:absolute;top:4px;left:6px;font-size:11px;color:var(--muted);letter-spacing:.1em}
   .disk{height:16px;border-radius:3px;background:#93b4f7;border:1px solid #5b8def;margin-top:3px;
@@ -113,7 +113,8 @@
     pegs.forEach((st, i) => {
       html += '<div class="peg' + (sel === i ? ' sel' : '') + '" data-i="' + i + '">' +
         '<div class="name">' + NAMES[i] + '</div>';
-      st.forEach(d => {
+      // 数组末尾是“最上面的盘”，从下往上画：大号盘在下、小号盘在上，才是真正的塔形
+      st.slice().reverse().forEach(d => {
         const w = Math.min(96, 26 + d * (64 / Math.max(n, 1)));
         html += '<div class="disk" style="width:' + w.toFixed(0) + '%">' + d + '</div>';
       });
