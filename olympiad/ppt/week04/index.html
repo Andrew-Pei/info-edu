@@ -9,7 +9,8 @@
   * { margin:0; padding:0; box-sizing:border-box; }
   html,body { height:100%; background:var(--bg); color:var(--fg); }
   body { font-family:-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif; overflow:hidden; }
-  .slide { position:absolute; inset:0; display:none; flex-direction:column; justify-content:center; padding:6vh 10vw; }
+  .slide { position:absolute; inset:0; display:none; flex-direction:column; justify-content:center; padding:6vh 10vw; overflow-y:auto; }
+  .slide.active { justify-content: safe center; }
   .slide.active { display:flex; }
   .slide > * { animation:fadein .35s ease both; }
   @keyframes fadein { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
@@ -44,6 +45,41 @@
   #nav button { width:2.6rem; height:2.6rem; border:1px solid var(--line); background:var(--bg); color:var(--fg); font-size:1.1rem; cursor:pointer; border-radius:50%; }
   #nav button:hover { border-color:var(--accent); color:var(--accent); }
   @media (max-width:900px){ .slide{padding:5vh 7vw} h1{font-size:2.2rem} h2{font-size:1.6rem} ul.points li{font-size:1rem} }
+  /* 矮屏（笔记本 1366×768、投影 4:3）时自动收紧，保证标题不被顶出屏幕 */
+  @media (max-height:840px){
+    .slide{padding:4.2vh 9vw}
+    .kicker{margin-bottom:1rem}
+    h1{font-size:2.6rem}
+    h2{font-size:1.75rem;margin-bottom:1.05rem}
+    ul.points li{font-size:1.03rem;margin-bottom:.6rem}
+    ul.points li small{font-size:.85rem}
+    .box{margin-top:1rem;padding:.85rem 1.2rem;font-size:.96rem}
+    pre{font-size:.9rem;line-height:1.55;padding:.8rem 1.1rem}
+    .codebox{margin-top:.9rem}
+  }
+  @media (max-height:740px){
+    .slide{padding:3vh 8vw}
+    .kicker{font-size:.8rem;margin-bottom:.8rem;letter-spacing:.18em}
+    h1{font-size:2.2rem}
+    h2{font-size:1.5rem;margin-bottom:.85rem}
+    ul.points li{font-size:.94rem;margin-bottom:.45rem;line-height:1.5}
+    ul.points li small{font-size:.8rem}
+    pre{font-size:.8rem;line-height:1.45;padding:.65rem .9rem}
+    .box{margin-top:.8rem;padding:.7rem 1rem;font-size:.88rem;line-height:1.6}
+    .codebox{margin-top:.75rem}
+  }
+  @media (max-height:620px){
+    .slide{padding:2.4vh 7vw}
+    .kicker{font-size:.72rem;margin-bottom:.55rem;letter-spacing:.14em}
+    h1{font-size:2rem}
+    h2{font-size:1.32rem;margin-bottom:.6rem}
+    ul.points li{font-size:.86rem;margin-bottom:.36rem;line-height:1.45}
+    ul.points li small{font-size:.76rem}
+    pre{font-size:.74rem;line-height:1.4;padding:.55rem .8rem}
+    .box{margin-top:.6rem;padding:.6rem .9rem;font-size:.82rem;line-height:1.55}
+    .codebox{margin-top:.6rem}
+  }
+
 </style>
 <link rel="stylesheet" href="../assets/presentation-enhancements.css?v=2">
 </head>
@@ -58,7 +94,7 @@
 
 <section class="slide"><div class="kicker">第 3 课回顾 · 编程视角</div><h2>思维大闯关的三个活动，其实是三句程序</h2><ul class="points"><li><b>活动 1 猜数字</b>：你问“比 50 大吗”，就是在砍一半——程序里叫 <b>二分查找</b>，用 <code>while</code> 反复缩范围</li><li><b>活动 2 21 颗宝石</b>：你其实在数“离 4 的倍数还差几颗”——程序里就是 <code>n % 4</code></li><li><b>活动 3 残缺棋盘</b>：你在给格子分颜色——程序里把格子写成坐标 <code>(i, j)</code>，再看 <code>(i + j) % 2</code></li><li>平台最后那页“1000 万数据竞速”是同一件事：暴力一个个找 vs 折半找，一个 1000 万次，一个 24 次</li></ul><div class="box"><span class="lb">桥搭起来</span>你在平台上用手和眼睛做的事，程序里都有对应的写法。下面三页把这座桥搭完，后半节课再用它去闯五道新题。</div></section>
 
-<section class="slide"><div class="kicker">活动 1 · 极速猜数字</div><h2>让电脑来猜：同一句话重复 7 次</h2><ul class="points"><li>你玩的时候，是同学提示“大了 / 小了”；电脑玩的时候，就是自己跟自己比</li><li>循环三要素：<b>起点</b>（lo = 1、hi = 100）、<b>条件</b>（lo &lt; hi，还剩不止一个）、<b>每步变化</b>（范围砍一半）</li><li>每次问中间值 mid：mid 比答案小，就把 lo 提到 mid + 1；否则把 hi 降到 mid</li><li>最多跑 7 次就停——因为 2⁷ = 128 ≥ 100，正是上节课算出来的 7 次</li></ul><pre>int target;
+<section class="slide"><div class="kicker">活动 1 · 极速猜数字</div><h2>让电脑来猜：同一句话重复 7 次</h2><ul class="points"><li>你玩的时候，是同学提示“大了 / 小了”；电脑玩的时候，就是自己跟自己比</li><li>循环三要素：<b>起点</b>（lo = 1、hi = 100）、<b>条件</b>（lo &lt; hi，还剩不止一个）、<b>每步变化</b>（范围砍一半）</li><li>mid 比答案小就把 lo 提到 mid + 1，否则把 hi 降到 mid（代码注释里写清了）</li><li>最多跑 7 次就停——因为 2⁷ = 128 ≥ 100，正是上节课算出来的 7 次</li></ul><pre>int target;
 cin &gt;&gt; target;                 // 心里想的那个数
 int lo = 1, hi = 100, t = 0;
 while (lo &lt; hi) {
