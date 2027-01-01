@@ -184,7 +184,7 @@
   }
   function humanMove(k) {
     if (over || turn !== 'you') return;
-    play('mine', k);
+    play('you', k);
     if (over) return;
     turn = 'theirs';
     paint();
