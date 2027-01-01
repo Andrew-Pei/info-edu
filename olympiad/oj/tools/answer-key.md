@@ -1,6 +1,6 @@
 # 教师参考答案
 
-共 3 周 / 45 题 / 600 分。
+共 3 周 / 52 题 / 670 分。
 
 ## 第 1 周 走进信息竞赛
 
@@ -485,6 +485,148 @@ int main(){
 ```
 
 讲评：每次两人合计能凑成 4 颗，所以 4 的倍数是“谁轮到谁倒霉”的位置。n % 4 不为 0 时，先手先取 n % 4 颗，把 4 的倍数留给对手；n % 4 == 0 时怎么拿都被对手凑成 4，先手必败，输出 0。
+
+### c4-10 抢 30 的第一步（code，10 分）
+
+标准答案：
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main(){
+    int n, k;
+    cin >> n >> k;
+    int r = n % (k + 1);
+    if (r == 0) {
+        cout << 0 << endl;
+    } else {
+        cout << r << endl;
+    }
+    return 0;
+}
+```
+
+讲评：一回合里两人合计最多报 k+1 个数，所以只要每一步都把总数凑成 k+1 的倍数，对手就永远踩不到“危险位置”。先手第一步报 n % (k+1) 个，后面每次都补到 k+1；余数是 0 说明先手必败。
+
+### c4-11 两个桶量水（code，10 分）
+
+标准答案：
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main(){
+    int a, b, c;
+    cin >> a >> b >> c;
+    int g = a, t = b;
+    while (t != 0) {
+        int r = g % t;
+        g = t;
+        t = r;
+    }
+    int big = a;
+    if (b > big) {
+        big = b;
+    }
+    if (c > 0 && c <= big && c % g == 0) {
+        cout << "YES" << endl;
+    } else {
+        cout << "NO" << endl;
+    }
+    return 0;
+}
+```
+
+讲评：每次操作只会让桶里的水量变成 a、b 的加减组合，所以能量出的数一定是 gcd(a,b) 的倍数；反过来，只要 c 是 gcd 的倍数且不超过大桶容量，就一定能量出来。这就是课上 3 升、5 升能量出 4 升（gcd = 1），而 4 升、6 升量不出 1 升（gcd = 2）的原因。
+
+### c4-12 汉诺塔最少步数（code，10 分）
+
+标准答案：
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main(){
+    int n;
+    cin >> n;
+    long long ans = 0;
+    for (int i = 1; i <= n; i = i + 1) {
+        ans = ans * 2 + 1;
+    }
+    cout << ans << endl;
+    return 0;
+}
+```
+
+讲评：想把最大的盘搬到第三根柱子，上面 n-1 个盘必须先整体搬到第二根柱子（f(n-1) 步），再搬最大盘（1 步），再把 n-1 个盘从第二根搬到第三根（又是 f(n-1) 步）。所以 f(n) = 2f(n-1) + 1，解得 f(n) = 2ⁿ − 1。
+
+### c4-13 聚会握了几次手（code，10 分）
+
+标准答案：
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main(){
+    long long n;
+    cin >> n;
+    cout << n * (n - 1) / 2 << endl;
+    return 0;
+}
+```
+
+讲评：每个人要和另外 n−1 个人各握一次，n 个人一共数了 n(n−1) 次，但每次握手被两个人各数了一次，所以总数是 n(n−1) ÷ 2。和“配对求和”一样，先想清楚再写算式，long long 一步到位。
+
+### c4-14 上台阶的走法（code，10 分）
+
+标准答案：
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main(){
+    int n;
+    cin >> n;
+    long long a = 1, b = 1;
+    for (int i = 2; i <= n; i = i + 1) {
+        long long c = a + b;
+        a = b;
+        b = c;
+    }
+    cout << b << endl;
+    return 0;
+}
+```
+
+讲评：走到第 i 级的最后一步只有两种可能：从第 i−1 级迈 1 级上来，或从第 i−2 级迈 2 级上来，所以 f(i) = f(i−1) + f(i−2)，就是斐波那契。这种“后面的答案只用前面几个答案推出来”的想法，是后面学递推与动态规划的第一步。
+
+### c4-15 天平称 3 次的上限（choice，10 分）
+
+答案：D. 27 枚
+
+讲评：天平每称一次有 3 种结果，3 次一共能区分 3×3×3 = 27 种情况，所以最多 27 枚。做法是每次把候选分成 3 堆（9、9、9），称其中两堆就能锁定假币在哪一堆。这和“折半查找”是一个模子，只是把底数 2 换成 3：3ᵏ ≥ n。
+
+### c4-16 猜数最少几次（n 个数）（code，10 分）
+
+标准答案：
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main(){
+    int n;
+    cin >> n;
+    int k = 0, p = 1;
+    while (p < n) {
+        p = p * 2;
+        k = k + 1;
+    }
+    cout << k << endl;
+    return 0;
+}
+```
+
+讲评：问 k 次最多能区分 2ᵏ 种情况（每次回答把范围砍一半），所以只要 2ᵏ ≥ n 就够，答案是满足 2ᵏ ≥ n 的最小 k。n = 1 时不用问，输出 0；n = 100 时 2⁶ = 64 < 100 ≤ 128 = 2⁷，是 7 次。
 
 ### c4-a1 黑白格判定（code，20 分）
 

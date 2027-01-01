@@ -440,6 +440,249 @@ module.exports = {
       "analysis": "每次两人合计能凑成 4 颗，所以 4 的倍数是“谁轮到谁倒霉”的位置。n % 4 不为 0 时，先手先取 n % 4 颗，把 4 的倍数留给对手；n % 4 == 0 时怎么拿都被对手凑成 4，先手必败，输出 0。"
     },
     {
+      "id": "c4-10",
+      "type": "code",
+      "title": "抢 30 的第一步",
+      "points": 10,
+      "desc": "从 1 开始报数，每次可以报 1 个、2 个或 3 个连续的数（必须接着报，不能跳），谁报到 30 谁赢。你执先手，请算出第一步该报几个数才能保证最后一定赢；如果对手够聪明、你怎么报都赢不了，输出 0。\n输入格式：一行，两个整数 n、k（1 ≤ n ≤ 1000000000，1 ≤ k ≤ 10），表示报到 n 赢、每次最多报 k 个数。\n输出格式：一个整数，表示先手第一步该报几个数（赢不了输出 0）。",
+      "snippet": "输入：30 3\n输出：2",
+      "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int n, k;\n    cin >> n >> k;\n    // 危险位置是 k+1 的倍数，把它们留给对手\n\n    return 0;\n}",
+      "tests": [
+        {
+          "in": "30 3\n"
+        },
+        {
+          "in": "32 3\n"
+        },
+        {
+          "in": "20 3\n"
+        },
+        {
+          "in": "100 5\n"
+        },
+        {
+          "in": "1 3\n"
+        },
+        {
+          "in": "45 4\n"
+        },
+        {
+          "in": "7 1\n"
+        },
+        {
+          "in": "99 9\n"
+        },
+        {
+          "in": "1000000000 9\n"
+        }
+      ],
+      "solution": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int n, k;\n    cin >> n >> k;\n    int r = n % (k + 1);\n    if (r == 0) {\n        cout << 0 << endl;\n    } else {\n        cout << r << endl;\n    }\n    return 0;\n}",
+      "analysis": "一回合里两人合计最多报 k+1 个数，所以只要每一步都把总数凑成 k+1 的倍数，对手就永远踩不到“危险位置”。先手第一步报 n % (k+1) 个，后面每次都补到 k+1；余数是 0 说明先手必败。"
+    },
+    {
+      "id": "c4-11",
+      "type": "code",
+      "title": "两个桶量水",
+      "points": 10,
+      "desc": "只有两个桶，容量分别是 a 升和 b 升，一开始都是空的。允许的操作只有三种：把某个桶装满、把某个桶倒空、把一个桶往另一个桶里倒（倒到倒出的桶空、或者接水的桶满为止）。问能不能量出恰好 c 升水——也就是某一刻某只桶里正好有 c 升。能就输出 YES，不能输出 NO。\n输入格式：一行，三个整数 a、b、c（1 ≤ a, b ≤ 1000000000，1 ≤ c ≤ 1000000000）。\n输出格式：一行，YES 或 NO。",
+      "snippet": "输入：3 5 4\n输出：YES",
+      "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int a, b, c;\n    cin >> a >> b >> c;\n    // 先求最大公因数 g；能倒出来的水量一定是 g 的倍数，而且不超过大桶\n\n    return 0;\n}",
+      "tests": [
+        {
+          "in": "3 5 4\n"
+        },
+        {
+          "in": "3 6 1\n"
+        },
+        {
+          "in": "4 6 4\n"
+        },
+        {
+          "in": "2 4 3\n"
+        },
+        {
+          "in": "7 5 3\n"
+        },
+        {
+          "in": "10 6 8\n"
+        },
+        {
+          "in": "1 1 1\n"
+        },
+        {
+          "in": "1000000000 999999999 1\n"
+        }
+      ],
+      "solution": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int a, b, c;\n    cin >> a >> b >> c;\n    int g = a, t = b;\n    while (t != 0) {\n        int r = g % t;\n        g = t;\n        t = r;\n    }\n    int big = a;\n    if (b > big) {\n        big = b;\n    }\n    if (c > 0 && c <= big && c % g == 0) {\n        cout << \"YES\" << endl;\n    } else {\n        cout << \"NO\" << endl;\n    }\n    return 0;\n}",
+      "analysis": "每次操作只会让桶里的水量变成 a、b 的加减组合，所以能量出的数一定是 gcd(a,b) 的倍数；反过来，只要 c 是 gcd 的倍数且不超过大桶容量，就一定能量出来。这就是课上 3 升、5 升能量出 4 升（gcd = 1），而 4 升、6 升量不出 1 升（gcd = 2）的原因。"
+    },
+    {
+      "id": "c4-12",
+      "type": "code",
+      "title": "汉诺塔最少步数",
+      "points": 10,
+      "desc": "三根柱子，n 个大小不同的圆盘一开始全套在第一根柱子上（小的在上）。规则：每次只能搬一个圆盘，而且大盘不能压在小盘上面。要把整摞圆盘搬到第三根柱子上，最少需要搬多少次？\n输入格式：一行，一个整数 n（1 ≤ n ≤ 60）。\n输出格式：一个整数，表示最少搬运次数。\n提示：n 到 60 时答案接近 1.15×10¹⁸，要用 `long long`。",
+      "snippet": "输入：3\n输出：7",
+      "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int n;\n    cin >> n;\n    long long ans = 1;\n    // 递推：f(n) = 2 * f(n-1) + 1，从 f(0) = 0 起乘 2 加 1，做 n 次\n\n    return 0;\n}",
+      "tests": [
+        {
+          "in": "1\n"
+        },
+        {
+          "in": "2\n"
+        },
+        {
+          "in": "3\n"
+        },
+        {
+          "in": "10\n"
+        },
+        {
+          "in": "20\n"
+        },
+        {
+          "in": "31\n"
+        },
+        {
+          "in": "40\n"
+        },
+        {
+          "in": "60\n"
+        }
+      ],
+      "solution": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int n;\n    cin >> n;\n    long long ans = 0;\n    for (int i = 1; i <= n; i = i + 1) {\n        ans = ans * 2 + 1;\n    }\n    cout << ans << endl;\n    return 0;\n}",
+      "analysis": "想把最大的盘搬到第三根柱子，上面 n-1 个盘必须先整体搬到第二根柱子（f(n-1) 步），再搬最大盘（1 步），再把 n-1 个盘从第二根搬到第三根（又是 f(n-1) 步）。所以 f(n) = 2f(n-1) + 1，解得 f(n) = 2ⁿ − 1。"
+    },
+    {
+      "id": "c4-13",
+      "type": "code",
+      "title": "聚会握了几次手",
+      "points": 10,
+      "desc": "聚会上有 n 个人，每两个人都要握一次手（同两个人只握一次）。问一共握了多少次手？\n输入格式：一行，一个整数 n（1 ≤ n ≤ 1000000000）。\n输出格式：一个整数，表示握手总次数。\n提示：n 到 10 亿时答案约 5×10¹⁷，要用 `long long`。",
+      "snippet": "输入：10\n输出：45",
+      "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    long long n;\n    cin >> n;\n    // 每个人都和另外 n-1 个人握手，这样每人被数了两次\n\n    return 0;\n}",
+      "tests": [
+        {
+          "in": "1\n"
+        },
+        {
+          "in": "2\n"
+        },
+        {
+          "in": "3\n"
+        },
+        {
+          "in": "10\n"
+        },
+        {
+          "in": "100\n"
+        },
+        {
+          "in": "5000\n"
+        },
+        {
+          "in": "1000000000\n"
+        },
+        {
+          "in": "999999999\n"
+        }
+      ],
+      "solution": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    long long n;\n    cin >> n;\n    cout << n * (n - 1) / 2 << endl;\n    return 0;\n}",
+      "analysis": "每个人要和另外 n−1 个人各握一次，n 个人一共数了 n(n−1) 次，但每次握手被两个人各数了一次，所以总数是 n(n−1) ÷ 2。和“配对求和”一样，先想清楚再写算式，long long 一步到位。"
+    },
+    {
+      "id": "c4-14",
+      "type": "code",
+      "title": "上台阶的走法",
+      "points": 10,
+      "desc": "一段楼梯有 n 级，你每步只能迈 1 级或 2 级。问从地面走到第 n 级，一共有多少种不同的走法（迈步的顺序不同就算不同走法）。\n输入格式：一行，一个整数 n（1 ≤ n ≤ 80）。\n输出格式：一个整数，表示走法总数。\n提示：n = 80 时答案约 2.3×10¹⁶，要用 `long long`。",
+      "snippet": "输入：3\n输出：3",
+      "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int n;\n    cin >> n;\n    long long pre = 1, now = 1;\n    // 最后一步要么从 n-1 迈 1 级，要么从 n-2 迈 2 级\n\n    return 0;\n}",
+      "tests": [
+        {
+          "in": "1\n"
+        },
+        {
+          "in": "2\n"
+        },
+        {
+          "in": "3\n"
+        },
+        {
+          "in": "10\n"
+        },
+        {
+          "in": "20\n"
+        },
+        {
+          "in": "45\n"
+        },
+        {
+          "in": "60\n"
+        },
+        {
+          "in": "80\n"
+        }
+      ],
+      "solution": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int n;\n    cin >> n;\n    long long a = 1, b = 1;\n    for (int i = 2; i <= n; i = i + 1) {\n        long long c = a + b;\n        a = b;\n        b = c;\n    }\n    cout << b << endl;\n    return 0;\n}",
+      "analysis": "走到第 i 级的最后一步只有两种可能：从第 i−1 级迈 1 级上来，或从第 i−2 级迈 2 级上来，所以 f(i) = f(i−1) + f(i−2)，就是斐波那契。这种“后面的答案只用前面几个答案推出来”的想法，是后面学递推与动态规划的第一步。"
+    },
+    {
+      "id": "c4-15",
+      "type": "choice",
+      "title": "天平称 3 次的上限",
+      "points": 10,
+      "desc": "一批硬币里混进了一枚偏轻的假币，其余都一样重。只给你一台天平（每次比较左右两堆，只告诉你“左重 / 右重 / 一样重”），要求称 3 次就一定找出那枚假币。最多能从多少枚硬币里找？",
+      "options": [
+        "6 枚",
+        "8 枚",
+        "9 枚",
+        "27 枚"
+      ],
+      "answer": 3,
+      "analysis": "天平每称一次有 3 种结果，3 次一共能区分 3×3×3 = 27 种情况，所以最多 27 枚。做法是每次把候选分成 3 堆（9、9、9），称其中两堆就能锁定假币在哪一堆。这和“折半查找”是一个模子，只是把底数 2 换成 3：3ᵏ ≥ n。"
+    },
+    {
+      "id": "c4-16",
+      "type": "code",
+      "title": "猜数最少几次（n 个数）",
+      "points": 10,
+      "desc": "1 到 n 之间有一个整数，你每次报一个数，对方只回答“大了”“小了”或“对了”。问最少问几次，才能保证一定猜中？\n输入格式：一行，一个整数 n（1 ≤ n ≤ 1000000000）。\n输出格式：一个整数，表示最少次数。",
+      "snippet": "输入：100\n输出：7",
+      "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int n;\n    cin >> n;\n    int k = 0, p = 1;\n    // 每问一次能区分的情况翻一倍：2 的 k 次方够大就停\n\n    return 0;\n}",
+      "tests": [
+        {
+          "in": "1\n"
+        },
+        {
+          "in": "2\n"
+        },
+        {
+          "in": "3\n"
+        },
+        {
+          "in": "100\n"
+        },
+        {
+          "in": "1000\n"
+        },
+        {
+          "in": "1023\n"
+        },
+        {
+          "in": "1024\n"
+        },
+        {
+          "in": "999999999\n"
+        },
+        {
+          "in": "1000000000\n"
+        }
+      ],
+      "solution": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int n;\n    cin >> n;\n    int k = 0, p = 1;\n    while (p < n) {\n        p = p * 2;\n        k = k + 1;\n    }\n    cout << k << endl;\n    return 0;\n}",
+      "analysis": "问 k 次最多能区分 2ᵏ 种情况（每次回答把范围砍一半），所以只要 2ᵏ ≥ n 就够，答案是满足 2ᵏ ≥ n 的最小 k。n = 1 时不用问，输出 0；n = 100 时 2⁶ = 64 < 100 ≤ 128 = 2⁷，是 7 次。"
+    },
+    {
       "id": "c4-a1",
       "type": "code",
       "adv": true,
@@ -628,7 +871,8 @@ module.exports = {
       ],
       "solution": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    long long n;\n    cin >> n;\n    cout << n * (n + 1) / 2 << endl;\n    return 0;\n}",
       "analysis": "把首尾配对：1 + n、2 + (n-1)……每对都是 n+1，一共 n/2 对，所以总和是 n × (n + 1) ÷ 2。10 亿 × 10 亿已经是 10¹⁸ 量级，超过 int 的 21 亿，必须两边都用 long long。"
-    }
+    },
+
   ]
 }
   ]

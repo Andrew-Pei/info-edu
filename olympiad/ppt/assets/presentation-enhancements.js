@@ -142,7 +142,7 @@
 
   document.addEventListener('click', event => {
     if (event.button !== 0) return;
-    if (event.target.closest('a, input, textarea, select, label, #toc-panel, #toc-btn, #pager')) return;
+    if (event.target.closest('a, input, textarea, select, label, .ask, #toc-panel, #toc-btn, #pager, #note-btn, #note-panel')) return;
     // 左右箭头各走各的方向：先收/放要点，收放完了再翻页。
     const navButton = event.target.closest('#nav button');
     if (navButton) {
@@ -162,7 +162,7 @@
   let wheelBusy = false;
   document.addEventListener('wheel', event => {
     if (wheelBusy || Math.abs(event.deltaY) < 20) return;
-    if (event.target.closest('#toc-panel')) return;
+    if (event.target.closest('#toc-panel, #note-panel')) return;
     if (!step(event.deltaY > 0 ? 1 : -1)) return;
     wheelBusy = true;
     setTimeout(() => { wheelBusy = false; }, 380);
@@ -401,6 +401,67 @@
     tip.classList.add('show');
     setTimeout(hideTip, 9000);
   }
+
+  /* ---------- 点开揭晓：先让学生想，再给答案 ---------- */
+  document.addEventListener('click', event => {
+    const btn = event.target.closest('.ask .reveal-btn');
+    if (!btn) return;
+    const box = btn.closest('.ask');
+    const answer = box && box.querySelector('.answer');
+    if (!answer) return;
+    answer.hidden = false;
+    answer.classList.add('show');
+    btn.style.display = 'none';
+    event.preventDefault();
+    event.stopPropagation();
+  }, true);
+
+  /* ---------- 教师备注：按 N 或点左下角按钮 ---------- */
+  const noteBtn = document.createElement('button');
+  noteBtn.type = 'button';
+  noteBtn.id = 'note-btn';
+  noteBtn.innerHTML = '<span>备注</span>';
+  const notePanel = document.createElement('div');
+  notePanel.id = 'note-panel';
+  notePanel.innerHTML = '<div class="nh"><span>教师备注</span><span class="who" id="note-who"></span>' +
+    '<button type="button" id="note-close">收起（N / Esc）</button></div><div id="note-body"></div>';
+  document.body.append(noteBtn, notePanel);
+  const noteBody = notePanel.querySelector('#note-body');
+  const noteWho = notePanel.querySelector('#note-who');
+  let noteManual = false;
+
+  const paintNote = () => {
+    const index = activeIndex();
+    const slide = index >= 0 ? slides[index] : null;
+    const html = slide && slide.dataset.note ? slide.dataset.note.trim() : '';
+    noteWho.textContent = index >= 0 ? '第 ' + (index + 1) + ' / ' + slides.length + ' 页' : '';
+    noteBody.innerHTML = html || '<p>这一页没有写备注。</p>';
+  };
+  const openNote = () => { paintNote(); notePanel.classList.add('open'); noteBtn.classList.add('on'); noteManual = true; };
+  const closeNote = () => { notePanel.classList.remove('open'); noteBtn.classList.remove('on'); noteManual = false; };
+  noteBtn.addEventListener('click', event => {
+    event.stopPropagation();
+    if (notePanel.classList.contains('open')) closeNote(); else openNote();
+  });
+  notePanel.querySelector('#note-close').addEventListener('click', event => {
+    event.stopPropagation(); closeNote();
+  });
+  notePanel.addEventListener('click', event => event.stopPropagation());
+  document.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.target.closest('input, textarea, select')) return;
+    const key = event.key;
+    if (key === 'n' || key === 'N') {
+      event.preventDefault();
+      if (notePanel.classList.contains('open')) closeNote(); else openNote();
+    } else if (key === 'Escape' && notePanel.classList.contains('open')) {
+      event.preventDefault(); closeNote();
+    }
+  }, true);
+  new MutationObserver(() => { if (noteManual) paintNote(); }).observe(document.body, {
+    subtree: true, attributes: true, attributeFilter: ['class']
+  });
+
   refreshToc();
   window.addEventListener('hashchange', () => {
     const index = fromHash();

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>量水实验室 · 3 升和 5 升，怎么量出 4 升</title>
+<style>
+  :root{ --fg:#1a1a1a; --muted:#8a8a8a; --accent:#2563eb; --line:#e5e5e5; --soft:#f7f7f8; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"PingFang SC","Microsoft YaHei",-apple-system,sans-serif;color:var(--fg);background:#fff;
+    line-height:1.55;padding:10px 14px 12px}
+  button{font-family:inherit;cursor:pointer}
+  .top h1{font-size:17px;font-weight:800}
+  .top p{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .rule{font-size:12.5px;color:#444;background:var(--soft);border-left:3px solid var(--accent);
+    padding:6px 10px;border-radius:4px;margin:8px 0}
+  .rule b{color:var(--accent)}
+
+  .stage{display:grid;grid-template-columns:minmax(300px,1fr) minmax(240px,.78fr);gap:14px}
+  @media (max-width:840px){ .stage{grid-template-columns:1fr} }
+  .panel{border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+
+  .buckets{display:flex;gap:22px;justify-content:center;align-items:flex-end;padding:2px 0 0}
+  .bk{width:104px;text-align:center}
+  .glass{position:relative;height:132px;border:2px solid #cfd6df;border-top:none;
+    border-radius:0 0 14px 14px;background:linear-gradient(#fbfcfd,#fff);overflow:hidden}
+  .water{position:absolute;left:0;right:0;bottom:0;height:0;transition:height .35s ease;
+    background:linear-gradient(180deg,#93c5fd,#3b82f6)}
+  .glass::after{content:"";position:absolute;right:5px;top:6px;bottom:6px;width:2px;
+    background:repeating-linear-gradient(#e8ebef 0 6px,transparent 6px 14px)}
+  .cap{font-size:12px;color:var(--muted);margin-top:6px}
+  .amt{font-size:16px;font-weight:900;color:var(--accent);line-height:1.2}
+  .amt.hit{color:#16a34a}
+  .goal{font-size:13px;color:#444;text-align:center;margin-top:6px}
+  .goal b{color:#16a34a}
+
+  .ops{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+  .ops button{padding:6px 5px;border-radius:9px;border:1px solid var(--line);background:#fff;
+    font-size:12.5px;color:#333}
+  .ops button:hover{border-color:var(--accent);color:var(--accent)}
+  .ops button:disabled{opacity:.4;cursor:not-allowed}
+  .steps{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
+  .steps b{color:var(--fg);font-size:15px}
+  .msg{min-height:1.5em;font-size:13.5px;font-weight:700;color:#16a34a;text-align:center;margin-top:2px}
+  .msg.bad{color:#dc2626}
+  .side h2{font-size:12.5px;letter-spacing:.12em;color:var(--muted);font-weight:700;margin-bottom:8px}
+  .log{font-size:12px;color:#444;max-height:150px;overflow:auto;line-height:1.7}
+  .log i{color:var(--muted);font-style:normal}
+
+  .ask{margin-top:8px;border:1px dashed #c7d7fb;background:#f7f9ff;border-radius:10px;padding:8px 12px}
+  .ask .q{font-size:12.8px;color:#334155}
+  .ask b{color:var(--accent)}
+  .ask .go{margin-top:8px;padding:7px 15px;border-radius:999px;border:1px solid var(--accent);
+    background:#fff;color:var(--accent);font-size:13px;font-weight:700}
+  .ask .go:hover{background:var(--accent);color:#fff}
+  .ans{display:none;margin-top:10px;padding-top:10px;border-top:1px solid #dbe4ff;font-size:13.5px;line-height:1.85}
+  .ans.show{display:block}
+  .ans ol{margin:4px 0 0 1.25em}
+  .ans li{margin-bottom:2px}
+  .play{margin-top:9px;padding:6px 13px;border-radius:999px;border:1px solid #16a34a;background:#fff;
+    color:#15803d;font-size:12.5px;font-weight:700}
+  .play:hover{background:#16a34a;color:#fff}
+  code{background:#f2f3f5;padding:.06em .34em;border-radius:4px;font-size:.94em;
+    font-family:"JetBrains Mono",Consolas,monospace}
+  .code{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);padding:10px 0}
+  .code pre{font-family:"JetBrains Mono",Consolas,monospace;font-size:12.5px;line-height:1.75;overflow-x:auto}
+  .code .l{display:block;padding-left:3.1em;position:relative;white-space:pre}
+  .code .l::before{content:attr(data-n);position:absolute;left:0;width:2.4em;text-align:right;
+    color:#b8bcc4;font-size:.92em}
+  .code .cap2{font-size:12px;color:var(--muted);padding:0 14px 0 3.1em;margin-top:6px}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <h1>3 升桶 + 5 升桶，量出 4 升水</h1>
+  <p>两个桶都没有刻度，只有「装满」和「倒空」。先自己动手试试，再点开下面看最少几步。</p>
+</div>
+
+<div class="rule">
+  只允许这六个动作：<b>装满 3 升</b> / <b>装满 5 升</b> / <b>倒空 3 升</b> / <b>倒空 5 升</b> / <b>3 升倒进 5 升</b> / <b>5 升倒进 3 升</b>（倒到对方满就停）。
+  目标：让其中一只桶里正好是 <b>4 升</b>。
+</div>
+
+<div class="stage">
+  <div class="panel">
+    <div class="buckets">
+      <div class="bk">
+        <div class="glass"><div class="water" id="wA"></div></div>
+        <div class="cap">3 升桶</div>
+        <div class="amt" id="aA">0 升</div>
+      </div>
+      <div class="bk">
+        <div class="glass"><div class="water" id="wB"></div></div>
+        <div class="cap">5 升桶</div>
+        <div class="amt" id="aB">0 升</div>
+      </div>
+    </div>
+    <div class="goal">目标：某只桶里正好是 <b>4 升</b></div>
+    <div class="ops">
+      <button data-op="fillA">装满 3 升</button>
+      <button data-op="fillB">装满 5 升</button>
+      <button data-op="emptyA">倒空 3 升</button>
+      <button data-op="emptyB">倒空 5 升</button>
+      <button data-op="AtoB">3 升 → 5 升</button>
+      <button data-op="BtoA">5 升 → 3 升</button>
+    </div>
+    <div class="steps">已用 <b id="steps">0</b> 步</div>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="panel side">
+    <h2>动手记录</h2>
+    <div class="log" id="log"><i>还没有倒过水。</i></div>
+    <div class="ops" style="grid-template-columns:1fr">
+      <button id="reset">全部倒空，重来</button>
+    </div>
+  </div>
+</div>
+
+<div class="ask">
+  <div class="q">先想一想：为什么 3 升和 5 升<b>一定能</b>量出 4 升？如果换成 4 升桶和 6 升桶，还能量出 4 升吗？</div>
+  <button class="go" id="go">我想好了，看答案</button>
+  <div class="ans" id="ans">
+    <b>最少 6 步</b>（一步一步照着做就能量出 4 升）：
+    <ol>
+      <li>装满 5 升桶（这时 5 升桶 5 升，3 升桶 0 升）</li>
+      <li>5 升往 3 升里倒，3 升装满就停——5 升桶里剩 <b>2 升</b></li>
+      <li>倒空 3 升桶</li>
+      <li>把 5 升桶里那 2 升倒进 3 升桶（3 升桶里 2 升）</li>
+      <li>再装满 5 升桶</li>
+      <li>5 升往 3 升里倒，只差 1 升就满——倒过去 1 升，<b>5 升桶里正好 4 升</b></li>
+    </ol>
+    <p style="margin-top:6px">为什么一定能：3 和 5 的最大公因数是 <b>1</b>，而 4 是 1 的倍数，所以量得出来。换成 4 升和 6 升就不行了——它们的公因数是 2，只能量出 2、4、6 这些“2 的倍数”，4 升恰好可以；但要量 1 升、3 升就永远不行。</p>
+    <p style="margin-top:6px"><b>一句话判定</b>：目标 c 能倒出来 ⟺ <code>c ≤ 大桶容量</code> 且 <code>c % 最大公因数 == 0</code>。</p>
+    <button class="play" id="play">照最快的方法倒一遍</button>
+    <div class="code">
+      <pre><span class="l" data-n="1">int a, b, c;</span><span class="l" data-n="2">cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;              // 两个桶的容量、要量的水量</span><span class="l" data-n="3">int g = 1;</span><span class="l" data-n="4">for (int i = 1; i &lt;= a &amp;&amp; i &lt;= b; i = i + 1) {</span><span class="l" data-n="5">    if (a % i == 0 &amp;&amp; b % i == 0) {</span><span class="l" data-n="6">        g = i;                    // 一直换，最后留下的就是最大公因数</span><span class="l" data-n="7">    }</span><span class="l" data-n="8">}</span><span class="l" data-n="9">int big = a &gt; b ? a : b;       // 大桶：能装多少水的上限</span><span class="l" data-n="10">if (c &gt; 0 &amp;&amp; c &lt;= big &amp;&amp; c % g == 0) {</span><span class="l" data-n="11">    cout &lt;&lt; "YES" &lt;&lt; endl;</span><span class="l" data-n="12">} else {</span><span class="l" data-n="13">    cout &lt;&lt; "NO" &lt;&lt; endl;</span><span class="l" data-n="14">}</span></pre>
+      <div class="cap2">输入 3 5 4 输出 YES；输入 4 6 3 输出 NO。</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const CA = 3, CB = 5, GOAL = 4;
+  let a = 0, b = 0, steps = 0, done = false, autoing = false;
+  const wA = document.getElementById('wA'), wB = document.getElementById('wB');
+  const aA = document.getElementById('aA'), aB = document.getElementById('aB');
+  const stepsEl = document.getElementById('steps');
+  const msgEl = document.getElementById('msg');
+  const logEl = document.getElementById('log');
+  const opBtns = [...document.querySelectorAll('.ops button[data-op]')];
+
+  function render() {
+    wA.style.height = (a / CA * 100) + '%';
+    wB.style.height = (b / CB * 100) + '%';
+    aA.textContent = a + ' 升'; aB.textContent = b + ' 升';
+    aA.className = 'amt' + (a === GOAL ? ' hit' : '');
+    aB.className = 'amt' + (b === GOAL ? ' hit' : '');
+    stepsEl.textContent = steps;
+    opBtns.forEach(btn => { btn.disabled = done || autoing; });
+  }
+  function log(text) {
+    if (!logEl.dataset.on) { logEl.innerHTML = ''; logEl.dataset.on = '1'; }
+    const d = document.createElement('div');
+    d.innerHTML = '<b>' + steps + '.</b> ' + text;
+    logEl.appendChild(d); logEl.scrollTop = logEl.scrollHeight;
+  }
+  function checkWin() {
+    if (a === GOAL || b === GOAL) {
+      if (!done) { done = true; msgEl.className = 'msg'; msgEl.textContent = '量出 4 升了！你用了 ' + steps + ' 步。'; }
+      return true;
+    }
+    return false;
+  }
+  function apply(op) {
+    if (done) return;
+    const before = [a, b];
+    let text = '';
+    if (op === 'fillA') { a = CA; text = '装满 3 升桶'; }
+    else if (op === 'fillB') { b = CB; text = '装满 5 升桶'; }
+    else if (op === 'emptyA') { a = 0; text = '倒空 3 升桶'; }
+    else if (op === 'emptyB') { b = 0; text = '倒空 5 升桶'; }
+    else if (op === 'AtoB') {
+      const t = Math.min(a, CB - b); a -= t; b += t;
+      text = '3 升倒进 5 升：倒过去 ' + t + ' 升';
+    } else if (op === 'BtoA') {
+      const t = Math.min(b, CA - a); b -= t; a += t;
+      text = '5 升倒进 3 升：倒过去 ' + t + ' 升';
+    }
+    if (a === before[0] && b === before[1]) {
+      msgEl.className = 'msg bad';
+      msgEl.textContent = '这一步倒不动（目标桶已经满了，或者倒的桶是空的）。';
+      return;
+    }
+    steps++;
+    msgEl.textContent = ''; msgEl.className = 'msg';
+    log(text + '　→ 3 升桶 ' + a + '，5 升桶 ' + b);
+    checkWin();
+    render();
+  }
+  opBtns.forEach(btn => btn.addEventListener('click', () => apply(btn.dataset.op)));
+
+  function clearAll() {
+    a = 0; b = 0; steps = 0; done = false; autoing = false;
+    logEl.innerHTML = '<i>还没有倒过水。</i>'; delete logEl.dataset.on;
+    msgEl.textContent = ''; msgEl.className = 'msg';
+    render();
+  }
+  document.getElementById('reset').addEventListener('click', clearAll);
+  document.getElementById('go').addEventListener('click', () => {
+    document.getElementById('ans').classList.add('show');
+    document.getElementById('go').style.display = 'none';
+  });
+
+  // 六步最优解法：先把 5 升桶灌满，再从另一侧绕出 4 升
+  const PLAN = [
+    ['fillB', '装满 5 升桶'],
+    ['BtoA', '5 升往 3 升里倒，3 升桶满了，5 升桶剩 2 升'],
+    ['emptyA', '倒空 3 升桶'],
+    ['BtoA', '把 5 升桶里那 2 升倒进 3 升桶'],
+    ['fillB', '再装满 5 升桶'],
+    ['BtoA', '往 3 升桶里倒 1 升就满，5 升桶里正好 4 升']
+  ];
+  document.getElementById('play').addEventListener('click', () => {
+    clearAll();
+    autoing = true; render();
+    let i = 0;
+    const tick = () => {
+      if (i >= PLAN.length) { autoing = false; render(); return; }
+      const [op, label] = PLAN[i++];
+      apply(op);
+      logEl.lastElementChild.innerHTML = '<b>' + steps + '.</b> ' + label +
+        '　→ 3 升桶 ' + a + ' 升，5 升桶 ' + b + ' 升';
+      setTimeout(tick, 820);
+    };
+    setTimeout(tick, 340);
+  });
+
+  clearAll();
+</script>
+</body>
+</html>

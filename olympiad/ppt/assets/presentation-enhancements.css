@@ -143,3 +143,47 @@ pre.cl-num .cl::before {
 
 /* 嵌入整页平台的幻灯片：把右上角“新标签页打开”让开，别和目录按钮压在一起 */
 .slide-embed .embed-open{margin-right:4.8rem}
+
+
+/* ---------- 先想一想 → 点开揭晓（启发式教学用） ---------- */
+.ask{margin-top:1.2rem;max-width:50em;background:#f7f9ff;border:1px dashed #c7d7fb;border-radius:10px;padding:.9rem 1.2rem}
+.ask .q{font-size:1.06rem;color:#334155;line-height:1.65}
+.ask .q b{color:var(--accent,#2563eb)}
+.ask .reveal-btn{margin-top:.7rem;padding:.4rem 1.05rem;border-radius:999px;border:1px solid var(--accent,#2563eb);
+  background:#fff;color:var(--accent,#2563eb);font-family:inherit;font-size:.86rem;font-weight:600;cursor:pointer;
+  letter-spacing:.02em;transition:.18s}
+.ask .reveal-btn:hover{background:var(--accent,#2563eb);color:#fff}
+.ask .answer{display:none;margin-top:.9rem;padding-top:.8rem;border-top:1px solid #dbe4ff}
+.ask .answer.show{display:block}
+.ask .answer ul.points li{font-size:1.04rem;line-height:1.58;margin-bottom:.5rem}
+.ask .answer pre{margin-top:.7rem;font-size:.9rem}
+.ask .answer .box{margin-top:.6rem;font-size:.98rem;padding:.7rem 1rem}
+@media (max-height:640px){
+  .ask{margin-top:.7rem;padding:.6rem .9rem}
+  .ask .q{font-size:.98rem}
+  .ask .answer ul.points li{font-size:.95rem;margin-bottom:.35rem}
+  .ask .answer pre{font-size:.8rem}
+}
+
+/* ---------- 教师备注（讲稿）面板 ---------- */
+#note-btn{position:fixed;left:2.4rem;bottom:4.9rem;z-index:22;display:inline-flex;align-items:center;gap:.4rem;
+  padding:.3rem .78rem;border:1px solid var(--line,#e5e5e5);background:rgba(255,255,255,.94);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:999px;
+  font-family:inherit;font-size:.76rem;letter-spacing:.1em;color:var(--muted,#888);cursor:pointer;transition:.18s}
+#note-btn:hover{color:var(--accent,#2563eb);border-color:var(--accent,#2563eb)}
+#note-btn.on{color:var(--accent,#2563eb);border-color:var(--accent,#2563eb)}
+#note-panel{position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:26;display:none;
+  width:min(96vw,58rem);max-height:44vh;overflow:auto;background:#fffdf6;color:#3f3a2c;
+  border:1px solid #e6d9b4;border-bottom:none;border-radius:14px 14px 0 0;
+  box-shadow:0 -10px 34px rgba(15,23,42,.16);padding:1rem 1.4rem 1.1rem;font-size:.94rem;line-height:1.75}
+#note-panel.open{display:block}
+#note-panel .nh{display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  font-size:.72rem;letter-spacing:.18em;color:#a08b52;margin-bottom:.5rem}
+#note-panel .nh .who{letter-spacing:.06em;font-size:.72rem}
+#note-panel .nh button{border:none;background:none;font-family:inherit;font-size:.74rem;color:#a08b52;
+  cursor:pointer;text-decoration:underline;padding:0}
+#note-panel p{margin-bottom:.45rem}
+#note-panel p b{color:#7c5c00}
+#note-panel .tag{display:inline-block;margin-right:.4rem;padding:.05rem .45rem;border-radius:4px;
+  background:#f3e9c9;color:#8a6d1f;font-size:.72rem;letter-spacing:.04em}
+@media (max-height:620px){#note-btn{bottom:4.2rem;font-size:.7rem}#note-panel{max-height:52vh;font-size:.88rem}}

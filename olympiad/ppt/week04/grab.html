@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>抢 30 报数实验室 · 先玩三局，再找规律</title>
+<style>
+  :root{ --fg:#1a1a1a; --muted:#8a8a8a; --accent:#2563eb; --line:#e5e5e5; --soft:#f7f7f8; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"PingFang SC","Microsoft YaHei",-apple-system,sans-serif;color:var(--fg);
+    background:#fff;line-height:1.55;padding:10px 14px 12px}
+  button{font-family:inherit;cursor:pointer}
+  .top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+  .top h1{font-size:17px;font-weight:800}
+  .top p{font-size:12.5px;color:var(--muted)}
+  .rule{font-size:12.5px;color:#444;background:var(--soft);border-left:3px solid var(--accent);
+    padding:6px 10px;border-radius:4px;margin-bottom:8px}
+  .rule b{color:var(--accent)}
+
+  .stage{display:grid;grid-template-columns:minmax(300px,1fr) minmax(230px,.72fr);gap:14px}
+  @media (max-width:820px){ .stage{grid-template-columns:1fr} }
+
+  .board{border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+  .nums{display:grid;grid-template-columns:repeat(15,1fr);gap:3px;margin:6px 0 8px}
+  .n{height:19px;display:flex;align-items:center;justify-content:center;border-radius:4px;
+    background:#f2f3f5;color:#9aa0a6;font-size:10.5px;font-weight:700;transition:.16s}
+  .n.done{background:#e8eef9;color:#8fa6cd}
+  .n.mine{background:#dbeafe;color:#1d4ed8;box-shadow:inset 0 0 0 1.5px #2563eb}
+  .n.theirs{background:#ffe8cc;color:#b45309;box-shadow:inset 0 0 0 1.5px #f59e0b}
+  .n.target{background:#fff;color:#1a1a1a;box-shadow:inset 0 0 0 2px #1a1a1a}
+
+  .moves{display:flex;gap:8px;flex-wrap:wrap}
+  .moves button{padding:6px 14px;border-radius:999px;border:1px solid var(--accent);background:#fff;
+    color:var(--accent);font-size:13.5px;font-weight:700}
+  .moves button:hover{background:var(--accent);color:#fff}
+  .moves button:disabled{opacity:.35;cursor:not-allowed;background:#fff;color:var(--accent)}
+  .now{font-size:13px;margin:7px 0 2px}
+  .now b{color:var(--accent)}
+  .msg{min-height:1.6em;font-size:14px;font-weight:700;color:#16a34a}
+  .msg.bad{color:#dc2626}
+
+  .side{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#fcfcfd}
+  .side h2{font-size:13px;letter-spacing:.12em;color:var(--muted);font-weight:700;margin-bottom:8px}
+  .log{font-size:12px;color:#444;max-height:118px;overflow:auto;line-height:1.65}
+  .log i{color:var(--muted);font-style:normal}
+  .ctrl{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .ctrl button{padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;
+    font-size:12.5px;color:#444}
+  .ctrl button:hover{border-color:var(--accent);color:var(--accent)}
+
+  .ask{margin-top:8px;border:1px dashed #c7d7fb;background:#f7f9ff;border-radius:10px;padding:8px 12px}
+  .ask .q{font-size:12.8px;color:#334155}
+  .ask .q b{color:var(--accent)}
+  .ask .go{margin-top:8px;padding:7px 15px;border-radius:999px;border:1px solid var(--accent);
+    background:#fff;color:var(--accent);font-size:13px;font-weight:700}
+  .ask .go:hover{background:var(--accent);color:#fff}
+  .ans{display:none;margin-top:10px;padding-top:10px;border-top:1px solid #dbe4ff;font-size:13.5px;line-height:1.85}
+  .ans.show{display:block}
+  .ans b{color:var(--accent)}
+  .ans ul{list-style:none;margin-top:4px}
+  .ans li{padding-left:1.2em;position:relative}
+  .ans li::before{content:"·";position:absolute;left:.35em;color:var(--accent);font-weight:900}
+  .ans .demo{margin-top:8px;padding:6px 13px;border-radius:999px;border:1px solid #16a34a;
+    background:#fff;color:#15803d;font-size:12.5px;font-weight:700}
+  .ans .demo:hover{background:#16a34a;color:#fff}
+  code{background:#f2f3f5;padding:.06em .34em;border-radius:4px;font-size:.94em;
+    font-family:"JetBrains Mono",Consolas,monospace}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div>
+    <h1>抢 30 报数：谁报到 30，谁赢</h1>
+    <p>先跟电脑玩三局，别急着看规律——输两局之后，你就知道该报几个了。</p>
+  </div>
+</div>
+
+<div class="rule">
+  规则：从 1 开始往上数，<b>每次可以报 1 个、2 个或 3 个数</b>（必须接着报，不能跳）。<b>谁报到 30，谁就赢</b>。
+  例子：你先报「1、2」，电脑接着报「3」，你报「4、5、6」……
+</div>
+
+<div class="stage">
+  <div class="board">
+    <div class="nums" id="nums"></div>
+    <div class="moves">
+      <button data-k="1">报 1 个</button>
+      <button data-k="2">报 2 个</button>
+      <button data-k="3">报 3 个</button>
+    </div>
+    <div class="now">现在报到 <b id="last">0</b>，轮到 <b id="turn">你</b></div>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="side">
+    <h2>对局记录</h2>
+    <div class="log" id="log"><i>还没有人出手。</i></div>
+    <div class="ctrl">
+      <button id="reset">重开一局</button>
+      <button id="who">换成电脑先手</button>
+    </div>
+  </div>
+</div>
+
+<div class="ask">
+  <div class="q">先想一想：如果对手很聪明，<b>先手到底该报几个数</b>？为什么偏偏是这个数？想好了再点开。</div>
+  <button class="go" id="go">我想好了，看规律</button>
+  <div class="ans" id="ans">
+    <b>答案：先手先报 2 个数（1、2），之后对手报 x 个，你就报 4 − x 个。</b>
+    <ul>
+      <li>关键位置是 <b>2、6、10、14、18、22、26</b>——每次加 4。谁把「已经报到 2、6、10……」这样的位置留给对方，谁就赢。</li>
+      <li>为什么是 4：一回合里两人合计最多 4 个数（你 1 他 3、你 2 他 2、你 3 他 1），所以你能一直把位置推回到「加 4」的节奏上。</li>
+      <li>30 = 4 × 7 + 2，所以先手先报 2 个，把 28 留给对手，最后一手一定是你的。</li>
+      <li>程序里就一句：<code>30 % 4</code> 等于 2 —— 余几就先报几个；余 0 说明怎么报都输（换成「报到 32」你再试试）。</li>
+    </ul>
+    <button class="demo" id="demo">按这个办法走一遍给我看</button>
+  </div>
+</div>
+
+<script>
+  const MAX = 30, CYCLE = 4, START = 2;   // 必败位置：last ≡ 2 (mod 4)
+  const numsEl = document.getElementById('nums');
+  const lastEl = document.getElementById('last');
+  const turnEl = document.getElementById('turn');
+  const msgEl  = document.getElementById('msg');
+  const logEl  = document.getElementById('log');
+  const btns   = [...document.querySelectorAll('.moves button')];
+  let last = 0, whoStarts = 'you', turn = 'you', over = false;
+  let marks = {};   // 数字 -> 'mine' | 'theirs'
+
+  function buildNums() {
+    numsEl.innerHTML = '';
+    for (let i = 1; i <= MAX; i++) {
+      const d = document.createElement('div');
+      d.className = 'n' + (i === MAX ? ' target' : '');
+      d.textContent = i;
+      d.dataset.n = i;
+      numsEl.appendChild(d);
+    }
+  }
+  function paint() {
+    [...numsEl.children].forEach(el => {
+      const n = +el.dataset.n;
+      el.classList.remove('done', 'mine', 'theirs');
+      if (marks[n]) el.classList.add(marks[n]);
+      else if (n <= last) el.classList.add('done');
+    });
+    lastEl.textContent = last;
+    turnEl.textContent = over ? '—' : (turn === 'you' ? '你' : '电脑');
+    btns.forEach(b => { b.disabled = over || turn !== 'you'; });
+  }
+  function log(who, from, to) {
+    if (!logEl.dataset.started) { logEl.innerHTML = ''; logEl.dataset.started = '1'; }
+    const line = document.createElement('div');
+    line.innerHTML = '<b>' + who + '</b> 报了 ' + (to - from + 1) + ' 个：' + from + (to > from ? '~' + to : '');
+    logEl.appendChild(line);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+  function play(side, k) {
+    const from = last + 1;
+    let to = Math.min(last + k, MAX);
+    for (let i = from; i <= to; i++) marks[i] = side === 'you' ? 'mine' : 'theirs';
+    last = to;
+    log(side === 'you' ? '你' : '电脑', from, to);
+    if (last >= MAX) {
+      over = true;
+      msgEl.textContent = side === 'you' ? '你报到 30，你赢了！' : '电脑报到 30，电脑赢了。';
+      msgEl.className = 'msg' + (side === 'you' ? '' : ' bad');
+    }
+    paint();
+  }
+  // 电脑的策略：把「已报到 2、6、10……」这样的位置留给你
+  function computerMove() {
+    let target = last + 1;
+    while (target % CYCLE !== START % CYCLE) target++;
+    let k = target - last;
+    if (k < 1) k = 1;
+    if (k > 3) k = 3;
+    play('theirs', k);
+    turn = 'you';
+    paint();
+  }
+  function humanMove(k) {
+    if (over || turn !== 'you') return;
+    play('mine', k);
+    if (over) return;
+    turn = 'theirs';
+    paint();
+    setTimeout(computerMove, 520);
+  }
+  function reset(starter) {
+    last = 0; over = false; marks = {};
+    whoStarts = starter || whoStarts;
+    turn = whoStarts;
+    logEl.innerHTML = '<i>还没有人出手。</i>'; delete logEl.dataset.started;
+    msgEl.textContent = ''; msgEl.className = 'msg';
+    paint();
+    document.getElementById('who').textContent = whoStarts === 'you' ? '换成电脑先手' : '换回我先手';
+    if (whoStarts === 'computer') setTimeout(computerMove, 420);
+  }
+
+  btns.forEach(b => b.addEventListener('click', () => humanMove(+b.dataset.k)));
+  document.getElementById('reset').addEventListener('click', () => reset());
+  document.getElementById('who').addEventListener('click', () => reset(whoStarts === 'you' ? 'computer' : 'you'));
+  document.getElementById('go').addEventListener('click', () => {
+    document.getElementById('ans').classList.add('show');
+    document.getElementById('go').style.display = 'none';
+  });
+  // 演示：先手先报 2 个，之后每回合补到 4
+  document.getElementById('demo').addEventListener('click', () => {
+    last = 0; over = false; marks = {}; whoStarts = 'you'; turn = 'you';
+    logEl.innerHTML = '<i>演示：先手先报 2 个数，之后每回合补到 4。</i>'; logEl.dataset.started = '1';
+    msgEl.textContent = ''; msgEl.className = 'msg'; paint();
+    let first = true;
+    const tick = () => {
+      if (over) return;
+      let k = first ? 2 : (4 - (window.__lastK || 1));
+      if (k < 1) k = 1;
+      if (k > 3) k = 3;
+      first = false;
+      play('you', k);
+      if (over) return;
+      setTimeout(() => {
+        const ck = 1 + Math.floor(Math.random() * 3);
+        window.__lastK = Math.min(ck, MAX - last);
+        play('theirs', window.__lastK);
+        if (!over) setTimeout(tick, 560);
+      }, 560);
+    };
+    tick();
+  });
+
+  buildNums();
+  reset('you');
+</script>
+</body>
+</html>
