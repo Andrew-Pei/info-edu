@@ -722,7 +722,7 @@ window.OJ_DATA = {
           "title": "读程序：取余与分支",
           "points": 10,
           "desc": "写出下面程序的运行结果（每一行输出都要写出来）。",
-          "snippet": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int a = 7, b = 3;\n    cout << a % b << \" \" << a / b << endl;\n    if (a % b == 0) cout << \"能整除\" << endl;\n    else cout << \"不能整除\" << endl;\n    return 0;\n}"
+          "snippet": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int a = 7, b = 3;\n    cout << a % b << \" \" << a / b << endl;\n    if (a % b == 0) {\n        cout << \"能整除\" << endl;\n    } else {\n        cout << \"不能整除\" << endl;\n    }\n    return 0;\n}"
         },
         {
           "id": "c4-7",

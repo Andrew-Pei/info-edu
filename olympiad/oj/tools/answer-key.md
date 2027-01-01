@@ -496,8 +496,11 @@ using namespace std;
 int main(){
     int i, j;
     cin >> i >> j;
-    if ((i + j) % 2 == 0) cout << "WHITE" << endl;
-    else cout << "BLACK" << endl;
+    if ((i + j) % 2 == 0) {
+        cout << "WHITE" << endl;
+    } else {
+        cout << "BLACK" << endl;
+    }
     return 0;
 }
 ```
@@ -514,8 +517,11 @@ using namespace std;
 int main(){
     int n, m;
     cin >> n >> m;
-    if (n * m % 2 == 0) cout << "YES" << endl;
-    else cout << "NO" << endl;
+    if (n * m % 2 == 0) {
+        cout << "YES" << endl;
+    } else {
+        cout << "NO" << endl;
+    }
     return 0;
 }
 ```
@@ -549,8 +555,11 @@ using namespace std;
 int main(){
     int n;
     cin >> n;
-    if (n * n % 2 == 1) cout << 1 << endl;
-    else cout << 0 << endl;
+    if (n * n % 2 == 1) {
+        cout << 1 << endl;
+    } else {
+        cout << 0 << endl;
+    }
     return 0;
 }
 ```

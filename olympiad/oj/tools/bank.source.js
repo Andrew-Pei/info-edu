@@ -369,7 +369,7 @@ module.exports = {
       "title": "读程序：取余与分支",
       "points": 10,
       "desc": "写出下面程序的运行结果（每一行输出都要写出来）。",
-      "snippet": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int a = 7, b = 3;\n    cout << a % b << \" \" << a / b << endl;\n    if (a % b == 0) cout << \"能整除\" << endl;\n    else cout << \"不能整除\" << endl;\n    return 0;\n}",
+      "snippet": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int a = 7, b = 3;\n    cout << a % b << \" \" << a / b << endl;\n    if (a % b == 0) {\n        cout << \"能整除\" << endl;\n    } else {\n        cout << \"不能整除\" << endl;\n    }\n    return 0;\n}",
       "answer": "1 2\n不能整除",
       "analysis": "7 % 3 = 1（余数），7 / 3 = 2（两个整数相除只留整数部分）。条件 1 == 0 不成立，所以走 else，输出“不能整除”。"
     },
@@ -474,7 +474,7 @@ module.exports = {
           "in": "5 5\n"
         }
       ],
-      "solution": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int i, j;\n    cin >> i >> j;\n    if ((i + j) % 2 == 0) cout << \"WHITE\" << endl;\n    else cout << \"BLACK\" << endl;\n    return 0;\n}",
+      "solution": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int i, j;\n    cin >> i >> j;\n    if ((i + j) % 2 == 0) {\n        cout << \"WHITE\" << endl;\n    } else {\n        cout << \"BLACK\" << endl;\n    }\n    return 0;\n}",
       "analysis": "相邻格子颜色相反，所以颜色只由 i + j 的奇偶决定：(1,1) 和是 2，白；(1,2) 和是 3，黑。记住括号：(i + j) % 2 == 0。"
     },
     {
@@ -512,7 +512,7 @@ module.exports = {
           "in": "999 1000\n"
         }
       ],
-      "solution": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int n, m;\n    cin >> n >> m;\n    if (n * m % 2 == 0) cout << \"YES\" << endl;\n    else cout << \"NO\" << endl;\n    return 0;\n}",
+      "solution": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int n, m;\n    cin >> n >> m;\n    if (n * m % 2 == 0) {\n        cout << \"YES\" << endl;\n    } else {\n        cout << \"NO\" << endl;\n    }\n    return 0;\n}",
       "analysis": "一块骨牌占 2 格，所以总格数必须是偶数；只要行数或列数有一个是偶数，就能沿着那一个方向一路铺过去，所以“总格数是偶数”既是必要条件也是充分条件。"
     },
     {
@@ -588,7 +588,7 @@ module.exports = {
           "in": "7\n"
         }
       ],
-      "solution": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int n;\n    cin >> n;\n    if (n * n % 2 == 1) cout << 1 << endl;\n    else cout << 0 << endl;\n    return 0;\n}",
+      "solution": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int n;\n    cin >> n;\n    if (n * n % 2 == 1) {\n        cout << 1 << endl;\n    } else {\n        cout << 0 << endl;\n    }\n    return 0;\n}",
       "analysis": "n 是偶数时黑白一样多，差 0；n 是奇数时总格数是奇数，白格开头白格结尾，四个角全是白格，白格正好多 1 个。所以只要看 n×n 是奇数还是偶数。"
     },
     {
