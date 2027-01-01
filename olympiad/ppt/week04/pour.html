@@ -83,6 +83,17 @@
   目标：让其中一只桶里正好是 <b>4 升</b>。
 </div>
 
+<div class="ask">
+  <div class="q">先想一想：为什么 3 升和 5 升<b>一定能</b>量出 4 升？换成 4 升和 6 升桶，还能量出 4 升吗？（想不通就动手试，试完再点右边）</div>
+  <button class="go" id="go">我想好了，看答案</button>
+  <div class="ans" id="ans">
+    <b>最少 6 步</b>：装满 5 → 倒满 3（5 桶剩 2）→ 倒空 3 → 把 2 倒进 3 → 再装满 5 → 5 往 3 里倒 1 升，<b>5 桶正好 4 升</b>。
+    判定一句话：<code>c ≤ 大桶容量</code> 且 <code>c % gcd(a, b) == 0</code> —— 所以 3 和 5 能量出 4，4 和 6 能量出 2、4，量不出 1。
+    <button class="play" id="play">照最快的方法倒一遍</button>
+  </div>
+  </div>
+</div>
+
 <div class="stage">
   <div class="panel">
     <div class="buckets">
@@ -118,16 +129,7 @@
   </div>
 </div>
 
-<div class="ask">
-  <div class="q">先想一想：为什么 3 升和 5 升<b>一定能</b>量出 4 升？如果换成 4 升桶和 6 升桶，还能量出 4 升吗？</div>
-  <button class="go" id="go">我想好了，看答案</button>
-  <div class="ans" id="ans">
-    <b>最少 6 步</b>：装满 5 → 倒满 3（5 桶剩 2）→ 倒空 3 → 把 2 倒进 3 → 再装满 5 → 5 往 3 里倒 1 升，<b>5 桶正好 4 升</b>。
-    判定一句话：<code>c ≤ 大桶容量</code> 且 <code>c % gcd(a, b) == 0</code> —— 所以 3 和 5 能量出 4，4 和 6 能量出 2、4，量不出 1。
-    <button class="play" id="play">照最快的方法倒一遍</button>
-  </div>
-  </div>
-</div>
+
 
 <script>
   const CA = 3, CB = 5, GOAL = 4;
