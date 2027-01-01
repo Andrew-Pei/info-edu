@@ -20,9 +20,9 @@
   @media (max-width:840px){ .stage{grid-template-columns:1fr} }
   .panel{border:1px solid var(--line);border-radius:10px;padding:9px 12px}
 
-  .buckets{display:flex;gap:22px;justify-content:center;align-items:flex-end;padding:2px 0 0}
+  .buckets{display:flex;gap:22px;justify-content:center;align-items:flex-end;padding:0}
   .bk{width:104px;text-align:center}
-  .glass{position:relative;height:132px;border:2px solid #cfd6df;border-top:none;
+  .glass{position:relative;height:104px;border:2px solid #cfd6df;border-top:none;
     border-radius:0 0 14px 14px;background:linear-gradient(#fbfcfd,#fff);overflow:hidden}
   .water{position:absolute;left:0;right:0;bottom:0;height:0;transition:height .35s ease;
     background:linear-gradient(180deg,#93c5fd,#3b82f6)}
@@ -34,8 +34,8 @@
   .goal{font-size:13px;color:#444;text-align:center;margin-top:6px}
   .goal b{color:#16a34a}
 
-  .ops{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
-  .ops button{padding:6px 5px;border-radius:9px;border:1px solid var(--line);background:#fff;
+  .ops{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px}
+  .ops button{padding:5px 4px;border-radius:9px;border:1px solid var(--line);background:#fff;
     font-size:12.5px;color:#333}
   .ops button:hover{border-color:var(--accent);color:var(--accent)}
   .ops button:disabled{opacity:.4;cursor:not-allowed}
@@ -68,6 +68,7 @@
   .code .l::before{content:attr(data-n);position:absolute;left:0;width:2.4em;text-align:right;
     color:#b8bcc4;font-size:.92em}
   .code .cap2{font-size:12px;color:var(--muted);padding:0 14px 0 3.1em;margin-top:6px}
+@media (max-height:520px){ .glass{height:82px} .log{max-height:92px} .rule{display:none} .top .sub{display:none} .ask{margin-top:6px} }
 </style>
 </head>
 <body>
@@ -96,7 +97,6 @@
         <div class="amt" id="aB">0 升</div>
       </div>
     </div>
-    <div class="goal">目标：某只桶里正好是 <b>4 升</b></div>
     <div class="ops">
       <button data-op="fillA">装满 3 升</button>
       <button data-op="fillB">装满 5 升</button>
