@@ -141,7 +141,16 @@
   document.addEventListener('click', event => {
     if (event.button !== 0) return;
     if (event.target.closest('a, input, textarea, select, label')) return;
-    if (event.target.closest('#nav') && !event.target.closest('#nav button')) return;
+    // 左右箭头各走各的方向：先收/放要点，收放完了再翻页。
+    const navButton = event.target.closest('#nav button');
+    if (navButton) {
+      if (step(navButton.id === 'prev' ? -1 : 1)) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+      return;
+    }
+    if (event.target.closest('#nav')) return;
     if (hasSelection()) return;
     if (!step(1)) return;
     event.preventDefault();
