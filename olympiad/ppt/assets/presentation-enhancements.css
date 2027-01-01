@@ -187,3 +187,10 @@ pre.cl-num .cl::before {
 #note-panel .tag{display:inline-block;margin-right:.4rem;padding:.05rem .45rem;border-radius:4px;
   background:#f3e9c9;color:#8a6d1f;font-size:.72rem;letter-spacing:.04em}
 @media (max-height:620px){#note-btn{bottom:4.2rem;font-size:.7rem}#note-panel{max-height:52vh;font-size:.88rem}}
+
+/* ------------------------------------------------------------------
+   代码块关掉编程连字。
+   JetBrains Mono / Cascadia Code 默认会把 <= 连成 ≤、!= 连成 ≠、-> 连成 →，
+   学生看到的就不是 C++ 真正的运算符了，所以这里一律关掉。
+   ------------------------------------------------------------------ */
+pre, code, kbd, samp, pre.cl-num .cl { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "calt" 0, "dlig" 0; }
