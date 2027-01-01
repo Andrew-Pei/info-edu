@@ -49,7 +49,8 @@
   .codebox .copybtn:hover { color:var(--accent); border-color:var(--accent); }
   .rule { width:4rem; height:4px; background:var(--accent); margin-bottom:1.6rem; }
   .sub { margin-top:1.6rem; font-size:1.05rem; color:var(--muted); letter-spacing:.1em; }
-  .ojwrap { display:flex; flex-direction:column; align-items:flex-start; }
+  /* 注意：ojwrap 直接挂在 section.slide 上，这里不能再写 display:flex，否则会盖过 .slide{display:none}，让这页叠在每页下面 */
+  .ojwrap { flex-direction:column; align-items:flex-start; }
   .ojlink { display:inline-flex; align-items:center; padding:1.1rem 2.2rem; background:var(--accent); color:#fff; font-size:1.4rem; font-weight:600; text-decoration:none; border-radius:10px; }
   .ojlink:hover { filter:brightness(1.08); }
   .ojurl { margin-top:1rem; font-size:.95rem; color:var(--muted); }
