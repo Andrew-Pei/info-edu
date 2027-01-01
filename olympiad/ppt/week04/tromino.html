@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>残缺棋盘实验室 · 任意两格残缺能不能铺满</title>
+<style>
+  :root{
+    --bg-deep:#060d1f; --bg-card:rgba(13,24,48,.92); --bg-panel:#172542;
+    --line:rgba(148,163,184,.24); --text:#f8fafc; --sub:#cbd5e1; --muted:#94a3b8;
+    --cyan:#22d3ee; --amber:#fbbf24; --emerald:#34d399; --rose:#fb7185; --indigo:#818cf8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",-apple-system,sans-serif;
+    background:var(--bg-deep); color:var(--text); line-height:1.6; min-height:100vh;
+    background-image:radial-gradient(circle at 10% 8%,rgba(6,182,212,.16),transparent 38%),
+                     radial-gradient(circle at 90% 90%,rgba(99,102,241,.16),transparent 42%);
+  }
+  button{font-family:inherit;cursor:pointer}
+  a{color:var(--cyan);text-decoration:none}
+
+  header{position:sticky;top:0;z-index:30;background:rgba(6,13,31,.95);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);padding:10px 18px;display:flex;flex-wrap:wrap;
+    align-items:center;justify-content:space-between;gap:10px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand-icon{width:40px;height:40px;border-radius:12px;flex:0 0 auto;display:flex;align-items:center;
+    justify-content:center;font-size:20px;background:linear-gradient(135deg,#22d3ee,#3b82f6);
+    box-shadow:0 6px 16px rgba(34,211,238,.32)}
+  .brand h1{font-size:19px;font-weight:900;line-height:1.2}
+  .brand p{font-size:12px;color:var(--muted)}
+  .links{display:flex;gap:8px;flex-wrap:wrap;font-size:13px}
+  .links a{padding:6px 12px;border:1px solid var(--line);border-radius:999px}
+
+  main{max-width:1320px;margin:0 auto;padding:18px 18px 40px;display:grid;
+       grid-template-columns:minmax(320px,1fr) minmax(360px,1.05fr);gap:18px;align-items:start}
+  @media (max-width:960px){ main{grid-template-columns:1fr} }
+
+  .card{background:var(--bg-card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+  .card h2{font-size:17px;font-weight:900;margin-bottom:4px}
+  .card h2 .num{color:var(--cyan);margin-right:6px}
+  .card .hint{font-size:13px;color:var(--muted);margin-bottom:12px}
+
+  /* ---------- 棋盘 ---------- */
+  .board-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .size-group{display:flex;gap:6px}
+  .size-group button{padding:5px 12px;border-radius:999px;border:1px solid var(--line);
+    background:transparent;color:var(--sub);font-size:13px;font-weight:700}
+  .size-group button.on{background:rgba(34,211,238,.16);border-color:var(--cyan);color:var(--cyan)}
+
+  .grid{display:grid;gap:3px;background:#0b1526;padding:8px;border-radius:14px;
+        border:2px solid rgba(148,163,184,.35);width:100%;max-width:min(100%,54vh);
+        margin:0 auto;aspect-ratio:1/1;user-select:none}
+  .cell{border:none;border-radius:5px;font-weight:900;font-size:13px;color:#0f172a;
+        display:flex;align-items:center;justify-content:center;transition:transform .1s ease, background .12s}
+  .cell:not(.hole):not(.taken):hover{outline:2px solid rgba(34,211,238,.7)}
+  .cell.white{background:#e8eef7}
+  .cell.black{background:#1c2a44;color:#cbd5e1}
+  .cell.hole{background:#020617;border:1px dashed rgba(251,113,133,.8);color:var(--rose);cursor:pointer}
+  .cell.taken{color:#0f172a}
+  .cell.sel{outline:3px solid var(--cyan);transform:scale(.9)}
+  .cell.ghost{outline:2px dashed rgba(251,191,36,.9)}
+
+  .previews{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .previews button{padding:7px 12px;border-radius:10px;border:1px solid var(--line);
+    background:#0f1b31;color:var(--sub);font-size:13px}
+  .previews button:hover{border-color:var(--cyan);color:var(--cyan)}
+
+  /* ---------- 判断面板 ---------- */
+  .steps{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+  .step{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;
+        background:#0f1b31;border:1px solid var(--line)}
+  .step .mark{width:24px;height:24px;flex:0 0 auto;border-radius:50%;display:flex;align-items:center;
+    justify-content:center;font-size:14px;font-weight:900;background:#22304f;color:var(--muted)}
+  .step.ok .mark{background:rgba(52,211,153,.2);color:var(--emerald)}
+  .step.bad .mark{background:rgba(251,113,133,.2);color:var(--rose)}
+  .step .body{font-size:13.5px;color:var(--sub)}
+  .step .body b{font-size:15px}
+  .step .body .val{color:var(--text);font-weight:900}
+
+  .counts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .counts div{background:#0f1b31;border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}
+  .counts span{display:block;font-size:11px;color:var(--muted);font-weight:700}
+  .counts strong{font-size:22px;font-weight:900}
+  .c-white strong{color:#e8eef7}
+  .c-black strong{color:var(--indigo)}
+  .c-left strong{color:var(--amber)}
+
+  .verdict{margin-top:12px;padding:12px 14px;border-radius:12px;font-weight:900;font-size:14.5px;
+    border:1px dashed var(--line);color:var(--muted);background:#0b1526}
+  .verdict.ok{border-color:rgba(52,211,153,.7);color:var(--emerald);background:rgba(52,211,153,.08)}
+  .verdict.bad{border-color:rgba(251,113,133,.7);color:var(--rose);background:rgba(251,113,133,.08)}
+  .verdict small{display:block;font-weight:600;font-size:12.5px;color:var(--sub);margin-top:4px;line-height:1.6}
+
+  /* ---------- 操作 ---------- */
+  .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .acts button{padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#0f1b31;
+    color:var(--sub);font-size:13.5px;font-weight:700}
+  .acts button:hover:not(:disabled){border-color:var(--cyan);color:var(--cyan)}
+  .acts button.primary{background:linear-gradient(135deg,#22d3ee,#3b82f6);border:none;color:#04121f}
+  .acts button.primary:hover:not(:disabled){filter:brightness(1.08);color:#04121f}
+  .acts button:disabled{opacity:.42;cursor:not-allowed}
+
+  .msg{margin-top:10px;font-size:13.5px;font-weight:800;color:var(--cyan);min-height:22px}
+
+  .code{margin-top:12px;background:#0b1526;border:1px solid var(--line);border-radius:12px;
+    padding:12px 14px;font-family:"JetBrains Mono",Consolas,monospace;font-size:12.5px;line-height:1.75;
+    color:#dbeafe;overflow-x:auto;white-space:pre}
+  .code .cm{color:#7c8aa5}
+
+  .note{margin-top:12px;font-size:12.5px;color:var(--muted);line-height:1.65}
+  .note b{color:var(--amber)}
+  .inv{margin-top:10px;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.35);
+       border-radius:12px;padding:10px 12px;font-size:13px;color:#fde68a}
+  footer{text-align:center;font-size:12px;color:var(--muted);padding:0 18px 26px}
+
+  /* 嵌在课件幻灯片里（窗口较矮）时整体收一档，保证棋盘整块看得全 */
+  @media (max-height:760px){
+    header{padding:6px 14px}
+    .brand-icon{width:32px;height:32px;font-size:16px;border-radius:10px}
+    .brand h1{font-size:16px}
+    .brand p{font-size:11px}
+    .links a{padding:4px 10px;font-size:12px}
+    main{padding:10px 14px 20px;gap:14px}
+    .card{padding:12px 14px;border-radius:14px}
+    .card h2{font-size:15px}
+    .card .hint{font-size:12px;margin-bottom:8px}
+    .grid{max-width:min(100%,50vh)}
+    .counts strong{font-size:18px}
+    .counts div{padding:6px}
+    .step{padding:8px 10px}
+    .step .body{font-size:12.5px}
+    .step .body b{font-size:14px}
+    .verdict{font-size:13.5px;padding:10px 12px}
+    .acts button{padding:7px 12px;font-size:12.5px}
+    .code{font-size:11.5px;padding:10px 12px}
+    .inv{font-size:12px;padding:9px 11px}
+    .previews button{padding:6px 10px;font-size:12px}
+    .msg{font-size:12.5px}
+    footer{padding-bottom:18px}
+  }
+  @media (max-height:620px){
+    main{padding:8px 12px 16px}
+    .grid{max-width:min(100%,46vh)}
+    .inv{display:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="brand-icon">♟️</div>
+    <div>
+      <h1>残缺棋盘实验室</h1>
+      <p>任意挖掉两格，先判断有没有解，再亲手铺满</p>
+    </div>
+  </div>
+  <div class="links">
+    <a href="./">← 回到第 4 课课件</a>
+    <a href="../week03/interactive.html">第 3 课 · 课堂互动平台</a>
+  </div>
+</header>
+
+<main>
+  <!-- 左：棋盘 -->
+  <section class="card">
+    <div class="board-head">
+      <div>
+        <h2>棋盘</h2>
+        <div class="hint" id="board-hint">第 1 步：点两格，把它们挖掉（可以是任意两格）</div>
+      </div>
+      <div class="size-group">
+        <button id="btn-8" class="on">8 × 8</button>
+        <button id="btn-4">4 × 4</button>
+      </div>
+    </div>
+    <div id="board" class="grid"></div>
+    <div class="previews">
+      <button id="p-classic">经典：左上 + 右下（同色）</button>
+      <button id="p-adj">相邻两格（异色）</button>
+      <button id="p-same">随机两格同色</button>
+      <button id="p-diff">随机两格异色</button>
+    </div>
+    <div class="counts">
+      <div class="c-white"><span>剩余白格</span><strong id="n-white">32</strong></div>
+      <div class="c-black"><span>剩余黑格</span><strong id="n-black">32</strong></div>
+      <div class="c-left"><span>还没铺的空格</span><strong id="n-empty">64</strong></div>
+    </div>
+  </section>
+
+  <!-- 右：判断 + 操作 -->
+  <section class="card">
+    <h2><span class="num">②</span>判断：这两格挖掉，能不能铺满</h2>
+    <div class="hint">判断只用两步，和课件里写的那段程序一模一样</div>
+
+    <div class="steps">
+      <div class="step" id="st1">
+        <div class="mark" id="st1-mark">1</div>
+        <div class="body">数格子：还剩 <b class="val" id="v-count">64</b> 个空格。骨牌一次盖 2 格，所以必须是偶数。
+          <br><span id="st1-note" style="color:var(--muted)">挖掉 2 格后永远是偶数，这条永远成立，判断不了。</span></div>
+      </div>
+      <div class="step" id="st2">
+        <div class="mark" id="st2-mark">2</div>
+        <div class="body">染色：看被挖掉的两格颜色是否相同（左上角算白，黑白相间）。
+          <br><span id="st2-note" style="color:var(--muted)">还没挖满两格。</span></div>
+      </div>
+      <div class="step" id="st3">
+        <div class="mark" id="st3-mark">3</div>
+        <div class="body">比数量：每块骨牌都盖 <b>1 白 + 1 黑</b>，所以剩下的白格和黑格必须一样多。
+          <br><span id="st3-note" style="color:var(--muted)">挖完再算。</span></div>
+      </div>
+    </div>
+
+    <div class="verdict" id="verdict">先挖掉两格，这里会给出结论<small>判定依据：一块 1×2 骨牌永远盖住相邻的一白一黑，这是不会变的规律（不变量）。</small></div>
+
+    <div class="acts">
+      <button id="btn-solve" class="primary" disabled>让电脑铺给我看</button>
+      <button id="btn-undo">撤销一块</button>
+      <button id="btn-clear">清空骨牌</button>
+      <button id="btn-color">显示黑白</button>
+      <button id="btn-rehole">重挖两格</button>
+    </div>
+    <div class="msg" id="msg">已放 0 / 31 块骨牌</div>
+
+    <div class="inv">🔍 一句话说清：挖掉的两格<b>颜色相同</b>，剩下的白黑就差了 2 格，31 块骨牌要 31 白 31 黑，永远配不齐 —— 这就是“左上 + 右下”铺不满的原因。挖掉的两格<b>颜色不同</b>，白黑各 31，一定铺得满（可以让电脑铺给你看）。
+      <br><span style="color:#fcd34d">8×8 一共 2016 种“挖两格”的方式：两格同色的 992 种全都铺不满，两格异色的 1024 种全都铺得满 —— 这就是课上说的“黑白染色不变量”。</span></div>
+
+    <div class="code"><span class="cm">// 输入两个残缺位置（行、列），判断能不能铺满</span>
+int r1, c1, r2, c2;
+cin &gt;&gt; r1 &gt;&gt; c1 &gt;&gt; r2 &gt;&gt; c2;
+if ((r1 + c1) % 2 == (r2 + c2) % 2) cout &lt;&lt; "NO";   <span class="cm">// 同色：黑白配不齐</span>
+else                              cout &lt;&lt; "YES";  <span class="cm">// 异色：白黑各一半</span></div>
+
+    <div class="note">课堂第一步别看答案：自己数一遍白黑，再说结论；说出来之后再点“让电脑铺给我看”验证。</div>
+  </section>
+</main>
+
+<footer>重庆八中 · 信息竞赛入门 · 第 4 课配套练习 &nbsp;|&nbsp; 想练第 3 课的三个活动，去 <a href="../week03/interactive.html">课堂互动平台</a></footer>
+
+<script>
+(() => {
+  const palette = ['#22d3ee','#fb923c','#a78bfa','#34d399','#f472b6','#facc15','#60a5fa','#f87171'];
+  let N = 8;
+  let holes = [];        // [{r,c}]
+  let doms = [];         // [{r1,c1,r2,c2,color}]
+  let sel = null;        // 选中待铺的格子
+  let showColor = true;  // 是否显示黑白底色
+  let animTimer = null;
+  let lastNodes = 0;          // 电脑这次搜索用了多少步
+
+  const $ = id => document.getElementById(id);
+  const boardEl = $('board');
+
+  const isWhite = (r, c) => (r + c) % 2 === 0;
+  const isHole = (r, c) => holes.some(h => h.r === r && h.c === c);
+  const domAt = (r, c) => doms.find(d => (d.r1 === r && d.c1 === c) || (d.r2 === r && d.c2 === c));
+  const cells = N * N;
+  const totalDom = () => (cells - 2) / 2;
+
+  function stopAnim() { if (animTimer) { clearInterval(animTimer); animTimer = null; } }
+
+  function render() {
+    boardEl.style.gridTemplateColumns = `repeat(${N}, 1fr)`;
+    boardEl.innerHTML = '';
+    let w = 0, b = 0;
+    for (let r = 0; r < N; r++) {
+      for (let c = 0; c < N; c++) {
+        const btn = document.createElement('button');
+        btn.className = 'cell';
+        const hole = isHole(r, c), dom = domAt(r, c);
+        if (hole) {
+          btn.classList.add('hole');
+          btn.textContent = '×';
+          btn.title = '残缺格';
+        } else {
+          if (isWhite(r, c)) w++; else b++;
+          if (!dom && showColor) btn.classList.add(isWhite(r, c) ? 'white' : 'black');
+          btn.textContent = '';
+          if (sel && sel.r === r && sel.c === c) btn.classList.add('sel');
+          btn.onclick = () => onClick(r, c);
+          if (dom) {
+            btn.classList.add('taken');
+            btn.style.background = dom.color;
+            btn.textContent = '●';
+            btn.title = '已被骨牌盖住（点“撤销一块”可回退）';
+            btn.onclick = null;
+          }
+        }
+        boardEl.appendChild(btn);
+      }
+    }
+    $('n-white').textContent = w;
+    $('n-black').textContent = b;
+    $('n-empty').textContent = cells - 2 - doms.length * 2;
+    $('msg').textContent = `已放 ${doms.length} / ${totalDom()} 块骨牌`;
+    if (doms.length === totalDom() && holes.length === 2) {
+      $('msg').textContent = lastNodes
+        ? `🎉 铺满了：${totalDom()} 块骨牌，电脑搜索 ${lastNodes} 步。异色两格，一定有解。`
+        : `🎉 铺满了！${totalDom()} 块骨牌，一格不剩、一块不重 —— 这说明这对残缺位置真的有解。`;
+    }
+    analyze();
+  }
+
+  function analyze() {
+    const n = cells - 2;
+    const w = $('n-white').textContent, b = $('n-black').textContent;
+    $('v-count').textContent = n;
+    $('st1').className = 'step ok';
+    $('st1-mark').textContent = '✓';
+    $('st1-note').textContent = `${N}×${N} 挖 2 格，剩 ${n} 格，是偶数 —— 这一条永远成立，判断不了行不行。`;
+
+    if (holes.length < 2) {
+      $('st2').className = 'step'; $('st2-mark').textContent = '2';
+      $('st2-note').textContent = `已经挖了 ${holes.length} 格，还要再挖 ${2 - holes.length} 格。`;
+      $('st3').className = 'step'; $('st3-mark').textContent = '3';
+      $('st3-note').textContent = '挖完再算。';
+      const v = $('verdict'); v.className = 'verdict';
+      v.innerHTML = '先挖掉两格，这里会给出结论<small>判定依据：一块 1×2 骨牌永远盖住相邻的一白一黑，这是不会变的规律（不变量）。</small>';
+      $('btn-solve').disabled = true;
+      $('btn-solve').textContent = '让电脑铺给我看';
+      return;
+    }
+
+    const sameColor = isWhite(holes[0].r, holes[0].c) === isWhite(holes[1].r, holes[1].c);
+    const c1 = isWhite(holes[0].r, holes[0].c) ? '白' : '黑';
+    const c2 = isWhite(holes[1].r, holes[1].c) ? '白' : '黑';
+    $('st2').className = 'step ' + (sameColor ? 'bad' : 'ok');
+    $('st2-mark').textContent = sameColor ? '✗' : '✓';
+    $('st2-note').textContent = `挖掉的两格是「${c1}」和「${c2}」—— ${sameColor ? '颜色相同' : '颜色不同'}。`;
+
+    $('st3').className = 'step ' + (sameColor ? 'bad' : 'ok');
+    $('st3-mark').textContent = sameColor ? '✗' : '✓';
+    $('st3-note').textContent = `剩余白 ${w} 格、黑 ${b} 格，${sameColor ? '差 2 格，配不齐' : '正好相等'}。`;
+
+    const v = $('verdict');
+    if (sameColor) {
+      v.className = 'verdict bad';
+      v.innerHTML = `结论：一定铺不满 — 白 ${w} 格、黑 ${b} 格，差 2 格<small>${totalDom()} 块骨牌要 ${totalDom()} 白 ${totalDom()} 黑，缺的这 2 格永远补不上。左上 + 右下就是这种情况（(1,1) 和 (8,8) 都是白格）。</small>`;
+      $('btn-solve').disabled = true;
+      $('btn-solve').textContent = '同色，铺不满，不用试';
+    } else {
+      v.className = 'verdict ok';
+      v.innerHTML = `结论：一定铺得满 — 白 ${w} 格、黑 ${b} 格，正好相等<small>两条规则其实是一条：挖掉的两格颜色不同 ⇔ 剩下白黑相等。理论上保证有解，接下来亲手铺、或者让电脑铺。</small>`;
+      $('btn-solve').disabled = false;
+      $('btn-solve').textContent = '让电脑铺给我看';
+    }
+  }
+
+  function onClick(r, c) {
+    stopAnim();
+    if (isHole(r, c)) {                      // 点已挖掉的格子 = 填回去
+      holes = holes.filter(h => !(h.r === r && h.c === c));
+      doms = []; sel = null; render(); return;
+    }
+    if (holes.length < 2) {                  // 第 1 步：挖格
+      holes.push({ r, c });
+      doms = []; sel = null;
+      $('board-hint').textContent = holes.length < 2
+        ? '再点一格，把它也挖掉'
+        : '第 2 步：看右边的判断；也可以开始铺骨牌（点一格，再点它上下左右的邻居）';
+      render(); return;
+    }
+    // 铺骨牌阶段
+    if (!sel) { sel = { r, c }; render(); return; }
+    if (sel.r === r && sel.c === c) { sel = null; render(); return; }
+    if (Math.abs(sel.r - r) + Math.abs(sel.c - c) === 1) {
+      doms.push({ r1: sel.r, c1: sel.c, r2: r, c2: c, color: palette[doms.length % palette.length] });
+      sel = null;
+      $('msg').textContent = `已放 ${doms.length} / ${totalDom()} 块骨牌`;
+      render(); return;
+    }
+    sel = { r, c }; render();                  // 不相邻：改选这一格
+  }
+
+  function resetAll(size) {
+    stopAnim();
+    N = size || N; holes = []; doms = []; sel = null;
+    $('board-hint').textContent = '第 1 步：点两格，把它们挖掉（可以是任意两格）';
+    render();
+  }
+
+  function setHoles(list) {
+    stopAnim(); holes = list.slice(0, 2); doms = []; sel = null;
+    $('board-hint').textContent = holes.length < 2 ? '再点一格，把它也挖掉'
+      : '第 2 步：看右边的判断；也可以开始铺骨牌（点一格，再点它上下左右的邻居）';
+    render();
+  }
+
+  function undo() {
+    stopAnim(); doms.pop(); sel = null; render();
+  }
+
+  /* 让电脑铺：最朴素的回溯——总挑最靠前（行优先）的空格，试着往右、往下各放一块 */
+  function solve() {
+    const n = N, total = n * n;
+    const used = new Uint8Array(total);
+    holes.forEach(h => { used[h.r * n + h.c] = 1; });
+    const out = [];
+    let nodes = 0, capped = false;
+    const LIMIT = 300000;
+    const free = (r, c) => r >= 0 && r < n && c >= 0 && c < n && used[r * n + c] === 0;
+
+    function dfs() {
+      if (++nodes > LIMIT) { capped = true; return false; }
+      let idx = -1;
+      for (let i = 0; i < total; i++) if (used[i] === 0) { idx = i; break; }
+      if (idx < 0) return true;
+      const r = Math.floor(idx / n), c = idx % n;
+      used[idx] = 1;
+      if (free(r, c + 1)) {
+        used[r * n + c + 1] = 1; out.push([r, c, r, c + 1]);
+        if (dfs()) return true;
+        out.pop(); used[r * n + c + 1] = 0;
+      }
+      if (free(r + 1, c)) {
+        used[(r + 1) * n + c] = 1; out.push([r, c, r + 1, c]);
+        if (dfs()) return true;
+        out.pop(); used[(r + 1) * n + c] = 0;
+      }
+      used[idx] = 0;
+      return false;
+    }
+
+    const ok = dfs();
+    return { ok, plan: out.map(([r1, c1, r2, c2]) => ({ r1, c1, r2, c2 })), nodes, capped };
+  }
+
+  function solveAndShow() {
+    stopAnim(); lastNodes = 0;
+    const res = solve();
+    if (!res.ok) {
+      $('msg').textContent = `电脑在 ${res.nodes} 步以内没有找到铺法。8×8 的异色两格一定铺得满，遇到这种情况请点“重挖两格”再试。`;
+      return;
+    }
+    doms = []; sel = null; lastNodes = res.nodes; render();
+    $('msg').textContent = `电脑用了 ${res.nodes} 步搜索找到铺法，正在铺…`;
+    let k = 0;
+    animTimer = setInterval(() => {
+      if (k >= res.plan.length) {
+        stopAnim();
+        $('msg').textContent = `🎉 电脑铺满了：${res.plan.length} 块骨牌，搜索 ${res.nodes} 步。异色两格，一定有解。`;
+        render();
+        return;
+      }
+      const p = res.plan[k++];
+      doms.push({ ...p, color: palette[doms.length % palette.length] });
+      render();
+    }, 55);
+  }
+
+  /* ---------------- 事件 ---------------- */
+  $('btn-8').onclick = () => { $('btn-8').classList.add('on'); $('btn-4').classList.remove('on'); resetAll(8); };
+  $('btn-4').onclick = () => { $('btn-4').classList.add('on'); $('btn-8').classList.remove('on'); resetAll(4); };
+  $('btn-undo').onclick = undo;
+  $('btn-clear').onclick = () => { stopAnim(); doms = []; sel = null; render(); };
+  $('btn-color').onclick = () => { showColor = !showColor; render(); };
+  $('btn-rehole').onclick = () => resetAll(N);
+  $('btn-solve').onclick = solveAndShow;
+  $('p-classic').onclick = () => { const n = N; setHoles([{ r: 0, c: 0 }, { r: n - 1, c: n - 1 }]); };
+  $('p-adj').onclick = () => { const m = Math.floor(N / 2); setHoles([{ r: m, c: m }, { r: m, c: m + 1 }]); };
+  $('p-same').onclick = () => {
+    const n = N, a = { r: rnd(n), c: rnd(n) };
+    let b;
+    do { b = { r: rnd(n), c: rnd(n) }; } while (b.r === a.r && b.c === a.c || isWhite(b.r, b.c) !== isWhite(a.r, a.c));
+    setHoles([a, b]);
+  };
+  $('p-diff').onclick = () => {
+    const n = N, a = { r: rnd(n), c: rnd(n) };
+    let b;
+    do { b = { r: rnd(n), c: rnd(n) }; } while (b.r === a.r && b.c === a.c || isWhite(b.r, b.c) === isWhite(a.r, a.c));
+    setHoles([a, b]);
+  };
+  const rnd = n => Math.floor(Math.random() * n);
+
+  render();
+})();
+</script>
+</body>
+</html>

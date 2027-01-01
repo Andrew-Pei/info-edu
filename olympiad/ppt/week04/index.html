@@ -80,6 +80,19 @@
     .codebox{margin-top:.6rem}
   }
 
+  /* 嵌入整页互动平台：标题留一条窄栏，下方 iframe 撑满 */
+  .slide-embed { padding:4vh 4vw 3vh; justify-content:flex-start; }
+  .slide-embed .embed-head { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:1rem; }
+  .slide-embed .embed-head .kicker { margin-bottom:.5rem; }
+  .slide-embed h2 { margin-bottom:0; font-size:1.7rem; }
+  .embed-frame-wrap { flex:1; min-height:0; border:1px solid var(--line); border-radius:10px; overflow:hidden; background:#060d1f; }
+  .embed-frame-wrap iframe { width:100%; height:100%; border:0; display:block; }
+  .embed-open { font-size:.95rem; color:var(--accent); text-decoration:none; white-space:nowrap; }
+  .embed-open:hover { text-decoration:underline; }
+  @media (max-width:900px){ .slide-embed { padding:3vh 3vw 2.5vh } }
+  @media (max-height:840px){ .slide-embed { padding:3vh 3vw 2.4vh } .slide-embed h2 { font-size:1.45rem } }
+  @media (max-height:740px){ .slide-embed { padding:2.4vh 2.6vw 2vh } .slide-embed h2 { font-size:1.3rem } }
+  @media (max-height:620px){ .slide-embed { padding:2vh 2.2vw 1.8vh } .slide-embed h2 { font-size:1.2rem } }
 </style>
 <link rel="stylesheet" href="../assets/presentation-enhancements.css?v=4">
 </head>
@@ -127,10 +140,30 @@ n = 5         5  % 4 = 1  → 先手先拿 1 颗，必胜</pre><div class="box">
 
 <section class="slide"><div class="kicker">思维三 · 染色</div><h2>8×8 棋盘切掉两格，为什么铺不满</h2><ul class="points"><li>棋盘 64 格，黑白相间，黑白各 <b>32</b> 格</li><li>一块 1×2 骨牌盖住相邻两格，相邻两格一定<b>一黑一白</b><small>所以每块骨牌都“消耗”一黑一白，这是永远不变的规律</small></li><li>左上角和右下角在棋盘上<b>是同一种颜色</b>，切掉它们，剩下黑白变成 30 和 32（或反过来）</li><li>31 块骨牌需要 31 黑 31 白，现在是 30 和 32，<b>配不齐</b>，所以一定铺不满</li></ul><div class="box gold"><span class="lb">找不变量</span>数目一直在变，但“黑白必须相等”这条永远不变。抓住不变的那条，就能一句话说清“为什么不行”。</div></section>
 
+<section class="slide"><div class="kicker">思维三 · 染色</div><h2>把这两格换个位置，答案就变了</h2><ul class="points"><li>左上 (1,1) + 右下 (8,8)：两格<b>都是白格</b>，剩下白 <b>30</b>、黑 <b>32</b><small>31 块骨牌要 31 白 31 黑，差 2 格配不齐 → 一定铺不满</small></li><li>相邻两格，比如 (4,4) + (4,5)：一白一黑，剩下白 <b>31</b>、黑 <b>31</b><small>正好相等 → 一定铺得满，只是要动手试出来怎么铺</small></li><li>同一行里隔一格，比如 (4,4) + (4,6)：又都是白格，白 30 黑 32 → 还是不行</li><li>可见决定答案的不是“挖在哪”，而是<b>这两格颜色是否相同</b></li></ul><div class="box gold"><span class="lb">判断三步</span>① 数格子：8×8 挖 2 格永远是 62 格，偶数——这一步永远通过，帮不上判断<br>② 数颜色：给每格按 (i + j) 的奇偶上色，数剩下多少白、多少黑<br>③ 比数量：白 = 黑 才有解；差 2 格就一定没解</div></section>
+
+<section class="slide"><div class="kicker">从思维到程序</div><h2>输入两个残缺位置，一句话判断能不能铺满</h2><ul class="points"><li>两格的颜色各算一次：<code>(r1 + c1) % 2</code> 与 <code>(r2 + c2) % 2</code></li><li>两个结果<b>相等</b> → 同色 → 输出 <code>NO</code>；<b>不相等</b> → 异色 → 输出 <code>YES</code></li><li>为什么不用数 62 格：8×8 挖 2 格永远是 62 格，这条条件永远成立，写进程序也是白写</li></ul><pre>int r1, c1, r2, c2;
+cin &gt;&gt; r1 &gt;&gt; c1 &gt;&gt; r2 &gt;&gt; c2;                 // 两个残缺位置的坐标
+int a = (r1 + c1) % 2;                    // 第一格颜色：0 白，1 黑
+int b = (r2 + c2) % 2;                    // 第二格颜色
+if (a == b) cout &lt;&lt; "NO" &lt;&lt; endl;         // 同色：黑白差 2，一定铺不满
+else        cout &lt;&lt; "YES" &lt;&lt; endl;        // 异色：黑白各 31，一定铺得满</pre><div class="box"><span class="lb">一句话为什么</span>骨牌永远盖一黑一白，所以“白黑数量相等”必须成立；而白黑是否相等，只看挖掉的两格颜色是否相同——判断条件就这么短。</div></section>
+
+<section class="slide slide-embed" data-no-frag>
+  <div class="embed-head">
+    <div><div class="kicker">动手实验室</div><h2>随便挖两格：先自己判，再让电脑铺</h2></div>
+    <a class="embed-open" href="tromino.html" target="_blank" rel="noopener">在新标签页打开 ↗</a>
+  </div>
+  <div class="embed-frame-wrap">
+    <iframe src="tromino.html" title="残缺棋盘实验室：任意两格残缺能不能铺满" loading="lazy" allowfullscreen></iframe>
+  </div>
+</section>
+
 <section class="slide"><div class="kicker">从思维到算式</div><h2>三个游戏的结论，都能写成一行</h2><ul class="points"><li>最少几次：找最小的 k 使 <b>2ᵏ ≥ n</b></li><li>先手该拿几颗：就是 <b>n % 4</b>；等于 0 表示先手必败</li><li>棋盘颜色：第 i 行第 j 列，<b>(i + j)</b> 是偶数就是白格</li><li>能不能铺满：<b>n × m 是偶数</b>就能，奇数就不能</li></ul><pre data-num="off">猜数字      100 个数 → 7 次（2⁷ = 128 ≥ 100）
 宝石        21 颗   → 先拿 1 颗（21 % 4 = 1）
 染色        (1,1)   → 1 + 1 = 2，偶数，白格
-铺满        8 × 8   → 64 是偶数，可以铺满</pre><div class="box"><span class="lb">下一步</span>算式里反复出现的这个符号 <code>%</code>，就是今天要学的第一个新工具。</div></section>
+铺满        8 × 8   → 64 是偶数，可以铺满
+残缺棋盘    两格同色 → NO，异色 → YES</pre><div class="box"><span class="lb">下一步</span>算式里反复出现的这个符号 <code>%</code>，就是今天要学的第一个新工具。</div></section>
 
 <section class="slide"><div class="kicker">新工具一</div><h2>% ：求余数</h2><ul class="points"><li><code>a % b</code> 是 a 除以 b 的<b>余数</b>，和第 2 课的 <code>/</code>（只要整数部分）是一对</li><li><code>17 / 5</code> 得 3，<code>17 % 5</code> 得 2；验算：5 × 3 + 2 = 17</li><li><b><code>a % 2 == 0</code></b> 判断偶数，<b><code>a % 2 == 1</code></b> 判断奇数</li><li><b><code>n % 4 == 0</code></b> 判断 4 的倍数——正好是宝石游戏的必败位置</li></ul><pre>cout &lt;&lt; 21 % 4 &lt;&lt; endl;   // 输出 1：先手先拿 1 颗
 cout &lt;&lt; 20 % 4 &lt;&lt; endl;   // 输出 0：4 的倍数，先手必败
@@ -220,7 +253,7 @@ else cout &lt;&lt; "NO" &lt;&lt; endl;</pre><div class="box gold"><span class="l
 
 <section class="slide"><div class="kicker">课堂练习</div><h2>打开 OJ，做第 4 课的题</h2><div class="ojwrap"><a class="ojlink" href="../../oj/#/week/4" target="_blank" rel="noopener">进入信息竞赛 OJ 第 4 课 →</a><div class="ojurl">andrew-pei.github.io/info-edu/olympiad/oj/#/week/4</div></div><ul class="points" style="margin-top:1.4rem"><li>基础任务 100 分：3 道单选、2 道判断、1 道读程序、<b>2 道代码填空</b>、1 道编程</li><li>进阶挑战 100 分：黑白格判定 → 能不能铺满 → n 天后星期几 → 白格比黑格多几个 → 配对求和</li><li>今天讲的五关，和进阶里的题是同一套思路：先找规律，再写算式</li></ul></section>
 
-<section class="slide end"><div class="kicker">本课小结</div><h2>这节课要记住的</h2><ul class="points"><li>第 3 课的三个活动都有程序写法：猜数字 → <code>while</code> 折半，宝石 → <code>n % 4</code>，棋盘 → <code>(i + j) % 2</code>、铺满看 <code>n × m</code> 的奇偶</li><li>折半 <b>2ᵏ ≥ n</b>，三分 <b>3ᵏ ≥ n</b>——底数变了，思路不变</li><li>必败局面：每次 1~m 颗时安全周期是 <b>m + 1</b>，看 <code>n % (m + 1)</code></li><li>约数成对，只有完全平方数落单；问“保证”就看最坏情况</li><li>两个骨架：<b>if 选路、while 重复</b>；判断相等用 <code>==</code></li></ul><div class="box"><span class="lb">下节课与作业</span>第 5 课《多分支与逻辑运算》：一条 <code>if</code> 只有两条路，多条路怎么分开走、条件怎么组合。作业：第 4 课基础 9 题做完、进阶至少过 2 题；挑战题——n 级台阶，每次上 1 级或 2 级，有多少种走法？想想为什么答案会是斐波那契数列。</div></section>
+<section class="slide end"><div class="kicker">本课小结</div><h2>这节课要记住的</h2><ul class="points"><li>第 3 课的三个活动都有程序写法：猜数字 → <code>while</code> 折半，宝石 → <code>n % 4</code>，棋盘 → <code>(i + j) % 2</code>、铺满看 <code>n × m</code> 的奇偶、残缺两格同色就 <code>NO</code></li><li>折半 <b>2ᵏ ≥ n</b>，三分 <b>3ᵏ ≥ n</b>——底数变了，思路不变</li><li>必败局面：每次 1~m 颗时安全周期是 <b>m + 1</b>，看 <code>n % (m + 1)</code></li><li>约数成对，只有完全平方数落单；问“保证”就看最坏情况</li><li>两个骨架：<b>if 选路、while 重复</b>；判断相等用 <code>==</code></li></ul><div class="box"><span class="lb">下节课与作业</span>第 5 课《多分支与逻辑运算》：一条 <code>if</code> 只有两条路，多条路怎么分开走、条件怎么组合。作业：第 4 课基础 9 题做完、进阶至少过 2 题；挑战题——n 级台阶，每次上 1 级或 2 级，有多少种走法？想想为什么答案会是斐波那契数列。</div></section>
 
 <script>
   const slides=document.querySelectorAll('.slide'); let cur=0;
