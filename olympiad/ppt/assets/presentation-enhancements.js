@@ -84,6 +84,7 @@
   // 进页时决定初始状态：往后翻从头逐条出现，往回翻则整页已呈现。
   const activeIndex = () => slides.findIndex(slide => slide.classList.contains('active'));
   let lastIndex = activeIndex();
+  let jumpAll = false;   // 从目录跳页时，整页一次呈现
   const syncSlide = () => {
     const index = activeIndex();
     if (index < 0 || index === lastIndex) return;
@@ -91,7 +92,8 @@
     const items = fragments.get(slide);
     const distance = index - lastIndex;
     // 进页先亮第一条，避免出现只有标题的空页；一次跳多页则整页呈现。
-    if (items) paint(slide, distance === 1 ? Math.min(1, items.length) : items.length);
+    if (items) paint(slide, jumpAll ? items.length : (distance === 1 ? Math.min(1, items.length) : items.length));
+    jumpAll = false;
     lastIndex = index;
   };
   new MutationObserver(syncSlide).observe(document.body, {
@@ -140,7 +142,7 @@
 
   document.addEventListener('click', event => {
     if (event.button !== 0) return;
-    if (event.target.closest('a, input, textarea, select, label')) return;
+    if (event.target.closest('a, input, textarea, select, label, #toc-panel, #toc-btn, #pager')) return;
     // 左右箭头各走各的方向：先收/放要点，收放完了再翻页。
     const navButton = event.target.closest('#nav button');
     if (navButton) {
@@ -160,6 +162,7 @@
   let wheelBusy = false;
   document.addEventListener('wheel', event => {
     if (wheelBusy || Math.abs(event.deltaY) < 20) return;
+    if (event.target.closest('#toc-panel')) return;
     if (!step(event.deltaY > 0 ? 1 : -1)) return;
     wheelBusy = true;
     setTimeout(() => { wheelBusy = false; }, 380);
@@ -243,4 +246,164 @@
     pre.dataset.numbered = '1';
   };
   document.querySelectorAll('pre').forEach(addLineNumbers);
+
+  /* ------------------------------------------------------------------
+     目录：一进页面就能跳到任意一页，地址栏记住页码，刷新不清零。
+     ------------------------------------------------------------------ */
+  const deckKey = 'ppt-deck:' + location.pathname;
+  const titles = slides.map((slide, index) => {
+    const head = slide.querySelector('h1, h2, h3');
+    const kicker = slide.querySelector('.kicker');
+    const text = (head && head.textContent.trim()) || (kicker && kicker.textContent.trim()) || ('第 ' + (index + 1) + ' 页');
+    const clean = text.replace(/\s+/g, ' ').trim();
+    const limit = slide.classList.contains('cover') ? 14 : 26;
+    return clean.length > limit ? clean.slice(0, limit) + '…' : clean;
+  });
+
+  const tocBtn = document.createElement('button');
+  tocBtn.id = 'toc-btn';
+  tocBtn.type = 'button';
+  tocBtn.title = '跳到任意一页（快捷键 M）';
+  tocBtn.innerHTML = '<span class="dot"></span>目录';
+  document.body.append(tocBtn);
+
+  const panel = document.createElement('div');
+  panel.id = 'toc-panel';
+  panel.innerHTML = '<div class="toc-head"><span>本课目录 · 共 ' + slides.length + ' 页</span><span class="hint">M / Esc 收起</span></div>'
+    + '<input id="toc-search" type="search" placeholder="输入关键词，找那一页…" autocomplete="off">'
+    + '<div id="toc-list"></div>';
+  document.body.append(panel);
+  panel.addEventListener('click', event => event.stopPropagation());
+
+  const tocList = panel.querySelector('#toc-list');
+  const tocItems = titles.map((title, index) => {
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.dataset.page = String(index + 1);
+    const no = document.createElement('span');
+    no.className = 'no';
+    no.textContent = String(index + 1);
+    const ti = document.createElement('span');
+    ti.className = 'ti';
+    ti.textContent = title;
+    item.append(no, ti);
+    tocList.append(item);
+    return item;
+  });
+
+  let savedIndex = -1;
+  const remember = index => {
+    if (index === savedIndex) return;
+    savedIndex = index;
+    try { localStorage.setItem(deckKey, String(index)); } catch (error) { /* 隐私模式下不可用 */ }
+    const hash = '#p' + (index + 1);
+    if (location.hash !== hash) {
+      try { history.replaceState(null, '', hash); } catch (error) { /* file:// 下可能受限 */ }
+    }
+  };
+
+  const refreshToc = () => {
+    const index = activeIndex();
+    tocItems.forEach((item, i) => item.classList.toggle('cur', i === index));
+    if (index >= 0) remember(index);
+  };
+
+  const jumpTo = index => {
+    jumpAll = true;
+    if (typeof window.show === 'function') window.show(index);
+    else {
+      slides.forEach((slide, k) => slide.classList.toggle('active', k === index));
+      pager.textContent = (index + 1) + ' / ' + slides.length;
+    }
+    refreshToc();
+  };
+
+  const openToc = () => {
+    panel.classList.add('open');
+    const search = panel.querySelector('#toc-search');
+    search.value = '';
+    filterToc('');
+    setTimeout(() => search.focus(), 30);
+  };
+  const closeToc = () => panel.classList.remove('open');
+
+  tocItems.forEach((item, index) => {
+    item.addEventListener('click', () => { jumpTo(index); closeToc(); });
+  });
+
+  const filterToc = query => {
+    const key = query.trim().toLowerCase();
+    tocItems.forEach((item, i) => {
+      const hit = !key || titles[i].toLowerCase().includes(key) || String(i + 1) === key;
+      item.style.display = hit ? '' : 'none';
+    });
+  };
+  const search = panel.querySelector('#toc-search');
+  search.addEventListener('input', () => filterToc(search.value));
+  search.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { closeToc(); return; }
+    if (event.key === 'Enter') {
+      const first = tocItems.find(item => item.style.display !== 'none');
+      if (first) first.click();
+    }
+  });
+
+  tocBtn.addEventListener('click', event => {
+    event.stopPropagation();
+    if (panel.classList.contains('open')) closeToc(); else openToc();
+  });
+  pager.title = '点击查看目录（快捷键 M）';
+  pager.addEventListener('click', event => { event.stopPropagation(); openToc(); });
+  document.addEventListener('click', event => {
+    if (!panel.classList.contains('open')) return;
+    if (event.target.closest('#toc-panel, #toc-btn, #pager')) return;
+    closeToc();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { closeToc(); return; }
+    if (event.target instanceof Element && event.target.closest('input, textarea, select')) return;
+    if (event.key === 'm' || event.key === 'M') {
+      event.preventDefault();
+      if (panel.classList.contains('open')) closeToc(); else openToc();
+    }
+  }, true);
+
+  new MutationObserver(refreshToc).observe(document.body, {
+    subtree: true, attributes: true, attributeFilter: ['class']
+  });
+
+  const tip = document.createElement('div');
+  tip.id = 'toc-tip';
+  tip.innerHTML = '<span id="toc-tip-text"></span><button type="button" id="toc-tip-reset">从第 1 页开始</button>';
+  document.body.append(tip);
+  const hideTip = () => tip.classList.remove('show');
+  tip.querySelector('#toc-tip-reset').addEventListener('click', event => {
+    event.stopPropagation();
+    jumpTo(0);
+    hideTip();
+  });
+
+  const fromHash = () => {
+    const found = /^#p(\d+)$/.exec(location.hash || '');
+    if (!found) return -1;
+    const index = Number(found[1]) - 1;
+    return index >= 0 && index < slides.length ? index : -1;
+  };
+  let stored = -1;
+  try { stored = Number(localStorage.getItem(deckKey)); } catch (error) { /* 忽略 */ }
+  if (!Number.isInteger(stored) || stored < 0 || stored >= slides.length) stored = -1;
+
+  const startIndex = fromHash();
+  if (startIndex >= 0) jumpTo(startIndex);
+  else if (stored > 0) {
+    jumpTo(stored);
+    tip.querySelector('#toc-tip-text').textContent = '已回到上次停下的第 ' + (stored + 1) + ' 页';
+    tip.classList.add('show');
+    setTimeout(hideTip, 9000);
+  }
+  refreshToc();
+  window.addEventListener('hashchange', () => {
+    const index = fromHash();
+    if (index >= 0 && index !== activeIndex()) jumpTo(index);
+  });
 })();
