@@ -7,6 +7,7 @@
 - 课程目录：打开 `index.html`
 - 课程总览：`overview/index.html`
 - 已完成：第 1 课 `week01/`（11 页）、第 2 课 `week02/`（15 页）、第 3 课 `week03/`（课堂互动平台，`index.html` 为承载页，`interactive.html` 为平台本体）、第 4 课 `week04/`（28 页，数学思维与分支判断 + 第 3 课活动的程序写法 + 五道思维闯关）
+- 代码块统一带左侧行号（`assets/presentation-enhancements.js` 自动生成，复制按钮仍复制干净代码）；对照表类 `pre` 用 `data-num="off"` 关掉行号。
 
 > 部署分支：仓库的长期部署分支为 `zl`，GitHub Pages 发布源指向 `zl`。新课件一律提交到 `zl` 分支。
 

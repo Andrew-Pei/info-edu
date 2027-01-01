@@ -172,7 +172,8 @@
     if (!button) return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    const code = button.parentElement?.querySelector('pre')?.textContent || '';
+    const preEl = button.parentElement?.querySelector('pre');
+    const code = preEl ? (preEl.dataset.raw ?? preEl.textContent) : '';
     try {
       if (!navigator.clipboard?.writeText) throw new Error('Clipboard API unavailable');
       await navigator.clipboard.writeText(code);
@@ -209,4 +210,28 @@
     if (Math.abs(dx) < 50 || Math.abs(dx) <= Math.abs(dy)) return;
     (dx < 0 ? next : previous).click();
   }, { passive: true });
+
+  /* ------------------------------------------------------------------
+     代码行号：把每段代码按行包成块，左侧显示行号。
+     data-num="off" 的 pre 不编号（用于算式对照表、清单这类非代码内容）。
+     ------------------------------------------------------------------ */
+  const addLineNumbers = pre => {
+    if (pre.dataset.numbered === '1' || pre.dataset.num === 'off') return;
+    if (pre.querySelector('.cl')) return;
+    const raw = pre.textContent.replace(/\s+$/, '');
+    if (!raw.trim()) return;
+    pre.dataset.raw = pre.textContent;
+    const lines = raw.split('\n');
+    pre.textContent = '';
+    lines.forEach((line, i) => {
+      const span = document.createElement('span');
+      span.className = 'cl';
+      span.dataset.n = String(i + 1);
+      span.textContent = line === '' ? '\u00a0' : line;
+      pre.appendChild(span);
+    });
+    pre.classList.add('cl-num');
+    pre.dataset.numbered = '1';
+  };
+  document.querySelectorAll('pre').forEach(addLineNumbers);
 })();

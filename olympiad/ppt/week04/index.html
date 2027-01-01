@@ -81,7 +81,7 @@
   }
 
 </style>
-<link rel="stylesheet" href="../assets/presentation-enhancements.css?v=2">
+<link rel="stylesheet" href="../assets/presentation-enhancements.css?v=3">
 </head>
 <body>
 <div id="progress"></div>
@@ -121,13 +121,13 @@ else cout &lt;&lt; "NO" &lt;&lt; endl;</pre></section>
 
 <section class="slide"><div class="kicker">思维一 · 折半</div><h2>猜数字：为什么要 7 次</h2><ul class="points"><li>不折半的话，一个一个问，最坏要问 100 次</li><li>折半问：先问 50，范围立刻只剩 49 个；再问 25……每次砍一半</li><li>100 → 50 → 25 → 13 → 7 → 4 → 2 → 1，一共 <b>7 次</b><small>范围里有 1 个数时，就不用再问了</small></li><li>换成算式：只要 <b>2 的 k 次方 ≥ 100</b>，k 次就够。2⁶ = 64 &lt; 100，2⁷ = 128 ≥ 100，所以是 7 次</li></ul><div class="box gold"><span class="lb">这就是数学思维</span>不是背一个数字，而是抓住“每次砍一半”这个规律，把“要几次”变成“2 的几次方能盖住 100”。</div></section>
 
-<section class="slide"><div class="kicker">思维二 · 周期与必败</div><h2>21 颗宝石：先手为什么一定赢</h2><ul class="points"><li>规则：两人轮流拿，每次 1~3 颗，谁拿到最后一颗谁赢</li><li>关键发现：<b>你拿 x 颗，我就拿 4 − x 颗</b>，这一轮两人合计正好 4 颗</li><li>所以“4 的倍数”是危险位置：轮到谁从这里开始，谁就输</li><li>21 = 4 × 5 + 1，先手先拿 <b>1 颗</b>，把 20 留给对手，之后一直凑 4，最后第 21 颗一定是你的</li></ul><pre>n = 21        21 % 4 = 1  → 先手先拿 1 颗，必胜
+<section class="slide"><div class="kicker">思维二 · 周期与必败</div><h2>21 颗宝石：先手为什么一定赢</h2><ul class="points"><li>规则：两人轮流拿，每次 1~3 颗，谁拿到最后一颗谁赢</li><li>关键发现：<b>你拿 x 颗，我就拿 4 − x 颗</b>，这一轮两人合计正好 4 颗</li><li>所以“4 的倍数”是危险位置：轮到谁从这里开始，谁就输</li><li>21 = 4 × 5 + 1，先手先拿 <b>1 颗</b>，把 20 留给对手，之后一直凑 4，最后第 21 颗一定是你的</li></ul><pre data-num="off">n = 21        21 % 4 = 1  → 先手先拿 1 颗，必胜
 n = 20        20 % 4 = 0  → 4 的倍数，先手怎么拿都输
 n = 5         5  % 4 = 1  → 先手先拿 1 颗，必胜</pre><div class="box"><span class="lb">看余数就够了</span>不用推演每一步，只要算出 n % 4：不是 0 就先手必胜，先拿 n % 4 颗；是 0 就先手必败。</div></section>
 
 <section class="slide"><div class="kicker">思维三 · 染色</div><h2>8×8 棋盘切掉两格，为什么铺不满</h2><ul class="points"><li>棋盘 64 格，黑白相间，黑白各 <b>32</b> 格</li><li>一块 1×2 骨牌盖住相邻两格，相邻两格一定<b>一黑一白</b><small>所以每块骨牌都“消耗”一黑一白，这是永远不变的规律</small></li><li>左上角和右下角在棋盘上<b>是同一种颜色</b>，切掉它们，剩下黑白变成 30 和 32（或反过来）</li><li>31 块骨牌需要 31 黑 31 白，现在是 30 和 32，<b>配不齐</b>，所以一定铺不满</li></ul><div class="box gold"><span class="lb">找不变量</span>数目一直在变，但“黑白必须相等”这条永远不变。抓住不变的那条，就能一句话说清“为什么不行”。</div></section>
 
-<section class="slide"><div class="kicker">从思维到算式</div><h2>三个游戏的结论，都能写成一行</h2><ul class="points"><li>最少几次：找最小的 k 使 <b>2ᵏ ≥ n</b></li><li>先手该拿几颗：就是 <b>n % 4</b>；等于 0 表示先手必败</li><li>棋盘颜色：第 i 行第 j 列，<b>(i + j)</b> 是偶数就是白格</li><li>能不能铺满：<b>n × m 是偶数</b>就能，奇数就不能</li></ul><pre>猜数字      100 个数 → 7 次（2⁷ = 128 ≥ 100）
+<section class="slide"><div class="kicker">从思维到算式</div><h2>三个游戏的结论，都能写成一行</h2><ul class="points"><li>最少几次：找最小的 k 使 <b>2ᵏ ≥ n</b></li><li>先手该拿几颗：就是 <b>n % 4</b>；等于 0 表示先手必败</li><li>棋盘颜色：第 i 行第 j 列，<b>(i + j)</b> 是偶数就是白格</li><li>能不能铺满：<b>n × m 是偶数</b>就能，奇数就不能</li></ul><pre data-num="off">猜数字      100 个数 → 7 次（2⁷ = 128 ≥ 100）
 宝石        21 颗   → 先拿 1 颗（21 % 4 = 1）
 染色        (1,1)   → 1 + 1 = 2，偶数，白格
 铺满        8 × 8   → 64 是偶数，可以铺满</pre><div class="box"><span class="lb">下一步</span>算式里反复出现的这个符号 <code>%</code>，就是今天要学的第一个新工具。</div></section>
@@ -175,10 +175,10 @@ if (______ ) {                        // 补全：这一格是白格
 
 <section class="slide"><div class="kicker">输出要求</div><h2>判断题：YES 和 NO 一个字都不能错</h2><ul class="points"><li>题目说“能输出 YES，不能输出 NO”，就只能输出这两个词</li><li>大小写要一致：<code>Yes</code>、<code>yes</code>、<code>YES！</code> 都判错</li><li>不要自己加提示语，比如“答案是 YES”<small>评测机逐字比对，多一个字都算错</small></li><li>换行用 <code>endl</code>，输出完就结束，不要多打空行</li></ul><div class="box"><span class="lb">和第 1 课一样</span>“输出只给答案”这条规矩，到了有分支的题目里更要盯紧：分支选对了，格式错了照样 0 分。</div></section>
 
-<section class="slide"><div class="kicker">方法</div><h2>思维题怎么翻译成程序：三步</h2><ul class="points"><li><b>第一步 手算小例子</b>：拿 n = 1、2、3、4、5 一个个试，把答案列出来，规律自然浮出来</li><li><b>第二步 写算式</b>：把规律压成一行，比如“4 的倍数必败”→<code>n % 4 == 0</code></li><li><b>第三步 套分支</b>：算式放进 <code>if</code>，成立走一条，不成立走 <code>else</code>，各自输出题目要的答案</li><li>写完拿自己手算的那几组数据对一遍，对得上再交</li></ul><pre>n       1  2  3  4  5  6  7  8
+<section class="slide"><div class="kicker">方法</div><h2>思维题怎么翻译成程序：三步</h2><ul class="points"><li><b>第一步 手算小例子</b>：拿 n = 1、2、3、4、5 一个个试，把答案列出来，规律自然浮出来</li><li><b>第二步 写算式</b>：把规律压成一行，比如“4 的倍数必败”→<code>n % 4 == 0</code></li><li><b>第三步 套分支</b>：算式放进 <code>if</code>，成立走一条，不成立走 <code>else</code>，各自输出题目要的答案</li><li>写完拿自己手算的那几组数据对一遍，对得上再交</li></ul><pre data-num="off">n       1  2  3  4  5  6  7  8
 n % 4   1  2  3  0  1  2  3  0    ← 4 的倍数这一列是 0（必败）</pre><div class="box gold"><span class="lb">别跳步</span>先想清楚再写代码。跳过手算直接猜，往往是“能跑但答案是错的”。</div></section>
 
-<section class="slide"><div class="kicker">再闯一关 · 1 / 5</div><h2>9 枚硬币称 2 次，怎么找出那枚轻的</h2><ul class="points"><li><b>先想一想</b>：天平一次能给出几种结果？（左轻 / 右轻 / 一样重——<b>三种</b>）</li><li>所以称一次能把候选分成 3 堆；称两次最多管 3 × 3 = <b>9</b> 枚</li><li>做法：9 枚分 3、3、3，先称两堆，哪堆轻就锁定那 3 枚；再称其中两枚即可</li><li>换成算式：<b>3ᵏ ≥ n</b>，k 次就够——和折半的 2ᵏ ≥ n 一个模子，只是底数从 2 换成 3</li><li>用第 14 页那段 while 就能算：n = 9 输出 2，n = 27 输出 3</li></ul><pre>k      1    2    3    4     5     6
+<section class="slide"><div class="kicker">再闯一关 · 1 / 5</div><h2>9 枚硬币称 2 次，怎么找出那枚轻的</h2><ul class="points"><li><b>先想一想</b>：天平一次能给出几种结果？（左轻 / 右轻 / 一样重——<b>三种</b>）</li><li>所以称一次能把候选分成 3 堆；称两次最多管 3 × 3 = <b>9</b> 枚</li><li>做法：9 枚分 3、3、3，先称两堆，哪堆轻就锁定那 3 枚；再称其中两枚即可</li><li>换成算式：<b>3ᵏ ≥ n</b>，k 次就够——和折半的 2ᵏ ≥ n 一个模子，只是底数从 2 换成 3</li><li>用第 14 页那段 while 就能算：n = 9 输出 2，n = 27 输出 3</li></ul><pre data-num="off">k      1    2    3    4     5     6
 3ᵏ     3    9    27   81    243   729</pre><div class="box gold"><span class="lb">底数就是“一次能排除多少”</span>折半是“两种结果”的版本，三分是“三种结果”的版本。天平、猜大小、判断题，本质都是这句话。</div></section>
 
 <section class="slide"><div class="kicker">再闯一关 · 2 / 5</div><h2>100 盏灯拉 100 次，最后亮着几盏</h2><ul class="points"><li>规则：第 i 轮把所有编号是 i 的倍数的灯拉一下（开 ↔ 关），一开始全灭</li><li><b>先想一想</b>：第 j 号灯被拉了几次？就是 j 的<b>约数个数</b>——奇数次亮，偶数次灭</li><li>约数总是成对出现的（2 × 6 = 12），只有<b>完全平方数</b>多出一个“自己乘自己”的约数</li><li>所以亮的是 1、4、9、16 … 一共 <b>√n 取整</b> 盏；100 盏里亮 10 盏</li></ul><pre>int n, r = 0;
@@ -209,7 +209,7 @@ cin &gt;&gt; n;
 if (n &gt;= 13) cout &lt;&lt; "YES" &lt;&lt; endl;   // 一定有两人同月
 else cout &lt;&lt; "NO" &lt;&lt; endl;</pre><div class="box gold"><span class="lb">“保证”类问题的套路</span>先算最坏情况能撑多久，撑破的那一刻就是答案。这和前几关“凑周期”“找不变量”是同一种思维。</div></section>
 
-<section class="slide"><div class="kicker">五关连起来看</div><h2>五道题，一套动作</h2><pre>题目        想清楚的那句话        算式              程序
+<section class="slide"><div class="kicker">五关连起来看</div><h2>五道题，一套动作</h2><pre data-num="off">题目        想清楚的那句话        算式              程序
 假币        一次三种结果          3ᵏ ≥ n            循环算次数
 灯泡        约数成对，平方数落单  亮 ⌊√n⌋ 盏        循环找平方根
 鸡兔同笼    消元：多的脚全是兔    兔 = (f − 2h) / 2  分支判有没有解
@@ -247,18 +247,18 @@ else cout &lt;&lt; "NO" &lt;&lt; endl;</pre><div class="box gold"><span class="l
     wheelLock=true; setTimeout(()=>wheelLock=false,450);
     if(e.deltaY>0) show(cur+1); else show(cur-1);
   },{passive:true});
-  document.querySelectorAll('pre').forEach(pre=>{
+  document.querySelectorAll('pre:not([data-num="off"])').forEach(pre=>{
     const box=document.createElement('div'); box.className='codebox';
     pre.parentNode.insertBefore(box,pre); box.appendChild(pre);
     const btn=document.createElement('button'); btn.className='copybtn'; btn.textContent='复制';
     btn.onclick=e=>{ e.stopPropagation();
-      navigator.clipboard.writeText(pre.textContent).then(()=>{
+      navigator.clipboard.writeText(pre.dataset.raw || pre.textContent).then(()=>{
         btn.textContent='已复制'; setTimeout(()=>btn.textContent='复制',1500);
       }); };
     box.appendChild(btn);
   });
   show(0);
 </script>
-<script src="../assets/presentation-enhancements.js?v=2"></script>
+<script src="../assets/presentation-enhancements.js?v=3"></script>
 </body>
 </html>

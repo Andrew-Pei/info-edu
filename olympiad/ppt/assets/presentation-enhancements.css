@@ -75,3 +75,26 @@
   .slide.has-figure.active { display: flex; }
   .figure img { max-height: 32vh; }
 }
+
+/* ------------------------------------------------------------------
+   代码行号：给每段代码铺一条左侧行号栏，讲课时可以直接说“看第 6 行”。
+   行号用 ::before 生成，不进入正文文本；点“复制”仍复制干净代码。
+   ------------------------------------------------------------------ */
+pre.cl-num { padding-left: 3.2em; }
+pre.cl-num .cl { display: block; position: relative; min-height: 1.65em; }
+pre.cl-num .cl::before {
+  content: attr(data-n);
+  position: absolute;
+  left: -2.3em;
+  width: 1.7em;
+  text-align: right;
+  color: #c2c2c2;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+@media (max-height: 620px) {
+  pre.cl-num { padding-left: 3em; }
+  pre.cl-num .cl { min-height: 1.45em; }
+}

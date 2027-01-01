@@ -85,7 +85,7 @@
     .codebox{margin-top:.6rem}
   }
 </style>
-<link rel="stylesheet" href="../assets/presentation-enhancements.css?v=2">
+<link rel="stylesheet" href="../assets/presentation-enhancements.css?v=3">
 </head>
 <body>
 <div id="progress"></div>
@@ -153,13 +153,13 @@ cout &lt;&lt; "F";</pre><ul class="points" style="margin-top:.8rem"><li>同一�
     pre.parentNode.insertBefore(box,pre); box.appendChild(pre);
     const btn=document.createElement('button'); btn.className='copybtn'; btn.textContent='复制';
     btn.onclick=e=>{ e.stopPropagation();
-      navigator.clipboard.writeText(pre.textContent).then(()=>{
+      navigator.clipboard.writeText(pre.dataset.raw || pre.textContent).then(()=>{
         btn.textContent='已复制'; setTimeout(()=>btn.textContent='复制',1500);
       }); };
     box.appendChild(btn);
   });
   show(0);
 </script>
-<script src="../assets/presentation-enhancements.js?v=2"></script>
+<script src="../assets/presentation-enhancements.js?v=3"></script>
 </body>
 </html>
