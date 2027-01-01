@@ -66,6 +66,11 @@
   code{background:#f2f3f5;padding:.06em .34em;border-radius:4px;font-size:.94em;
     font-family:"JetBrains Mono",Consolas,monospace}
 @media (max-height:520px){ .log{max-height:92px} .rule{display:none} .top .sub{display:none} .nums{gap:2px} .ask{margin-top:6px} }
+  /* 嵌在课件 iframe 里时：标题由幻灯片那页负责，这里去掉重复标题并撑满高度 */
+  html{height:100%}
+  body.fill{height:100%;display:flex;flex-direction:column}
+  body.fill{zoom:1.12}                              /* 幻灯片里这块只有 500 多像素高，整体放大一点更清楚 */
+  body.fill .stage{flex:0 0 auto;margin:auto 0}   /* 嵌在课件里时整块工作区上下居中，不留大片空白卡片 */
 </style>
 </head>
 <body>
@@ -234,6 +239,14 @@
 
   buildNums();
   reset('you');
+</script>
+<script>
+  // 嵌在课件 iframe 里时：标题由幻灯片那页给出，避免两行一样的标题；同时撑满可视高度
+  if (window.self !== window.top) {
+    document.body.classList.add('fill');
+    var t = document.querySelector('.top');
+    if (t) t.parentNode.removeChild(t);
+  }
 </script>
 </body>
 </html>

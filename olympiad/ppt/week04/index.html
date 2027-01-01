@@ -44,6 +44,17 @@
   .slide-dense pre { font-size:.9rem; line-height:1.5; }
   @media (max-height:740px){ .slide-dense pre { font-size:.84rem; line-height:1.42 } }
   @media (max-height:620px){ .slide-dense pre { font-size:.78rem; line-height:1.36 } .slide-dense .box{padding:.55rem .9rem} }
+  /* 第 3 页“三句话三段程序”：三段代码并排竖排，矮屏再压一档，保证不溢出 */
+  .slide-prog > ul.points { margin:0 0 .1rem; }
+  .slide-prog pre { margin:.35rem 0 .55rem; padding:.6rem 1rem; }
+  .slide-prog ul.points li { margin-bottom:.25rem; line-height:1.45; font-size:1.03rem; }
+  .slide-prog .box { margin-top:.55rem; padding:.6rem 1rem; font-size:.94rem; line-height:1.5; }
+  @media (max-height:740px){ .slide-prog pre { padding:.45rem .9rem; font-size:.82rem; line-height:1.4; } }
+  @media (max-height:620px){
+    .slide-prog pre { padding:.3rem .8rem; font-size:.75rem; line-height:1.3; margin:.18rem 0 .28rem; }
+    .slide-prog ul.points li { font-size:.9rem; margin-bottom:.05rem; }
+    .slide-prog .box { margin-top:.3rem; padding:.34rem .8rem; font-size:.84rem; line-height:1.4; }
+  }
   @media (max-height:740px){ .split{gap:1.4rem;margin-top:.8rem} .split svg{max-width:15rem} .figcap{font-size:.76rem} }
   @media (max-height:620px){ .split{gap:1rem} .split svg{max-width:12rem} .figcap{display:none} }
   .codebox .copybtn:hover { color:var(--accent); border-color:var(--accent); }
@@ -96,7 +107,7 @@
   }
 
   /* 嵌入整页互动平台：标题留一条窄栏，下方 iframe 撑满 */
-  .slide-embed { padding:4vh 4vw 3vh; justify-content:flex-start; }
+  .slide-embed { padding:4vh 4vw 66px; justify-content:flex-start; }   /* 底部按翻页圆按钮的实际高度留白（按钮是 fixed，top=视口高-61），免得压住实验室最后一行 */
   .slide-embed .embed-head { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:1rem; }
   .slide-embed .embed-head .kicker { margin-bottom:.5rem; }
   .slide-embed h2 { margin-bottom:0; font-size:1.7rem; }
@@ -105,9 +116,9 @@
   .embed-open { font-size:.95rem; color:var(--accent); text-decoration:none; white-space:nowrap; }
   .embed-open:hover { text-decoration:underline; }
   @media (max-width:900px){ .slide-embed { padding:3vh 3vw 2.5vh } }
-  @media (max-height:840px){ .slide-embed { padding:3vh 3vw 2.4vh } .slide-embed h2 { font-size:1.45rem } }
-  @media (max-height:740px){ .slide-embed { padding:2.4vh 2.6vw 2vh } .slide-embed h2 { font-size:1.3rem } }
-  @media (max-height:620px){ .slide-embed { padding:2vh 2.2vw 1.8vh } .slide-embed h2 { font-size:1.2rem } }
+  @media (max-height:840px){ .slide-embed { padding:3vh 3vw 66px } .slide-embed h2 { font-size:1.45rem } }
+  @media (max-height:740px){ .slide-embed { padding:2.4vh 2.6vw 62px } .slide-embed h2 { font-size:1.3rem } }
+  @media (max-height:620px){ .slide-embed { padding:2vh 2.2vw 58px } .slide-embed h2 { font-size:1.2rem } }
 </style>
 <link rel="stylesheet" href="../assets/presentation-enhancements.css?v=6">
 </head>
@@ -117,40 +128,15 @@
 <div id="nav"><button id="prev">←</button><button id="next">→</button></div>
 
 <section class="slide cover" data-note="<p><span class='tag'>开场</span>别急着念标题。先问一句：上节课你们在平台上赢了三局，谁能说出其中一局的关键？听两三个人说完，再把标题补上——今天要做的事，是把「想明白」变成「写得出」。</p><p><b>控时</b>两分钟，不进内容。</p>"><div class="rule"></div><h1>数学思维与<span class="a">分支判断</span><br>先想明白，再让程序去判断</h1><div class="sub">初一信息竞赛入门 · 第 4 课 · 选拔班</div></section>
-
-<section class="slide" data-note="<p><span class='tag'>交代节奏</span>这一页只说清顺序：题 → 你说 → 揭晓 → 程序。并且说明：说错不扣分，说错的地方正好是要讲的知识点。</p><p><b>先摸底</b>问：三道题里你最没想明白哪一道？举手统计一下，后面讲到那道题时多点一个人回答。</p>"><div class="kicker">第 3 课回顾 · 集中讲</div><h2>第 3 课的三道题：一道道补上知识点</h2><ul class="points"><li>上节课在平台上玩了三关：<b>猜数字</b>、<b>21 颗宝石</b>、<b>残缺棋盘</b>——当时靠手和眼睛</li><li>今天的顺序换了：<b>先看题 → 你说思路 → 再揭晓知识点 → 最后落成一句程序</b></li><li>三道题对着三个知识点：<b>折半</b>（同一件事重复做）、<b>求余</b>（凑周期）、<b>坐标与染色</b>（找不变量）</li><li>每题只多问一句：你这个“想明白”，能不能写成电脑能执行的一行？</li></ul><div class="box"><span class="lb">上课方式</span>每题先停 30 秒，请一位同学说“你会怎么玩”，说完再翻页看答案。答错不要紧，错在哪儿正好是这一页的知识点。</div></section>
-
-<section class="slide slide-dense" data-note="<p><span class='tag'>先不给代码</span>只念题目，请一位同学说你会先问哪个数。再追问：为什么不从 1 开始问？让他在黑板上写出 100、50、25、13、7、4、2、1，自己数出 7 次。</p><p><b>再亮代码</b>只讲三处：起点 lo/hi、条件 lo&lt;hi、变化改哪一边。不要逐行念。</p><p><b>加一问</b>换成 1~1000 要几次？让学生用 2 的幂现算，别直接给答案。</p>"><div class="kicker">第 3 课 · 题 1</div><h2>猜数字：为什么 7 次一定猜中</h2><ul class="points"><li><b>你当时怎么玩</b>：先问“比 50 大吗”，再问 25 或 75——每问一次，范围砍掉一半</li><li><b>知识点① 折半</b>：100 → 50 → 25 → 13 → 7 → 4 → 2 → 1，7 次见底；算式是找最小的 k 使 <b>2ᵏ ≥ 100</b><small>别背 7：换成 1~1000 就是 10 次（2¹⁰ ≥ 1000），题目怎么改都不怕</small></li><li><b>落到程序</b>：同一句话重复做 → <code>while</code>；起点 <code>lo = 1, hi = 100</code>、条件 <code>lo &lt; hi</code>、变化 范围砍一半</li></ul><pre>int target;
-cin &gt;&gt; target;                     // 心里想的那个数
-int lo = 1, hi = 100, t = 0;
-while (lo &lt; hi) {                   // 还剩不止一个就继续问
-    int mid = (lo + hi) / 2;        // 问中间那个
-    t = t + 1;
-    if (mid &lt; target) {
-        lo = mid + 1;               // 小了：答案在右半边
-    } else {
-        hi = mid;                   // 大了或正好：答案在左半边
-    }
-}
-cout &lt;&lt; lo &lt;&lt; " " &lt;&lt; t &lt;&lt; endl;     // 猜中的数 + 问了几次</pre></section>
-
-<section class="slide" data-note="<p><span class='tag'>让学生自己凑</span>先问：对手拿 3 颗，你拿几颗？再问：他拿 2 颗呢？等他发现每次合计都是 4，才写出 21%4=1。</p><p><b>当场改题</b>每次 1~2 颗、21 颗，让他算周期——学生会说 3，说明他真的懂了 m+1。</p>"><div class="kicker">第 3 课 · 题 2</div><h2>21 颗宝石：先手凭什么一定赢</h2><ul class="points"><li><b>你当时怎么玩</b>：对手拿 x 颗，你就补到 4 颗——两人一轮合计正好 4 颗</li><li><b>知识点② 求余</b>：4 的倍数是“轮到谁谁输”的位置；21 = 4 × 5 + 1，所以 <b>21 % 4 = 1</b>，先手先拿 1 颗</li><li>推广：每次拿 1~m 颗时，安全周期永远是 <b>m + 1</b>，判断只剩一句 <code>n % (m + 1)</code></li><li><code>%</code> 求的就是“除完剩下的零头”：17 % 5 得 2，因为 5 × 3 + 2 = 17</li></ul><pre>int n, m;
-cin &gt;&gt; n &gt;&gt; m;
-int r = n % (m + 1);            // 0 表示先手必败
-if (r == 0) {
-    cout &lt;&lt; "后手必胜" &lt;&lt; endl;
-} else {
-    cout &lt;&lt; "先手先取 " &lt;&lt; r &lt;&lt; " 颗" &lt;&lt; endl;
-}</pre><div class="box"><span class="lb">同一个套路</span>抢 30 报数、拿最后一根火柴——包装变了，钥匙都是“凑 m + 1”。</div></section>
-
-<section class="slide" data-note="<p><span class='tag'>从颜色问起</span>先问：一块 1×2 骨牌，能不能盖住两个同色格？为什么？引出「一黑一白」这条铁律，再让他们数 8×8 挖两格后黑白各几格。</p><p><b>最后才给公式</b>坐标和 (i+j)%2 是工具，先说清 62 格是偶数这条永远成立、帮不上判断，避免学生拿「偶数」当理由。</p>"><div class="kicker">第 3 课 · 题 3</div><h2>残缺棋盘：为什么铺不满</h2><ul class="points"><li><b>你当时的做法</b>：给格子黑白相间上色，一块 1×2 骨牌永远盖住一黑一白</li><li><b>知识点③ 不变量</b>：能铺满 ⇒ 白格数 = 黑格数；8×8 切两格剩 62 格，若两格同色 → 30 与 32，配不齐</li><li><b>坐标</b>：第 i 行第 j 列，<code>(i + j)</code> 是偶数就是白格；两格同色 ⇔ <code>(r1 + c1) % 2 == (r2 + c2) % 2</code></li></ul><pre>int r1, c1, r2, c2;
-cin &gt;&gt; r1 &gt;&gt; c1 &gt;&gt; r2 &gt;&gt; c2;
-if ((r1 + c1) % 2 == (r2 + c2) % 2) {   // 两格同色
-    cout &lt;&lt; "NO" &lt;&lt; endl;
-} else {                                 // 一黑一白，能铺
-    cout &lt;&lt; "YES" &lt;&lt; endl;
-}</pre><div class="box gold"><span class="lb">三步判断，别漏第二步</span>① 数格子：62 格，永远是偶数，帮不上判断；② 数颜色：白几格、黑几格；③ 比数量：相等才有解。下一屏就去实验室随便挖两格试。</div></section>
-
+<section class="slide" data-note="<p><span class='tag'>只给结论，不重讲</span>两分钟过完这三行。每一行先点题名，请一位同学补“结论那句话”，补不出来就一句话带过——今天不再演示怎么玩。</p><p><b>接一句</b>：这三句话都是人话。下一页我们只做一件事——把人话翻成电脑会执行的一行。</p>"><div class="kicker">上节回顾 · 只留结论</div><h2>第 3 课三道题：一句话说完</h2><ul class="points"><li><b>猜数字</b>：靠“大了 / 小了”一次次砍半 → <b>每问一次范围砍一半，2ᵏ ≥ n</b></li><li><b>21 颗宝石</b>：靠“对手拿几，我凑到 4” → <b>危险位置是 4 的倍数，n % 4 就是第一步</b></li><li><b>残缺棋盘</b>：靠数黑格白格 → <b>1×2 骨牌永远一黑一白，黑白个数不等就铺不满</b></li></ul><div class="box"><span class="lb">今天只问一句</span>这三句话，能不能各写成电脑会执行的一行？</div></section>
+<section class="slide slide-dense slide-prog" data-note="<p><span class='tag'>迁移的关键页</span>先指第一段：折半在程序里长什么样？答案是 while 里改 lo 或 hi——一句话就变成“改哪一边”。</p><p><b>再指第二段</b>：宝石那句话里有“4 的倍数”，程序里就是 <code>n % 4 == 0</code>；余数就是“还剩几颗”。</p><p><b>第三段</b>：棋盘那句“一黑一白”变成 <code>(i + j) % 2</code>，铺不满就是“黑白个数不等”，写成两个计数变量比一比。</p><p><b>落一句</b>：数学思维到编程思维，差的不是语法，是“把这句话交给谁去重复、交给谁去判断”。</p>"><div class="kicker">从思维到程序</div><h2>三句话，三段程序</h2><ul class="points"><li><b>折半</b>这句话交给 <code>while</code> 去做：每轮把 <code>lo</code> 或 <code>hi</code> 挪一半</li></ul><pre>int lo = 1, hi = 100;
+while (lo &lt; hi) {
+    int mid = (lo + hi) / 2;
+    if (mid &lt; target) lo = mid + 1;   // 小了：往右挪
+    else hi = mid;                    // 大了：往左挪
+}</pre><ul class="points"><li><b>宝石</b>这句话交给 <code>%</code> 去算：余几就先报几，余 0 就先手必败</li></ul><pre>if (n % 4 == 0) cout &lt;&lt; 0 &lt;&lt; endl;
+else cout &lt;&lt; n % 4 &lt;&lt; endl;</pre><ul class="points"><li><b>棋盘</b>这句话交给 <code>(i + j) % 2</code> 和两个计数器：颜色看奇偶，铺不满看黑白数不等</li></ul><pre>if ((i + j) % 2 == 0) cout &lt;&lt; "WHITE" &lt;&lt; endl;   // 行列和是偶数 → 白
+else cout &lt;&lt; "BLACK" &lt;&lt; endl;</pre><div class="box gold"><span class="lb">一句话记住</span>数学思维和编程思维，差的不是语法：想清楚的那句话，交给 <code>while</code> 去重复，或者交给 <code>if</code> 去分情况。</div></section>
 <section class="slide slide-embed" data-no-frag data-note="<p><span class='tag'>不讲课，发任务</span>随便挖两格，先自己判能/不能，再点「让电脑铺给我看」。请一位学生上台操作，全班一起喊答案。</p><p><b>抓现场</b>如果出现同色时按钮变灰、文案改成「同色，铺不满，不用试」，就停下来讲：这句话就是三步判断的结论。</p>">
   <div class="embed-head">
     <div><div class="kicker">动手实验室</div><h2>随便挖两格：先自己判，再让电脑铺</h2></div>
@@ -160,21 +146,11 @@ if ((r1 + c1) % 2 == (r2 + c2) % 2) {   // 两格同色
     <iframe src="tromino.html" title="残缺棋盘实验室：任意两格残缺能不能铺满" loading="lazy" allowfullscreen></iframe>
   </div>
 </section>
-
 <section class="slide" data-note="<p><span class='tag'>只讲一句话</span>算法比的是次数，不是快慢的感觉。带全班一起数 2 的幂到 1024，感受 10 次和 1000 万的差距。</p><p><b>别展开</b>复杂度、大 O 都留到以后，这里只留一个印象数字。</p>"><div class="kicker">平台最后一页 · 效率</div><h2>1000 万条数据：暴力 1000 万次，折半 24 次</h2><ul class="points"><li><b>暴力查找</b>：从头一个个比，最坏要 1000 万次</li><li><b>折半查找</b>：每次砍一半，2²⁴ ≈ 1677 万 ≥ 1000 万，所以最多 24 次</li><li>差 40 万倍：同一台电脑，一个等半分钟，一个眨眼就完</li><li>所以算法不玄：<b>把次数算出来</b>，谁快谁慢一眼可见</li></ul><div class="box gold"><span class="lb">竞赛考什么</span>不是“能不能算出来”，而是“用多少次算出来”。上节课的 7 次、这节课的 24 次，都是这么算的。</div></section>
-
-<section class="slide" data-note="<p><span class='tag'>30 秒过</span>今天四件事：三题配知识点、两个工具、两道新题、五关。重点说一句：新题要你们自己先想，我不会先给答案。</p>"><div class="kicker">本节目标</div><h2>这节课学什么</h2><ul class="points"><li>第 3 课的三道题，今天各配一个知识点：<b>折半、求余、染色</b></li><li>两个新工具：<code>%</code> 求余、<code>if … else …</code> 分情况；再认 <code>while</code> 的骨架和流程图</li><li>两道<b>新</b>思维题，先在实验室里玩，再自己找规律：<b>抢 30</b>、<b>量出 4 升水</b></li><li>再闯五关：假币、灯泡、鸡兔同笼、取石子、抽屉原理——每关都先你答，再揭晓</li><li>五关走的是同一条路：<b>手算小例子 → 找规律 → 写算式 → 套分支或循环</b></li></ul></section>
-
-<section class="slide" data-note="<p><span class='tag'>先口算</span>让学生算 17%5、21%4，再讲「余数」这个说法。强调 % 和 / 是一对：一个留零头，一个要整数部分。</p><p><b>易错</b>判奇数写 a%2==1，别写 !=0，这句话上一节已经强调过，这里再点一次。</p>"><div class="kicker">从思维到算式</div><h2>三个游戏的结论，都能写成一行</h2><ul class="points"><li>最少几次：找最小的 k 使 <b>2ᵏ ≥ n</b></li><li>先手该拿几颗：就是 <b>n % 4</b>；等于 0 表示先手必败</li><li>棋盘颜色：第 i 行第 j 列，<b>(i + j)</b> 是偶数就是白格</li><li>能不能铺满：<b>n × m 是偶数</b>就能，奇数就不能</li></ul><pre data-num="off">猜数字      100 个数 → 7 次（2⁷ = 128 ≥ 100）
-宝石        21 颗   → 先拿 1 颗（21 % 4 = 1）
-染色        (1,1)   → 1 + 1 = 2，偶数，白格
-铺满        8 × 8   → 64 是偶数，可以铺满
-残缺棋盘    两格同色 → NO，异色 → YES</pre><div class="box"><span class="lb">下一步</span>算式里反复出现的这个符号 <code>%</code>，就是今天要学的第一个新工具。</div></section>
-
+<section class="slide" data-note="<p><span class='tag'>30 秒过</span>今天四件事：三题只留结论、两个工具、三个实验室、五关。重点说一句：实验室和新题都要你们先动手，我不先给答案。</p>"><div class="kicker">本节目标</div><h2>这节课学什么</h2><ul class="points"><li>第 3 课三道题<b>只留结论</b>，直接翻成三段程序：折半 → while 挪边界、宝石 → <code>%</code>、棋盘 → <code>(i + j) % 2</code></li><li>两个新工具：<code>%</code> 求余、<code>if … else …</code> 分情况；再认 <code>while</code> 的骨架和流程图</li><li>三个<b>交互实验室</b>，都先动手再揭晓：<b>抢 30</b>、<b>量出 4 升水</b>、<b>搬汉诺塔</b>；五关里两关也配了实验室：<b>天平找假币</b>、<b>100 盏灯</b></li><li>再闯五关：假币、灯泡、鸡兔同笼、取石子、抽屉原理——能动手的先动手，动不了手的先说结论，再揭晓</li><li>五关走的是同一条路：<b>手算小例子 → 找规律 → 写算式 → 套分支或循环</b></li></ul></section>
 <section class="slide" data-note="<p><span class='tag'>从生活句开始</span>如果下雨就带伞，否则不带——两条路只走一条。再对应到 if/else 的写法。</p><p><b>当场演示</b>把花括号去掉，让他们看「语句 2 永远执行」的坑；再强调全班统一：语句体一律加花括号。</p>"><div class="kicker">新工具一</div><h2>% ：求余数</h2><ul class="points"><li><code>a % b</code> 是 a 除以 b 的<b>余数</b>，和第 2 课的 <code>/</code>（只要整数部分）是一对</li><li><code>17 / 5</code> 得 3，<code>17 % 5</code> 得 2；验算：5 × 3 + 2 = 17</li><li><b><code>a % 2 == 0</code></b> 判断偶数，<b><code>a % 2 == 1</code></b> 判断奇数</li><li><b><code>n % 4 == 0</code></b> 判断 4 的倍数——正好是宝石游戏的必败位置</li></ul><pre>cout &lt;&lt; 21 % 4 &lt;&lt; endl;   // 输出 1：先手先拿 1 颗
 cout &lt;&lt; 20 % 4 &lt;&lt; endl;   // 输出 0：4 的倍数，先手必败
 cout &lt;&lt; 7 % 2 &lt;&lt; endl;    // 输出 1：7 是奇数</pre><div class="box"><span class="lb">为什么要用 %</span>因为“能不能整除”“是不是倍数”这类判断，在程序里都用余数是否为 0 来表达。</div></section>
-
 <section class="slide" data-note="<p><span class='tag'>指图说话</span>手指沿流程图走：菱形问一句，是走上面，否走下面，两条路不会同时走。</p><p><b>提问</b>如果把 else 去掉会怎样？让学生说「条件不成立时什么都不做」。</p>"><div class="kicker">新工具二</div><h2>if … else … ：分情况处理</h2><ul class="points"><li>写法：<code>if (条件) 语句;</code> 条件成立就执行，否则跳过</li><li>加上 <code>else</code>：条件不成立时走另一条路，两条路只会走一条</li><li>条件里<b>比较相等要写 <code>==</code></b>；<code>=</code> 是赋值，写成 <code>if (n = 0)</code> 会报编译错误</li><li>语句体<b>一律用花括号 <code>{ }</code> 包起来</b>，只有一行也包——全班统一，别时加时不加</li></ul><pre>int n;
 cin &gt;&gt; n;
 if (n % 4 == 0) {
@@ -182,13 +158,11 @@ if (n % 4 == 0) {
 } else {
     cout &lt;&lt; "先手先取 " &lt;&lt; n % 4 &lt;&lt; " 颗" &lt;&lt; endl;
 }</pre><div class="box gold"><span class="lb">对照第 2 课</span>第 2 课写的是“一条一条往下算”；今天开始，程序可以“看情况选一条路走”了。</div></section>
-
 <section class="slide" data-note="<p><span class='tag'>先要例子</span>让学生说生活里「重复做同一件事」的例子（跳绳、抄写）。再讲三要素：起点、条件、变化。</p><p><b>必须点明</b>忘了写变化就是死循环，OJ 上判 TLE 得 0 分——这是学生最容易犯的错。</p>"><div class="kicker">骨架 · 分支</div><h2>if / else 的框架：一个条件，两条路</h2><div class="split"><div><pre>if (条件) {          // 成立：走这一路
     语句 A;
 } else {             // 不成立：走另一路
     语句 B;
 }</pre></div><div><svg viewBox="0 0 440 200" role="img" aria-label="if else 流程图"><defs><marker id="ah-if" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker></defs><polygon points="108,52 196,100 108,148 20,100" fill="#f7f7f8" stroke="#2563eb" stroke-width="1.6"/><text x="108" y="106" text-anchor="middle" font-size="16" fill="#1a1a1a">条件成立？</text><rect x="246" y="26" width="172" height="46" rx="8" fill="#fff" stroke="#cbd5e1" stroke-width="1.4"/><text x="332" y="54" text-anchor="middle" font-size="15.5" fill="#1a1a1a">语句 A（缩进）</text><rect x="246" y="128" width="172" height="46" rx="8" fill="#fff" stroke="#cbd5e1" stroke-width="1.4"/><text x="332" y="156" text-anchor="middle" font-size="15.5" fill="#1a1a1a">语句 B（缩进）</text><path d="M196,100 C222,100 224,49 243,49" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ah-if)"/><path d="M196,100 C222,100 224,151 243,151" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ah-if)"/><text x="208" y="68" font-size="13.5" fill="#2563eb">是</text><text x="208" y="144" font-size="13.5" fill="#2563eb">否</text></svg><div class="figcap">菱形问一句，方框是“要做的事”</div></div></div><ul class="points"><li>条件放小括号里，判断相等写 <code>==</code></li><li>语句体<b>一律加花括号 <code>{ }</code></b>——只有一行也加</li><li><code>} else {</code> 写在一行；花括号里的语句缩进 4 个空格</li></ul><div class="box gold"><span class="lb">为什么统一加括号</span>不加括号时写成 <code>if (n % 4 == 0) 语句1; 语句2;</code>，<b>语句2 永远会执行</b>；以后往分支里再加一行就中埋伏。统一加括号，边界一眼看清。</div></section>
-
 <section class="slide" data-note="<p><span class='tag'>手指绕圈</span>沿箭头走一圈，停在判断处问：现在回到哪儿了？再对比 if：if 走一次就往下，while 要绕回来。</p><p><b>提问</b>什么时候才走下边那条路？引导学生说出「条件不成立」。</p>"><div class="kicker">新工具三 · 认识循环</div><h2>while：同一件事重复做</h2><ul class="points"><li>骨架：<code>while (条件) { 要做的事 }</code>，条件成立就再跑一遍</li><li>三要素缺一不可：<b>起点</b>（先给变量赋值）、<b>条件</b>（什么时候停）、<b>变化</b>（每遍改一点）</li><li>例：算 3 的几次方能盖住 n——p 从 1 开始，每遍乘 3，够大就停</li><li><b>死循环</b>是最常见的错：忘了写变化，页面就一直转（OJ 上判 TLE，0 分）</li></ul><pre>int n, k = 0, p = 1;        // p 是 3 的 k 次方
 cin &gt;&gt; n;
 while (p &lt; n) {             // 还没盖住 n，就再乘一次 3
@@ -196,13 +170,11 @@ while (p &lt; n) {             // 还没盖住 n，就再乘一次 3
     k = k + 1;
 }
 cout &lt;&lt; k &lt;&lt; endl;          // n = 9 → 2，n = 27 → 3</pre><div class="box"><span class="lb">两个骨架</span><b>if 选路，while 重复</b>——后面五关的程序，只用这两样就能全部写完。</div></section>
-
 <section class="slide" data-note="<p><span class='tag'>先自己算</span>不念代码，让全班在纸上算 a%b、a/b，先写出第一行输出。等 30 秒再对答案。</p><p><b>方法</b>一句一句往下推，把每个变量的值写在旁边——和第 2 课读程序的方法一样。</p>"><div class="kicker">骨架 · 循环</div><h2>while 的框架：判断一次，绕回来再判断</h2><div class="split"><div><pre>int i = 1;           // 起点：先给初值
 while (i &lt;= 5) {     // 条件：成立就再跑一遍
     语句;             // 循环体：一定要有变化
     i = i + 1;
 }</pre></div><div><svg viewBox="0 0 440 300" role="img" aria-label="while 流程图"><defs><marker id="ah-wh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker></defs><rect x="145" y="8" width="150" height="40" rx="8" fill="#fff" stroke="#cbd5e1" stroke-width="1.4"/><text x="220" y="33" text-anchor="middle" font-size="15.5" fill="#1a1a1a">起点：先给初值</text><path d="M220,48 L220,62" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ah-wh)" fill="none"/><polygon points="220,64 318,112 220,160 122,112" fill="#f7f7f8" stroke="#2563eb" stroke-width="1.6"/><text x="220" y="118" text-anchor="middle" font-size="14.5" fill="#1a1a1a">条件成立？</text><path d="M220,160 L220,190" stroke="#94a3b8" stroke-width="1.5" fill="none" marker-end="url(#ah-wh)"/><text x="228" y="180" font-size="12.5" fill="#2563eb">是</text><rect x="130" y="192" width="180" height="44" rx="8" fill="#fff" stroke="#cbd5e1" stroke-width="1.4"/><text x="220" y="219" text-anchor="middle" font-size="15.5" fill="#1a1a1a">循环体（写变化）</text><path d="M220,236 L220,270 L56,270 L56,112 L116,112" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ah-wh)"/><text x="116" y="258" font-size="13" fill="#94a3b8">回到判断</text><path d="M318,112 L352,112" stroke="#94a3b8" stroke-width="1.5" fill="none" marker-end="url(#ah-wh)"/><text x="326" y="104" font-size="12.5" fill="#2563eb">否</text><rect x="358" y="88" width="76" height="48" rx="8" fill="#fff" stroke="#cbd5e1" stroke-width="1.4"/><text x="396" y="116" text-anchor="middle" font-size="13" fill="#1a1a1a">往下执行</text></svg><div class="figcap">箭头绕回去，就是“重复”</div></div></div><ul class="points"><li>三要素：<b>起点、条件、变化</b>——少一个就转不对</li><li>语句体同样<b>一律加花括号</b>，一行也加</li><li>忘了写变化，条件永远成立 → 死循环（OJ 判 TLE，0 分）</li></ul><div class="box"><span class="lb">对照 if</span>if 判断一次就往下走；while 判断完还要<b>绕回来</b>再判断，直到条件不成立才出来。</div></section>
-
 <section class="slide" data-note="<p><span class='tag'>两步提问</span>第一步：判断倍数用哪个符号？第二步：和几比较？学生写出来后再追问：为什么不是 n/4==0？</p>"><div class="kicker">读程序</div><h2>跟着分支走一遍</h2><pre>int a = 7, b = 3;
 cout &lt;&lt; a % b &lt;&lt; " " &lt;&lt; a / b &lt;&lt; endl;
 if (a % b == 0) {
@@ -210,7 +182,6 @@ if (a % b == 0) {
 } else {
     cout &lt;&lt; "不能整除" &lt;&lt; endl;
 }</pre><ul class="points" style="margin-top:.8rem"><li>先算数：<code>7 % 3 = 1</code>，<code>7 / 3 = 2</code>，所以第一行是 <code>1 2</code></li><li>再看条件：<code>1 == 0</code> 不成立，所以走 <code>else</code></li><li>所以第二行是 <code>不能整除</code></li><li>读程序的方法和第 2 课一样：<b>一句一句往下推</b>，把每个变量的值写在旁边</li></ul><div class="box"><span class="lb">顺序不能乱</span>先算条件里的值，再决定走哪条路；走完一条，另一条就当没看见。</div></section>
-
 <section class="slide" data-note="<p><span class='tag'>先验证规律</span>让他们算 (1,1)、(1,2) 两格的颜色，确认 (i+j)%2==0 是白格，再填。</p><p><b>易错</b>括号不能丢：i+j%2==0 会先算 j%2，颜色就全反了。可以现场演示一次错误结果。</p>"><div class="kicker">代码填空</div><h2>把想法补成一个条件</h2><ul class="points"><li>下面这段程序要判断“n 是不是 4 的倍数”，横线处该填什么？</li><li>想清楚三件事：用哪个运算求余（<code>%</code>）、和几比较（<code>4</code>）、用什么判断相等（<code>==</code>）</li><li>合起来就是 <b><code>n % 4 == 0</code></b></li></ul><pre>int n;
 cin &gt;&gt; n;
 if (______ ) {                        // 补全：n 是 4 的倍数
@@ -218,7 +189,6 @@ if (______ ) {                        // 补全：n 是 4 的倍数
 } else {
     cout &lt;&lt; "先手先取 " &lt;&lt; n % 4 &lt;&lt; " 颗" &lt;&lt; endl;
 }</pre><div class="box gold"><span class="lb">填空题怎么想</span>先把中文意思翻成算式（“4 的倍数”＝“除以 4 余 0”），再把算式填进条件里，一个括号都别丢。</div></section>
-
 <section class="slide" data-note="<p><span class='tag'>丢分重灾区</span>让学生复述一遍：题目要什么就输出什么。可以故意演示「答案是 YES」被判错的后果。</p><p><b>提醒</b>大小写、空格、换行都要一致。</p>"><div class="kicker">代码填空</div><h2>再补一个：这一格是什么颜色</h2><ul class="points"><li>左上角 (1,1) 是白格，黑白相间；要判断第 i 行第 j 列是不是白格</li><li>规律：(i + j) 是偶数 → 白格。验证：(1,1) 得 2，白；(1,2) 得 3，黑</li><li>所以条件是 <b><code>(i + j) % 2 == 0</code></b></li><li>括号不能丢：写成 <code>i + j % 2 == 0</code> 会先算 <code>j % 2</code>，结果就错了</li></ul><pre>int i, j;
 cin &gt;&gt; i &gt;&gt; j;
 if (______ ) {                        // 补全：这一格是白格
@@ -226,11 +196,8 @@ if (______ ) {                        // 补全：这一格是白格
 } else {
     cout &lt;&lt; "BLACK" &lt;&lt; endl;
 }</pre></section>
-
 <section class="slide" data-note="<p><span class='tag'>方法页，慢讲</span>现场用「n 天后星期几」走三步：手算 1 到 7、写算式、套 if。让学生记住这三步的名字。</p><p><b>落到纸面</b>让每个人在笔记本上写下这三步，以后每道思维题都照这个格式写。</p>"><div class="kicker">输出要求</div><h2>判断题：YES 和 NO 一个字都不能错</h2><ul class="points"><li>题目说“能输出 YES，不能输出 NO”，就只能输出这两个词</li><li>大小写要一致：<code>Yes</code>、<code>yes</code>、<code>YES！</code> 都判错</li><li>不要自己加提示语，比如“答案是 YES”<small>评测机逐字比对，多一个字都算错</small></li><li>换行用 <code>endl</code>，输出完就结束，不要多打空行</li></ul><div class="box"><span class="lb">和第 1 课一样</span>“输出只给答案”这条规矩，到了有分支的题目里更要盯紧：分支选对了，格式错了照样 0 分。</div></section>
-
 <section class="slide slide-embed" data-no-frag data-note="<p><span class='tag'>先玩，别讲策略</span>请一位学生上台跟电脑玩，多数人会输。输两局后问：你输在第几个数？让他自己猜关键数字，再点「看规律」验证。</p><p><b>可以变的</b>点「换成电脑先手」，让学生体会先手后手的差别。</p>"><div class="embed-head"><div><div class="kicker">新思维题 1 · 先动手</div><h2>抢 30：先跟电脑玩三局，再找规律</h2></div><a class="embed-open" href="grab.html" target="_blank" rel="noopener">在新标签页打开 ↗</a></div><div class="embed-frame-wrap"><iframe src="grab.html" title="抢 30 报数实验室：先跟电脑玩，再发现 4 的倍数" loading="lazy" allowfullscreen></iframe></div></section>
-
 <section class="slide" data-note="<p><span class='tag'>用他的败局复盘</span>他报到 5、电脑报到 6——6 就是危险位置。再讲一回合最多 4 个数，所以你能一直踩住加 4。</p><p><b>连回旧知识</b>这就是 21 颗宝石那道题：把「颗」换成「个数」，算式一字不改。</p>"><div class="kicker">新思维题 1 · 揭晓</div><h2>为什么先手先报 2 个数</h2><ul class="points"><li>危险位置：<b>2、6、10、14、18、22、26</b>——每次加 4。把这样的位置留给对手，对手就再也追不上</li><li>为什么是 4：一回合里两人合计最多 4 个数（你 1 他 3、你 2 他 2、你 3 他 1），所以你总能踩住“加 4”的节奏</li><li>算式：<b>30 % 4 = 2</b> → 先手先报 2 个，把 28 留给对手，最后一声“30”一定是你的</li><li>余 0 就反过来：换成“谁报到 32 谁赢”，32 % 4 = 0，先手怎么报都输</li></ul><pre>int n, k;
 cin &gt;&gt; n &gt;&gt; k;                 // 报到 n 赢，每次最多报 k 个数
 int r = n % (k + 1);
@@ -239,9 +206,7 @@ if (r == 0) {
 } else {
     cout &lt;&lt; r &lt;&lt; endl;         // 先手第一手报 r 个数
 }</pre><div class="box gold"><span class="lb">和宝石题是同一道题</span>宝石是“拿最后一颗赢”，抢 30 是“报到最后一个数赢”——把“颗”换成“个数”，算式一个字都不用改。</div></section>
-
 <section class="slide slide-embed" data-no-frag data-note="<p><span class='tag'>分组任务</span>三分钟，看哪一组能先量出 4 升。多数组会卡住，给一句提示：试试先把 5 升装满。</p><p><b>请成功的组说步骤</b>让他们自己讲，比老师讲记得牢。</p>"><div class="embed-head"><div><div class="kicker">新思维题 2 · 先动手</div><h2>量水：3 升和 5 升，怎么量出 4 升</h2></div><a class="embed-open" href="pour.html" target="_blank" rel="noopener">在新标签页打开 ↗</a></div><div class="embed-frame-wrap"><iframe src="pour.html" title="量水实验室：3 升桶和 5 升桶量出 4 升" loading="lazy" allowfullscreen></iframe></div></section>
-
 <section class="slide slide-dense" data-note="<p><span class='tag'>写步骤</span>把 6 步写在黑板上，问哪一步最关键——第 6 步「倒到满为止」才逼出那个 1 升。</p><p><b>加一问</b>换成 4 升和 6 升，能量出 3 升吗？引出最大公因数。程序只讲判定那一行，不逐行念。</p>"><div class="kicker">新思维题 2 · 揭晓</div><h2>为什么一定能量出 4 升</h2><ul class="points"><li>6 步走法：装满 5 → 倒满 3（5 升桶剩 2）→ 倒空 3 → 把 2 升倒进 3 → 再装满 5 → 往 3 升里倒 1 升，<b>5 升桶正好 4 升</b></li><li>关键动作是“<b>倒到满为止</b>”：只允许装满或倒空，于是桶里出现的总是“差多少满”的那个零头</li><li>能不能量只看最大公因数：4 是 <b>gcd(3, 5) = 1</b> 的倍数；换成 4 升和 6 升（gcd = 2），1 升、3 升永远量不出。判定：<b>c ≤ 大桶</b> 且 <b>c % gcd(a, b) == 0</b><small>这题第一次问“到底做不做得到”——判断可行性也是常见题型</small></li></ul><pre>int a, b, c;
 cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;
 int g = 1;
@@ -256,22 +221,21 @@ if (c &gt; 0 &amp;&amp; c &lt;= big &amp;&amp; c % g == 0) {
 } else {
     cout &lt;&lt; "NO" &lt;&lt; endl;
 }</pre></section>
-
-<section class="slide" data-note="<p><span class='tag'>先别揭晓</span>只读题，请学生说第一次怎么称。若说一个一个称，就追问：那样要几次？等有人说出分三堆，再点开答案。</p><p><b>点明类比</b>天平一次三种结果 = 折半的一次两种结果，底数从 2 变 3。</p>"><div class="kicker">再闯一关 · 1 / 5</div><h2>9 枚硬币称 2 次，怎么找出那枚轻的</h2><ul class="points"><li>规则：9 枚里有一枚偏轻，天平一次只告诉你“左重 / 右重 / 一样重”</li><li>要求：只称 2 次就锁定那一枚——先自己想清楚怎么分</li></ul><div class="ask"><div class="q">先想一想：为什么 2 次能管 9 枚？如果换成 27 枚，又该称几次？</div><button class="reveal-btn">我想好了，看答案</button><div class="answer" hidden><ul class="points"><li>天平一次给出 <b>3 种</b>结果，所以一次能把候选分成 3 堆；两次就是 3 × 3 = 9</li><li>做法：9 枚分 3、3、3，称两堆——哪堆轻就锁定那 3 枚，再称其中两枚即可</li><li>算式：<b>3ᵏ ≥ n</b>，和折半的 2ᵏ ≥ n 一个模子，只是底数从 2 换成 3</li></ul><pre>int n, k = 0, p = 1;
-cin &gt;&gt; n;
-while (p &lt; n) {              // p 是 3 的 k 次方，还不够大就继续乘
-    p = p * 3;
+<section class="slide slide-embed" data-no-frag data-note="<p><span class='tag'>先玩，别讲策略</span>请一位学生上台：先 4 枚对 4 枚，看天平怎么回答。多数人会一次称 1 枚——让他自己发现“一次称一堆，能一次排掉一堆”。</p><p><b>抓现场</b>若出现“左右数量不一样”，说明这次称不出信息，正好讲：天平只比较左右，两边必须一样多。</p><p><b>两称用完再点开</b>：为什么是 3 的幂，不是 2 的幂。</p>"><div class="embed-head"><div><div class="kicker">再闯一关 · 1 / 5 · 先动手</div><h2>9 枚硬币，2 次称出那枚轻的</h2></div><a class="embed-open" href="coin.html" target="_blank" rel="noopener">在新标签页打开 ↗</a></div><div class="embed-frame-wrap"><iframe src="coin.html" title="天平找假币实验室：9 枚硬币两次称出轻的那枚" loading="lazy" allowfullscreen></iframe></div></section>
+<section class="slide" data-note="<p><span class='tag'>用他刚称的那两次复盘</span>问：第一次你称了几枚对几枚？为什么要称 4 对 4 而不是 1 对 1？让他自己说出“一次称一堆，能一次排掉一堆”。</p><p><b>连回折半</b>猜数字每问一次排掉一半（2 种答案）；天平每称一次排掉三分之二（3 种答案）。底数从 2 变成 3，思路一个字都没改。</p><p><b>追问一句</b>27 枚呢？学生若说 3 次，就让他讲清 9、3、1 三层怎么分。</p>"><div class="kicker">再闯一关 · 1 / 5 · 揭晓</div><h2>9 枚硬币称 2 次，怎么找出那枚轻的</h2><ul class="points"><li>天平一次只给 3 种结果：<b>左重 / 右重 / 一样重</b>，所以一次能把候选分成 <b>3 堆</b></li><li>2 次就是 3 × 3 = 9：先把 9 枚分 <b>3、3、3</b>，称其中两堆 → 哪堆轻就锁那 3 枚；再把 3 枚分 <b>1、1、1</b>，称两枚 → 轻的那枚出来了</li><li>算式：满足 <b>3ᵏ ≥ n</b> 的最小 k。和折半的 <code>2ᵏ ≥ n</code> 一个模子，只是底数从 2 换成了 3</li></ul><pre>int n, k = 0;
+long long cap = 1;                  // cap = 3 的 k 次方
+while (cap &lt; n) {
+    cap = cap * 3;                  // 一次称量能管住 3 倍
     k = k + 1;
 }
-cout &lt;&lt; k &lt;&lt; endl;            // 9 → 2，27 → 3</pre></div></div></section>
-
-<section class="slide" data-note="<p><span class='tag'>允许猜错</span>这题最难，先让学生猜「50 盏」「10 盏」，别急着否定。提示：12 号灯被谁拉过？</p><p><b>揭晓后必讲</b>约数成对出现，只有平方数落单——这句话是这题的钥匙。</p>"><div class="kicker">再闯一关 · 2 / 5</div><h2>100 盏灯拉 100 次，最后亮着几盏</h2><ul class="points"><li>规则：第 i 轮把所有编号是 i 的倍数的灯拉一下（开 ↔ 关），一开始全灭</li><li>先自己想：第 j 号灯一共被拉了几次？什么时候亮？</li></ul><div class="ask"><div class="q">先想一想：答案为什么不是“一半”？哪一类灯会被拉奇数次？</div><button class="reveal-btn">我想好了，看答案</button><div class="answer" hidden><ul class="points"><li>第 j 号灯被拉的次数 = j 的<b>约数个数</b>；奇数次才亮</li><li>约数总是成对出现（2 × 6 = 12），只有<b>完全平方数</b>多出一个“自己乘自己”的约数</li><li>所以亮的是 1、4、9、16 … 一共 <b>⌊√n⌋</b> 盏，100 盏里亮 10 盏</li></ul><pre>int n, r = 0;
+cout &lt;&lt; k &lt;&lt; endl;                  // 9 → 2，27 → 3</pre><div class="box"><span class="lb">一句对比</span>猜数字问一次有 2 种答案，天平称一次有 3 种答案——<b>一次能问出几种结果，就决定一次能排掉多少</b>。所以折半用 2ᵏ，天平用 3ᵏ。</div></section>
+<section class="slide slide-embed" data-no-frag data-note="<p><span class='tag'>先跑一遍</span>点「一次跑完」，让全班看灯一片一片亮起来；跑完问：亮着的编号有什么共同点？等有人说“1、4、9、25”，再点开答案。</p><p><b>抓现场</b>点第 36 号灯，显示“被拉了 9 次”，让全班自己算 36 的约数，看出“只有平方数落单”。</p>"><div class="embed-head"><div><div class="kicker">再闯一关 · 2 / 5 · 先动手</div><h2>100 盏灯拉 100 轮，最后亮着几盏</h2></div><a class="embed-open" href="bulbs.html" target="_blank" rel="noopener">在新标签页打开 ↗</a></div><div class="embed-frame-wrap"><iframe src="bulbs.html" title="100 盏灯实验室：约数成对，平方数落单" loading="lazy" allowfullscreen></iframe></div></section>
+<section class="slide" data-note="<p><span class='tag'>允许猜错</span>这题最难，先让学生猜「50 盏」「10 盏」，别急着否定。提示：12 号灯被谁拉过？</p><p><b>揭晓后必讲</b>约数成对出现，只有平方数落单——这句话是这题的钥匙。</p>"><div class="kicker">再闯一关 · 2 / 5 · 揭晓</div><h2>100 盏灯拉 100 次，最后亮着几盏</h2><ul class="points"><li>规则：第 i 轮把所有编号是 i 的倍数的灯拉一下（开 ↔ 关），一开始全灭</li><li>先自己想：第 j 号灯一共被拉了几次？什么时候亮？</li></ul><div class="ask"><div class="q">先想一想：答案为什么不是“一半”？哪一类灯会被拉奇数次？</div><button class="reveal-btn">我想好了，看答案</button><div class="answer" hidden><ul class="points"><li>第 j 号灯被拉的次数 = j 的<b>约数个数</b>；奇数次才亮</li><li>约数总是成对出现（2 × 6 = 12），只有<b>完全平方数</b>多出一个“自己乘自己”的约数</li><li>所以亮的是 1、4、9、16 … 一共 <b>⌊√n⌋</b> 盏，100 盏里亮 10 盏</li></ul><pre>int n, r = 0;
 cin &gt;&gt; n;
 while ((r + 1) * (r + 1) &lt;= n) {   // 找最大的 r 使 r² ≤ n
     r = r + 1;
 }
 cout &lt;&lt; r &lt;&lt; endl;                 // n = 100 → 10</pre></div></div></section>
-
 <section class="slide" data-note="<p><span class='tag'>拦住方程</span>学生多半会列方程，追问：不许用方程，用脚数差怎么算？</p><p><b>收口</b>揭晓后强调判奇数写 d%2==1，不写 !=0，和前面的规矩对齐。</p>"><div class="kicker">再闯一关 · 3 / 5</div><h2>35 个头、94 只脚，鸡兔各几只</h2><ul class="points"><li>这是老题了，但今天不许用方程硬解——用<b>消元</b>和“多出来的脚”说清楚</li><li>先自己想：如果 35 只全是鸡，脚应该有几只？实际多出来的是谁的？</li></ul><div class="ask"><div class="q">先想一想：多出来的 24 只脚，为什么每 2 只就对应一只兔？</div><button class="reveal-btn">我想好了，看答案</button><div class="answer" hidden><ul class="points"><li>全当鸡算：脚是 2 × 35 = 70；实际多出 94 − 70 = <b>24</b> 只脚，全是兔子多出来的</li><li>每只兔比鸡多 2 只脚，所以兔 = 24 ÷ 2 = <b>12</b> 只，鸡 = 35 − 12 = <b>23</b> 只</li><li>写成算式：<code>d = f − 2h</code>，兔 = <code>d / 2</code>，鸡 = <code>h − 兔</code>；d 不能为负，也不能是<b>奇数</b></li></ul><pre>int h, f;
 cin &gt;&gt; h &gt;&gt; f;
 int d = f - 2 * h;                  // 多出来的脚，全是兔子的
@@ -281,7 +245,6 @@ if (d &lt; 0 || d % 2 == 1 || d / 2 &gt; h) {
     int rabbit = d / 2;
     cout &lt;&lt; h - rabbit &lt;&lt; " " &lt;&lt; rabbit &lt;&lt; endl;   // 先鸡后兔
 }</pre><div class="box gold"><span class="lb">判奇数写 <code>d % 2 == 1</code></span>“余 1”就是奇数，读法和 <code>% 4 == 0</code> 一样；别写成 <code>!= 0</code>，那等于把一句话改成反问句。</div></div></div></section>
-
 <section class="slide" data-note="<p><span class='tag'>先改小参数</span>让他们把 m 改成 2、n=21 手算一遍，自己发现周期是 3，再推广到 m+1。</p>"><div class="kicker">再闯一关 · 4 / 5</div><h2>每次拿 1~m 颗，先手还赢吗</h2><ul class="points"><li>21 颗、每次 1~3 颗你已经会了；现在把 3 换成任意 m，结论还一样吗？</li><li>先自己想：你能“凑”出来的那个固定数是多少？</li></ul><div class="ask"><div class="q">先想一想：为什么安全周期一定是 m + 1，而不是 m？</div><button class="reveal-btn">我想好了，看答案</button><div class="answer" hidden><ul class="points"><li>你拿 x 颗，对手最多拿 m 颗，你补到 <b>m + 1</b> 就够了——一轮合计固定 m + 1</li><li>所以只剩一句 <b><code>n % (m + 1)</code></b>：等于 0 先手必败，否则先拿这么多颗</li><li>验证：m = 3、n = 21 → 21 % 4 = 1（先拿 1 颗）；m = 5、n = 12 → 12 % 6 = 0（先手必败）</li></ul><pre>int n, m;
 cin &gt;&gt; n &gt;&gt; m;
 if (n % (m + 1) == 0) {
@@ -289,7 +252,6 @@ if (n % (m + 1) == 0) {
 } else {
     cout &lt;&lt; "先手先取 " &lt;&lt; n % (m + 1) &lt;&lt; " 颗" &lt;&lt; endl;
 }</pre><div class="box"><span class="lb">不要背答案</span>要背的是“<b>找那个凑得出来的周期</b>”。题目一改，周期跟着改，思路不动。</div></div></div></section>
-
 <section class="slide" data-note="<p><span class='tag'>两连问</span>12 个人能不能都不重？第 13 个呢？让学生自己说出「一定撞上」。</p><p><b>点明套路</b>保证 = 最坏情况，先算能撑多久。</p>"><div class="kicker">再闯一关 · 5 / 5</div><h2>至少几个人，才能保证有两人同月出生</h2><ul class="points"><li>注意题目问的是“<b>保证</b>”——那就要看运气最坏时能撑多久</li><li>先自己想：为什么不是 12 个人？什么时候才会“一定”撞上？</li></ul><div class="ask"><div class="q">先想一想：最坏情况能安排多少人，让每个人都落在不同月份？</div><button class="reveal-btn">我想好了，看答案</button><div class="answer" hidden><ul class="points"><li>最坏：12 个人的生日分别落在 12 个不同月份，一个都不重</li><li>第 <b>13</b> 个人不管生在哪个月，都会撞上已经占了的月份</li><li>这就是抽屉原理：12 个抽屉放 13 个苹果，必有一个抽屉放两个</li><li>程序里就是阈值判断 <code>n &gt;= 13</code>，不用一个一个数</li></ul><pre>int n;
 cin &gt;&gt; n;
 if (n &gt;= 13) {                         // 一定有两人同月
@@ -297,25 +259,22 @@ if (n &gt;= 13) {                         // 一定有两人同月
 } else {
     cout &lt;&lt; "NO" &lt;&lt; endl;
 }</pre><div class="box gold"><span class="lb">“保证”类问题的套路</span>先算最坏情况能撑多久，撑破的那一刻就是答案。这和前几关“凑周期”“找不变量”是同一种思维。</div></div></div></section>
-
-<section class="slide" data-note="<p><span class='tag'>让学生填</span>把表格里「想清楚的那句话」遮住，请学生复述。这张表建议拍照留存，做题前看一眼。</p>"><div class="kicker">再闯一关 · 5 / 5</div><h2>至少几个人，才能保证有两人同月出生</h2><ul class="points"><li><b>先想一想</b>：问的是“<b>保证</b>”，那就要看最坏情况能撑多久</li><li>最坏：12 个人的生日分别落在 12 个不同的月份，一个都不重</li><li>第 <b>13</b> 个人不管生在哪个月，都会撞上已经占了的月份</li><li>这就是抽屉原理：12 个抽屉放 13 个苹果，必有一个抽屉放两个</li><li>程序里更好写：答案是阈值，判断 <code>n &gt;= 13</code> 就行，不用一个一个数</li></ul><pre>int n;
+<section class="slide slide-embed" data-no-frag data-note="<p><span class='tag'>先搬，别讲递推</span>请一位学生搬 3 个盘，全班数步数。搬成 7 步就夸一句；搬成 9 步、11 步的，让他说哪一步绕远了。</p><p><b>再切 4 个盘</b>：让学生猜要几步，多数会说 8、9；跑出 15 步时停一下——多出来的正是“两次搬 n−1”。</p>"><div class="embed-head"><div><div class="kicker">新思维题 3 · 先动手</div><h2>汉诺塔：亲手搬一遍，数出最少步数</h2></div><a class="embed-open" href="hanoi.html" target="_blank" rel="noopener">在新标签页打开 ↗</a></div><div class="embed-frame-wrap"><iframe src="hanoi.html" title="汉诺塔实验室：3 个盘 7 步，4 个盘 15 步" loading="lazy" allowfullscreen></iframe></div></section>
+<section class="slide slide-dense" data-note="<p><span class='tag'>用他刚搬的 7 步推</span>问：最大那个盘搬了几次？一次。它搬之前和之后，上面 3 个盘各要整体挪一次——所以是 3 + 1 + 3。</p><p><b>往上滚</b>1、3、7、15、31，让学生自己说下一项；再说 30 个盘要十亿步左右，一台每秒一亿步的电脑也要十几秒，这就是“指数”的威力。</p>"><div class="kicker">新思维题 3 · 揭晓</div><h2>为什么 3 个盘正好 7 步</h2><ul class="points"><li>最大盘只搬 <b>1 次</b>；搬它之前，上面 n−1 个盘要整体挪到中间（f(n−1) 步）；搬完还要再挪一次（又是 f(n−1) 步）</li><li>所以 <b>f(n) = 2 × f(n−1) + 1</b>，从 f(1)=1 往上滚：<b>1、3、7、15、31、63</b>——正好 2ⁿ − 1</li><li>这个式子在程序里就是“每次乘 2 再加 1”，n 到 60 要 <code>long long</code>（2⁶⁰ 已经 10¹⁸ 量级）</li></ul><pre>int n;
 cin &gt;&gt; n;
-if (n &gt;= 13) {                         // 一定有两人同月
-    cout &lt;&lt; "YES" &lt;&lt; endl;
-} else {
-    cout &lt;&lt; "NO" &lt;&lt; endl;
-}</pre><div class="box gold"><span class="lb">“保证”类问题的套路</span>先算最坏情况能撑多久，撑破的那一刻就是答案。这和前几关“凑周期”“找不变量”是同一种思维。</div></section>
-
+long long ans = 0;
+for (int i = 1; i &lt;= n; i = i + 1) {
+    ans = ans * 2 + 1;          // 从 f(0)=0 开始滚 n 次
+}
+cout &lt;&lt; ans &lt;&lt; endl;</pre><div class="box"><span class="lb">连到 OJ</span>这就是 OJ 第 4 课「汉诺塔最少步数」那一题，输入 n、输出 2ⁿ − 1，交之前先自己想一遍为什么不是 3n。</div></section>
 <section class="slide" data-note="<p><span class='tag'>对应真实错误</span>每一条都问：谁踩过？让踩过的学生说当时的现象（编译错误、答案反了、全 0 分）。</p>"><div class="kicker">五关连起来看</div><h2>五道题，一套动作</h2><pre data-num="off">题目        想清楚的那句话        算式              程序
 假币        一次三种结果          3ᵏ ≥ n            循环算次数
 灯泡        约数成对，平方数落单  亮 ⌊√n⌋ 盏        循环找平方根
 鸡兔同笼    消元：多的脚全是兔    兔 = (f − 2h) / 2  分支判有没有解
 取石子      凑 m + 1              n % (m + 1)        分支
 抽屉原理    最坏情况先撑满 12 个   13 &gt; 12            分支</pre><ul class="points" style="margin-top:.8rem"><li>五道题都不是“多写代码”解决的，而是先说清一句<b>人话</b>，再把这句话翻成算式</li><li>翻成算式之后，剩下的只有两种结构：<b>要么分情况（if），要么重复做（while）</b></li></ul><div class="box gold"><span class="lb">一句话记住</span>先找不变量和周期，再写算式，最后套 if 或 while。</div></section>
-
 <section class="slide ojwrap" data-note="<p><span class='tag'>现场打开</span>先做基础题，做得快的去进阶。说明思维加练 60 分是选做，但题目和今天课上推的规律一一对应。</p>"><div class="kicker">课堂练习</div><h2>打开 OJ，做第 4 课的题</h2><ul class="points"><li>基础 16 题 170 分：3 道单选、2 道判断、1 道读程序、2 道代码填空、1 道编程，外加 <b>7 道思维加练</b></li><li>进阶 5 题 100 分（逐题解锁）：黑白格判定 → 能不能铺满 → n 天后星期几 → 白格比黑格多几个 → 配对求和</li><li><b>新增「思维加练」7 题 70 分</b>：抢 30 的第一步、两个桶量水、汉诺塔、握手、上台阶、天平称 3 次、猜数最少次数——都是今天课上现推的规律，课上没听懂就先做这两道：抢 30、量水</li></ul><a class="ojlink" href="https://andrew-pei.github.io/info-edu/olympiad/oj/#/week/4" target="_blank" rel="noopener">进入信息竞赛 OJ 第 4 课 →</a><div class="ojurl">andrew-pei.github.io/info-edu/olympiad/oj/#/week/4</div></section>
-
-<section class="slide" data-note="<p><span class='tag'>让学生说</span>请三位学生各说一个今天学到的算式，说不全的当场翻回对应页。</p><p><b>作业说清</b>基础 9 题 + 思维加练至少 3 题；下节课讲多分支与逻辑运算。</p>"><div class="kicker">本课小结</div><h2>这节课要记住的</h2><ul class="points"><li>第 3 课三道题各有程序写法：猜数字 → <code>while</code> 折半；宝石 → <code>n % (m + 1)</code>；棋盘 → <code>(i + j) % 2</code>、两格同色就 NO</li><li>折半 2ᵏ ≥ n、三分 3ᵏ ≥ n——底数变了，思路不变</li><li>新题也是同一个套路：抢 30 是“凑 4”，量水是“看最大公因数能不能整除”</li><li>两个骨架：<code>if</code> 选路、<code>while</code> 重复；语句体一律加花括号 <code>{ }</code>，判断相等用 <code>==</code></li><li>下节课与作业：第 5 课《多分支与逻辑运算》；作业——基础 9 题 + 思维加练至少 3 题</li></ul></section>
+<section class="slide" data-note="<p><span class='tag'>让学生说</span>请三位学生各说一个今天学到的算式，说不全的当场翻回对应页。</p><p><b>作业说清</b>基础 9 题 + 思维加练至少 3 题；下节课讲多分支与逻辑运算。</p>"><div class="kicker">本课小结</div><h2>这节课要记住的</h2><ul class="points"><li>第 3 课三道题只留一句话，各翻成一段程序：折半 → while 挪边界；宝石 → <code>n % 4</code>；棋盘 → <code>(i + j) % 2</code></li><li>折半 2ᵏ ≥ n、三分 3ᵏ ≥ n——底数变了，思路不变</li><li>实验室里发现的规律：抢 30 是“凑 4”，量水是“最大公因数”，天平是“三分 3ᵏ”，灯泡是“约数成对”，汉诺塔是“乘 2 加 1”</li><li>两个骨架：<code>if</code> 选路、<code>while</code> 重复；语句体一律加花括号 <code>{ }</code>，判断相等用 <code>==</code></li><li>下节课与作业：第 5 课《多分支与逻辑运算》；作业——基础 9 题 + 思维加练至少 3 题</li></ul></section>
 
 <script>
   const slides=document.querySelectorAll('.slide'); let cur=0;

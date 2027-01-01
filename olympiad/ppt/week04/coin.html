@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>天平找假币：9 枚硬币 2 次称出轻的那枚</title>
+<style>
+  :root{ --fg:#1a1a1a; --muted:#8a8a8a; --accent:#2563eb; --line:#e5e5e5; --soft:#f7f8fa; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--fg);
+    background:#fff;line-height:1.55;padding:10px 14px 12px}
+  .top h1{font-size:17px;font-weight:800}
+  .top .sub{font-size:12px;color:var(--muted);margin-top:2px}
+  .rule{font-size:12.5px;color:#444;background:var(--soft);border-left:3px solid var(--accent);
+    padding:6px 10px;border-radius:4px;margin:8px 0}
+  .ask{margin:8px 0;border:1px dashed #c7d7fb;background:#f7f9ff;border-radius:10px;padding:7px 12px;
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .ask .q{flex:1 1 auto;font-size:12.8px;color:#334155}
+  .ask .go{flex:0 0 auto;padding:6px 14px;border-radius:999px;border:1px solid var(--accent);
+    background:#fff;color:var(--accent);font-size:12.5px;font-weight:700;cursor:pointer}
+  .ask .go:hover{background:var(--accent);color:#fff}
+  .ans{display:none;flex:1 1 100%;margin-top:6px;padding-top:8px;border-top:1px solid #dbe4ff;
+    font-size:12.5px;line-height:1.7;max-height:132px;overflow:auto}
+  .ans.show{display:block}
+  .ans code{background:#eef2ff;padding:0 4px;border-radius:3px}
+  .stage{display:grid;grid-template-columns:1.55fr 1fr;gap:12px;align-items:start}
+  .board{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .coins{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin-bottom:8px}
+  .c{height:34px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:12px;
+    font-weight:700;color:#555;cursor:pointer}
+  .c.L{background:#dbeafe;border-color:#2563eb;color:#1d4ed8}
+  .c.R{background:#ffe8cc;border-color:#f59e0b;color:#b45309}
+  .c.found{background:#dcfce7;border-color:#16a34a;color:#166534}
+  .pans{display:flex;gap:10px;font-size:12.5px;color:#334155;margin-bottom:8px}
+  .pan{flex:1;border:1px dashed var(--line);border-radius:8px;padding:5px 8px;min-height:30px}
+  .pan b{color:var(--accent)}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+  button.act{padding:6px 14px;border-radius:999px;border:1px solid var(--accent);background:#fff;
+    color:var(--accent);font-size:12.5px;font-weight:700;cursor:pointer}
+  button.act:hover{background:var(--accent);color:#fff}
+  button.act:disabled{opacity:.35;cursor:not-allowed;background:#fff;color:var(--accent)}
+  select{font-size:12.5px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:#fff}
+  .msg{min-height:1.6em;font-size:13px;font-weight:700;color:#16a34a;margin-top:6px}
+  .msg.bad{color:#dc2626}
+  .now{font-size:12.5px;color:#334155}
+  .now b{color:var(--accent)}
+  .side{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#fcfcfd}
+  .side h2{font-size:12.5px;letter-spacing:.12em;color:var(--muted);font-weight:700;margin-bottom:6px}
+  .log{font-size:12px;color:#444;max-height:130px;overflow:auto;line-height:1.7}
+  .log i{color:var(--muted);font-style:normal}
+  @media (max-height:520px){ .rule{display:none} .top .sub{display:none} .log{max-height:96px} .ans{max-height:96px} }
+  /* 嵌在课件 iframe 里时：标题由幻灯片那页负责，这里去掉重复标题并撑满高度 */
+  html{height:100%}
+  body.fill{height:100%;display:flex;flex-direction:column}
+  body.fill{zoom:1.12}                              /* 幻灯片里这块只有 500 多像素高，整体放大一点更清楚 */
+  body.fill .stage{flex:0 0 auto;margin:auto 0}   /* 嵌在课件里时整块工作区上下居中，不留大片空白卡片 */
+</style>
+</head>
+<body>
+
+<div class="top">
+  <h1>9 枚硬币，2 次称出那枚轻的</h1>
+  <div class="sub">点硬币：第一次放左盘，第二次放右盘，第三次收回。左右两边数量必须一样多。</div>
+</div>
+
+<div class="rule">
+  规则：9 枚里有一枚<b>偏轻</b>，天平每次只告诉你「左重 / 右重 / 一样重」。目标：<b>称 2 次</b>就锁定那一枚。
+</div>
+
+<div class="ask">
+  <div class="q">先想一想：<b>2 次</b>为什么能管住 9 枚？如果换成 27 枚，要称几次？（想不通就先动手试）</div>
+  <button class="go" id="go">我想好了，看答案</button>
+  <div class="ans" id="ans">
+    天平一次给出 <b>3 种</b>结果，所以一次能把候选项分成 3 堆；两次就是 <b>3 × 3 = 9</b>，三次 <b>3 × 3 × 3 = 27</b>。
+    做法：9 枚分 3、3、3，称其中两堆——哪堆轻就锁那 3 枚，再把 3 枚分成 1、1、1，称两枚即可。
+    算式：满足 <code>3ᵏ ≥ n</code> 的最小 k。和折半的 <code>2ᵏ ≥ n</code> 一个模子，只是底数从 2 换成 3。
+  </div>
+</div>
+
+<div class="stage">
+  <div class="board">
+    <div class="coins" id="coins"></div>
+    <div class="pans">
+      <div class="pan">左盘 <b id="panL">空</b></div>
+      <div class="pan">右盘 <b id="panR">空</b></div>
+    </div>
+    <div class="row">
+      <button class="act" id="weigh">称一称</button>
+      <button class="act" id="clear">收回全部</button>
+      <span class="now">已称 <b id="used">0</b> / 2 次</span>
+    </div>
+    <div class="row">
+      我认为轻的是第
+      <select id="pick"></select>
+      枚
+      <button class="act" id="guess">锁定答案</button>
+      <button class="act" id="reset">换一枚假币重来</button>
+    </div>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="side">
+    <h2>称量记录</h2>
+    <div class="log" id="log"><i>还没有称过。</i></div>
+  </div>
+</div>
+
+<script>
+  const N = 9, LIMIT = 2;
+  const coinsEl = document.getElementById('coins');
+  const panL = document.getElementById('panL'), panR = document.getElementById('panR');
+  const usedEl = document.getElementById('used'), msgEl = document.getElementById('msg');
+  const logEl = document.getElementById('log'), pickEl = document.getElementById('pick');
+  let fake = 1, state = {}, used = 0, over = false;
+
+  for (let i = 1; i <= N; i++) {
+    const b = document.createElement('button');
+    b.className = 'c'; b.textContent = i; b.dataset.n = i;
+    b.addEventListener('click', () => cycle(i));
+    coinsEl.appendChild(b);
+    const o = document.createElement('option'); o.value = i; o.textContent = i;
+    pickEl.appendChild(o);
+  }
+  function cycle(i) {
+    if (over) return;
+    const cur = state[i] || 0;
+    state[i] = (cur + 1) % 3;   // 0 收回 / 1 左盘 / 2 右盘
+    paint();
+  }
+  function left() { return Object.keys(state).filter(k => state[k] === 1).map(Number); }
+  function right() { return Object.keys(state).filter(k => state[k] === 2).map(Number); }
+  function paint() {
+    [...coinsEl.children].forEach(el => {
+      el.classList.remove('L', 'R');
+      const s = state[el.dataset.n];
+      if (s === 1) el.classList.add('L');
+      if (s === 2) el.classList.add('R');
+    });
+    const L = left(), R = right();
+    panL.textContent = L.length ? L.join('、') : '空';
+    panR.textContent = R.length ? R.join('、') : '空';
+    usedEl.textContent = used;
+    document.getElementById('weigh').disabled = over || used >= LIMIT || L.length === 0 || L.length !== R.length;
+  }
+  function log(line) {
+    if (!logEl.dataset.started) { logEl.innerHTML = ''; logEl.dataset.started = '1'; }
+    const d = document.createElement('div'); d.innerHTML = line;
+    logEl.appendChild(d); logEl.scrollTop = logEl.scrollHeight;
+  }
+  document.getElementById('weigh').addEventListener('click', () => {
+    const L = left(), R = right();
+    used++;
+    const inL = L.indexOf(fake) >= 0, inR = R.indexOf(fake) >= 0;
+    let res, cls;
+    if (inL) { res = '右重（左盘轻）'; cls = 'right'; }
+    else if (inR) { res = '左重（右盘轻）'; cls = 'left'; }
+    else { res = '一样重'; cls = 'same'; }
+    log('第 ' + used + ' 称：左 ' + L.join('、') + ' vs 右 ' + R.join('、') + ' → <b>' + res + '</b>');
+    if (used >= LIMIT) {
+      msgEl.className = 'msg';
+      msgEl.textContent = '两次用完了，现在直接说答案：你觉得是哪一枚？';
+    }
+    paint();
+  });
+  document.getElementById('clear').addEventListener('click', () => { state = {}; paint(); });
+  document.getElementById('guess').addEventListener('click', () => {
+    const k = +pickEl.value;
+    if (k === fake) {
+      over = true; state = {}; paint();
+      [...coinsEl.children].forEach(el => { if (+el.dataset.n === fake) el.classList.add('found'); });
+      msgEl.className = 'msg';
+      msgEl.textContent = '对了！第 ' + fake + ' 枚就是那枚轻的，你用了 ' + used + ' 次称量。';
+      log('锁定：第 ' + fake + ' 枚 —— <b>正确</b>');
+    } else {
+      msgEl.className = 'msg bad';
+      msgEl.textContent = '第 ' + k + ' 枚不是——再想想：哪一堆被排除了？';
+      log('锁定：第 ' + k + ' 枚 —— 不对');
+    }
+  });
+  document.getElementById('reset').addEventListener('click', () => {
+    fake = 1 + Math.floor(Math.random() * N);
+    state = {}; used = 0; over = false;
+    logEl.innerHTML = '<i>还没有称过。</i>'; delete logEl.dataset.started;
+    msgEl.textContent = ''; msgEl.className = 'msg';
+    document.getElementById('weigh').disabled = false;
+    paint();
+  });
+  document.getElementById('go').addEventListener('click', () => {
+    document.getElementById('ans').classList.add('show');
+    document.getElementById('go').style.display = 'none';
+  });
+  document.getElementById('reset').click();
+</script>
+<script>
+  // 嵌在课件 iframe 里时：标题由幻灯片那页给出，避免两行一样的标题；同时撑满可视高度
+  if (window.self !== window.top) {
+    document.body.classList.add('fill');
+    var t = document.querySelector('.top');
+    if (t) t.parentNode.removeChild(t);
+  }
+</script>
+</body>
+</html>
