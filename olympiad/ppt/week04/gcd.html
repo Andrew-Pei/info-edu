@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>辗转相除实验室 · 最大公因数怎么一步步除出来</title>
+<style>
+  :root{ --fg:#1a1a1a; --muted:#8a8a8a; --accent:#2563eb; --line:#e5e5e5; --soft:#f7f7f8; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{height:100%}
+  body{font-family:"PingFang SC","Microsoft YaHei",-apple-system,sans-serif;color:var(--fg);background:#fff;
+    line-height:1.55;padding:10px 14px 12px}
+  button{font-family:inherit;cursor:pointer}
+  .top h1{font-size:17px;font-weight:800}
+  .top p{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .rule{font-size:12.5px;color:#444;background:var(--soft);border-left:3px solid var(--accent);
+    padding:6px 10px;border-radius:4px;margin:8px 0}
+  .rule b{color:var(--accent)}
+
+  .bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:#444}
+  .bar label{display:flex;align-items:center;gap:4px}
+  .bar input{width:96px;padding:3px 7px;border:1px solid var(--line);border-radius:7px;
+    font-size:13px;font-family:"JetBrains Mono",Consolas,monospace}
+  .bar .go{padding:4px 13px;border-radius:999px;border:1px solid var(--accent);background:#fff;
+    color:var(--accent);font-size:12.5px;font-weight:700}
+  .bar .go:hover{background:var(--accent);color:#fff}
+  .bar .go.plain{border-color:var(--line);color:#555}
+  .bar .go.plain:hover{background:#f2f3f5;color:#333}
+  .presets{margin-left:auto;display:flex;gap:5px;flex-wrap:wrap}
+  .presets button{padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:#fff;
+    font-size:11.5px;color:#555;font-family:"JetBrains Mono",Consolas,monospace}
+  .presets button:hover{border-color:var(--accent);color:var(--accent)}
+
+  .stage{display:grid;grid-template-columns:minmax(300px,1.05fr) minmax(240px,.85fr);gap:14px;margin-top:9px}
+  @media (max-width:840px){ .stage{grid-template-columns:1fr} }
+  .panel{border:1px solid var(--line);border-radius:10px;padding:8px 11px}
+  .panel h2{font-size:12px;letter-spacing:.12em;color:var(--muted);font-weight:700;margin-bottom:5px}
+
+  table{width:100%;border-collapse:collapse;font-family:"JetBrains Mono",Consolas,monospace;font-size:12.5px}
+  th{font-weight:600;color:#6b7280;font-size:11.5px;text-align:right;padding:3px 6px;border-bottom:1px solid var(--line)}
+  th:first-child{text-align:left}
+  td{text-align:right;padding:3px 6px;border-bottom:1px dashed #f0f1f3;color:#333}
+  td:first-child{text-align:left;color:#9aa0a8;font-size:11.5px}
+  td.now{background:#f7f9ff;color:var(--accent);font-weight:700}
+  .scroll{max-height:126px;overflow:auto}
+
+  .g{font-size:13px;color:#444;margin-top:7px;text-align:center}
+  .g b{font-size:22px;color:#16a34a;font-family:"JetBrains Mono",Consolas,monospace;line-height:1.2}
+  .g.done{color:#15803d}
+  .formula{font-family:"JetBrains Mono",Consolas,monospace;font-size:12.5px;color:#334155;text-align:center;margin-top:5px}
+  .formula i{color:var(--accent);font-style:normal}
+  .cmp{font-size:12px;color:#444;margin-top:7px;border-top:1px dashed var(--line);padding-top:6px}
+  .cmp div{display:flex;justify-content:space-between;gap:8px;padding:1px 0}
+  .cmp b{font-family:"JetBrains Mono",Consolas,monospace}
+  .cmp .bad b{color:#dc2626}
+  .cmp .ok b{color:#16a34a}
+  .note{font-size:11.5px;color:var(--muted);margin-top:4px}
+  .tip{font-size:11.8px;color:#64748b;line-height:1.7;background:#fafbfc;border:1px dashed var(--line);
+    border-radius:8px;padding:6px 9px;margin-top:8px}
+  .tip b{color:#334155}
+
+  .code{margin-top:8px;border:1px solid var(--line);border-radius:10px;background:var(--soft);padding:7px 0}
+  .code pre{font-family:"JetBrains Mono",Consolas,monospace;font-size:12.5px;line-height:1.7;overflow-x:auto;
+    font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0,"calt" 0,"dlig" 0}
+  .code .l{display:block;padding-left:3.1em;position:relative;white-space:pre}
+  .code .l::before{content:attr(data-n);position:absolute;left:0;width:2.4em;text-align:right;
+    color:#b8bcc4;font-size:.92em}
+
+  .ask{margin-top:8px;border:1px dashed #c7d7fb;background:#f7f9ff;border-radius:10px;padding:7px 12px;
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .ask .q{flex:1 1 auto;font-size:12.8px;color:#334155}
+  .ask .go{margin-top:0;flex:0 0 auto;padding:5px 14px;border-radius:999px;border:1px solid var(--accent);
+    background:#fff;color:var(--accent);font-size:13px;font-weight:700}
+  .ask .go:hover{background:var(--accent);color:#fff}
+  .ans{display:none;flex:1 1 100%;margin-top:6px;padding-top:7px;border-top:1px solid #dbe4ff;
+    font-size:12.5px;line-height:1.75;color:#334155}
+  .ans.show{display:block}
+
+  body.fill{height:100%;display:flex;flex-direction:column}
+  body.fill{zoom:1.0}
+  body.fill .stage{flex:0 0 auto;margin:auto 0;align-items:start}
+  body.fill .ask{margin-top:6px;padding:5px 10px}
+  body.fill .code pre{font-size:12px}
+  @media (max-height:560px){ .note{display:none} .scroll{max-height:96px} .code pre{font-size:11.5px} .tip{font-size:11px;padding:4px 8px} }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <h1>辗转相除：最大公因数是怎么一步步除出来的</h1>
+  <p>两个数只用「取余」和「交换」，除到余数是 0 就停，最后一个除数就是最大公因数。</p>
+</div>
+
+<div class="rule">
+  <b>gcd(a, b) = gcd(b, a % b)</b>——把「求 a 和 b 的公因数」换成「求 b 和 a 除以 b 的余数的公因数」，数字越来越小，除到余数 0 就出答案。
+</div>
+
+<div class="bar">
+  <label>a<input id="ia" type="number" min="0" max="1000000000" value="18"></label>
+  <label>b<input id="ib" type="number" min="0" max="1000000000" value="12"></label>
+  <button class="go" id="step">除一步</button>
+  <button class="go plain" id="auto">自动除完</button>
+  <button class="go plain" id="reset">重来</button>
+  <div class="presets">
+    <button data-a="18" data-b="12">18, 12</button>
+    <button data-a="3" data-b="5">3, 5</button>
+    <button data-a="1000000000" data-b="999999999">10⁹, 10⁹−1</button>
+    <button data-a="1" data-b="1">1, 1</button>
+  </div>
+</div>
+
+<div class="ask">
+  <div class="q">先想一想：为什么 <b>gcd(a, b)</b> 可以换成 <b>gcd(b, a % b)</b>？换成 gcd(b, a − b) 行不行？</div>
+  <button class="go" id="reveal">我想好了，看答案</button>
+  <div class="ans" id="ans">
+    <p>① a 除以 b 写成 <b>a = q × b + r</b>（q 是商、r 是余数）。能把 a 和 b 同时除尽的数，也一定能把 r = a − q × b 除尽；反过来，能同时除尽 b 和 r 的数，也一定除得尽 a。所以「a、b 的公因数」和「b、r 的公因数」完全一样，最大的那个自然也相同。</p>
+    <p>② gcd(b, a − b) 也能用（更相减损术），但 a 很大、b 很小时要减很多次（比如 10⁹ 和 1 就要减 10⁹ 次）；取余一步就把 a 压到比 b 小，快得多。</p>
+  </div>
+</div>
+
+<div class="stage">
+  <div class="panel">
+    <h2>除法过程</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>第几步</th><th>a</th><th>b</th><th>a % b</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="4" style="text-align:left;color:#9aa0a8">点「除一步」开始</td></tr></tbody>
+    </table></div>
+    <div class="g" id="res">还没开始</div>
+    <div class="formula" id="fm"></div>
+    <div class="tip">每一步都在做同一件事：<b>a % b</b> 求余数 → <b>除数上移当 a</b> → <b>余数下移当 b</b>。数字一路变小，余数变成 0 的那一步停下，<b>最后的除数就是最大公因数</b>。点「除一步」一行一行看。</div>
+  </div>
+
+  <div class="panel">
+    <h2>两种求法比一比</h2>
+    <div class="cmp">
+      <div class="bad"><span>试除法（1 试到 min(a,b)）</span><b id="cnt-bad">—</b></div>
+      <div class="ok"><span>辗转相除（本页）</span><b id="cnt-ok">—</b></div>
+    </div>
+    <div class="note" id="note">10 亿次取余，评测机大约要跑好几秒甚至超时；辗转相除通常十几步以内。</div>
+    <div class="code"><pre><span class="l" data-n="1">while (b &gt; 0) {</span><span class="l" data-n="2">    int r = a % b;</span><span class="l" data-n="3">    a = b;</span><span class="l" data-n="4">    b = r;</span><span class="l" data-n="5">}</span><span class="l" data-n="6">cout &lt;&lt; a &lt;&lt; endl;   // 余数变 0 时，a 就是最大公因数</span></pre></div>
+  </div>
+</div>
+
+
+
+<script>
+(function () {
+  var ia = document.getElementById('ia'), ib = document.getElementById('ib');
+  var rows = document.getElementById('rows'), res = document.getElementById('res'), fm = document.getElementById('fm');
+  var cntBad = document.getElementById('cnt-bad'), cntOk = document.getElementById('cnt-ok'), note = document.getElementById('note');
+  var a = 0, b = 0, step = 0, done = false, timer = null;
+
+  function clearTimer() { if (timer) { clearInterval(timer); timer = null; } }
+
+  function readInputs() {
+    a = Math.max(0, Math.min(1000000000, parseInt(ia.value, 10) || 0));
+    b = Math.max(0, Math.min(1000000000, parseInt(ib.value, 10) || 0));
+    step = 0; done = false;
+    rows.innerHTML = '';
+    res.className = 'g'; res.textContent = '还没开始';
+    fm.textContent = 'gcd(' + a + ', ' + b + ') = ?';
+    cntBad.textContent = Math.min(a, b) + ' 次';
+    cntOk.textContent = '—';
+    note.textContent = (Math.min(a, b) > 1000000)
+      ? '试除要循环 ' + Math.min(a, b) + ' 次，评测机等不及；辗转相除几步就出结果。'
+      : '小数字上两者都快，但换成 10 亿，试除法就撑不住了。';
+  }
+
+  function addRow(x, y, r, cls) {
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td>第 ' + (step + 1) + ' 步' + (cls ? ' · 这一行' : '') + '</td><td>' + x + '</td><td>' + y + '</td><td>' + r + '</td>';
+    rows.appendChild(tr);
+    var sc = rows.parentNode; sc.scrollTop = sc.scrollHeight;
+    return tr;
+  }
+
+  function oneStep() {
+    if (done) return false;
+    if (b === 0) {
+      done = true;
+      return false;
+    }
+    var r = a % b;
+    addRow(a, b, r, false);
+    fm.textContent = 'gcd(' + a + ', ' + b + ') = gcd(' + b + ', ' + r + ')';
+    a = b; b = r; step++;
+    if (b === 0) {
+      done = true;
+      res.className = 'g done';
+      res.innerHTML = '最大公因数 gcd = <b>' + a + '</b>　（余数是 0，停下来；最后一行的除数就是答案）';
+      cntOk.textContent = step + ' 步';
+    } else {
+      res.className = 'g';
+      res.innerHTML = '下一步：gcd(<b>' + a + '</b>, <b>' + b + '</b>)　余数还不是 0，继续除';
+    }
+    return !done;
+  }
+
+  document.getElementById('step').addEventListener('click', function () {
+    clearTimer();
+    if (b === 0 && !done) { done = true; res.className='g done'; res.innerHTML='最大公因数 gcd = <b>' + a + '</b>'; cntOk.textContent='0 步'; return; }
+    oneStep();
+  });
+  document.getElementById('auto').addEventListener('click', function () {
+    clearTimer();
+    timer = setInterval(function () { if (!oneStep()) clearTimer(); }, 420);
+  });
+  document.getElementById('reset').addEventListener('click', function () { clearTimer(); readInputs(); });
+
+  ia.addEventListener('change', function () { clearTimer(); readInputs(); });
+  ib.addEventListener('change', function () { clearTimer(); readInputs(); });
+  [].forEach.call(document.querySelectorAll('.presets button'), function (btn) {
+    btn.addEventListener('click', function () {
+      clearTimer();
+      ia.value = btn.dataset.a; ib.value = btn.dataset.b; readInputs();
+    });
+  });
+
+  var reveal = document.getElementById('reveal'), ans = document.getElementById('ans');
+  reveal.addEventListener('click', function () {
+    ans.classList.toggle('show');
+    reveal.textContent = ans.classList.contains('show') ? '收起答案' : '我想好了，看答案';
+  });
+
+  readInputs();
+  oneStep();               // 打开先示范第一步，学生一眼看到“余数怎么来”
+})();
+</script>
+<script>
+  // 嵌在课件 iframe 里时：标题由幻灯片那页给出，避免两行一样的标题；同时撑满可视高度
+  if (window.self !== window.top) {
+    document.body.classList.add('fill');
+    var t = document.querySelector('.top');
+    if (t) t.parentNode.removeChild(t);
+  }
+</script>
+</body>
+</html>

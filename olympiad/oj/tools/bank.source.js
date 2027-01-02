@@ -484,9 +484,9 @@ module.exports = {
       "type": "code",
       "title": "两个桶量水",
       "points": 10,
-      "desc": "只有两个桶，容量分别是 a 升和 b 升，一开始都是空的。允许的操作只有三种：把某个桶装满、把某个桶倒空、把一个桶往另一个桶里倒（倒到倒出的桶空、或者接水的桶满为止）。问能不能量出恰好 c 升水——也就是某一刻某只桶里正好有 c 升。能就输出 YES，不能输出 NO。\n输入格式：一行，三个整数 a、b、c（1 ≤ a, b ≤ 1000000000，1 ≤ c ≤ 1000000000）。\n输出格式：一行，YES 或 NO。",
+      "desc": "只有两个桶，容量分别是 a 升和 b 升，一开始都是空的。允许的操作只有三种：把某个桶装满、把某个桶倒空、把一个桶往另一个桶里倒（倒到倒出的桶空、或者接水的桶满为止）。问能不能量出恰好 c 升水——也就是某一刻某只桶里正好有 c 升。能就输出 YES，不能输出 NO。\n输入格式：一行，三个整数 a、b、c（1 ≤ a, b ≤ 1000000000，1 ≤ c ≤ 1000000000）。\n输出格式：一行，YES 或 NO。\n提示：判定用最大公因数（gcd）。a、b 到 10 亿，从 1 试到 min(a, b) 要循环 10 亿次，评测机等不及；请用辗转相除法（欧几里得算法）：gcd(a, b) = gcd(b, a % b)，除到余数为 0 为止，最多几十步。",
       "snippet": "输入：3 5 4\n输出：YES",
-      "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int a, b, c;\n    cin >> a >> b >> c;\n    // 先求最大公因数 g；能倒出来的水量一定是 g 的倍数，而且不超过大桶\n\n    return 0;\n}",
+      "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int a, b, c;\n    cin >> a >> b >> c;\n    // 1) 辗转相除求最大公因数 g\n    //    while (b > 0) { r = a % b; a = b; b = r; }  循环结束时 a 就是 g\n    // 2) 能倒出来的水量一定是 g 的倍数，而且不超过大桶\n\n    return 0;\n}",
       "tests": [
         {
           "in": "3 5 4\n"
@@ -514,7 +514,7 @@ module.exports = {
         }
       ],
       "solution": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int a, b, c;\n    cin >> a >> b >> c;\n    int g = a, t = b;\n    while (t != 0) {\n        int r = g % t;\n        g = t;\n        t = r;\n    }\n    int big = a;\n    if (b > big) {\n        big = b;\n    }\n    if (c > 0 && c <= big && c % g == 0) {\n        cout << \"YES\" << endl;\n    } else {\n        cout << \"NO\" << endl;\n    }\n    return 0;\n}",
-      "analysis": "每次操作只会让桶里的水量变成 a、b 的加减组合，所以能量出的数一定是 gcd(a,b) 的倍数；反过来，只要 c 是 gcd 的倍数且不超过大桶容量，就一定能量出来。这就是课上 3 升、5 升能量出 4 升（gcd = 1），而 4 升、6 升量不出 1 升（gcd = 2）的原因。"
+      "analysis": "每次操作只会让桶里的水量变成 a、b 的加减组合，所以能量出的数一定是 gcd(a,b) 的倍数；反过来，只要 c 是 gcd 的倍数且不超过大桶容量，就一定能量出来。这就是课上 3 升、5 升能量出 4 升（gcd = 1），而 4 升、6 升量不出 1 升（gcd = 2）的原因。\n求 gcd 要用辗转相除法：gcd(a, b) = gcd(b, a % b)，一路除到余数为 0，最后的除数就是最大公因数（课上演示：gcd(18,12) → 18 % 12 = 6 → 12 % 6 = 0，所以 gcd = 6）。a、b 可以到 10 亿，用 for 从 1 试到 min(a,b) 要 10 亿次，评测机会超时；辗转相除最多几十步，比如 (1000000000, 999999999) 两步就除到答案。"
     },
     {
       "id": "c4-12",
