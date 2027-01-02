@@ -595,8 +595,13 @@
         return '<option value="' + esc(k) + '"' + (teacherClassFilter === k ? ' selected' : '') + '>' +
           esc(classGroupLabel(classGroups[k][0].klass)) + ' · ' + classGroups[k].length + ' 人</option>';
       }).join('') + '</select>' +
-      '<button class="btn small" data-act="export-summary">导出汇总</button>' +
-      '<button class="btn small" data-act="export-detail">导出明细</button>' +
+      '<select id="export-week" class="switch-select" title="选择导出口径：总表 / 某一课 / 逐题明细">' +
+      '<option value="total">总表 · 全部课次</option>' +
+      allWeeks.map(function (w) {
+        return '<option value="w' + w.id + '">第' + w.id + '课 ' + esc(w.title) + '</option>';
+      }).join('') +
+      '<option value="detail">逐题明细 · 每题一行</option></select>' +
+      '<button class="btn small primary" data-act="export-sheet" title="每个学生一行，可直接在 Excel 里登分">导出成绩表</button>' +
       '<button class="btn small" data-act="import-detail" title="可一次选择多个 CSV">导入合并</button>' +
       '<button class="btn small" data-act="cloud-refresh">刷新</button>' +
       '<input type="file" id="import-file" accept=".csv,text/csv" multiple hidden></div></div>' +
@@ -1053,10 +1058,25 @@
     else if (act === 'do-run') { await selfRun(route().arg); }
     else if (act === 'toggle-test') {
       var d = document.getElementById('td-' + t.dataset.i); if (d) d.hidden = !d.hidden;
-    } else if (act === 'export-summary') {
-      download('成绩汇总.csv', Store.exportSummaryCSV()); toast('已导出', 'ok');
-    } else if (act === 'export-detail') {
-      download('成绩明细-' + Store.machineId + '-' + fileStamp() + '.csv', Store.exportDetailCSV()); toast('已导出明细', 'ok');
+    } else if (act === 'export-sheet' || act === 'export-summary' || act === 'export-detail') {
+      var sel = document.getElementById('export-week');
+      var v = sel ? sel.value : (act === 'export-detail' ? 'detail' : 'total');
+      var fk = teacherClassFilter || '';
+      var p = fk.split('|');
+      var clsTag = p.length === 2 ? (p[1] === '其他' ? p[0] : p[0] + p[1] + '班') : '全部班级';
+      var stamp = fileStamp();
+      if (v === 'detail') {
+        download('成绩明细-' + clsTag + '-' + stamp + '.csv', Store.exportDetailCSV(fk));
+        toast('已导出逐题明细（每题一行）', 'ok');
+      } else if (v === 'total') {
+        download('成绩总表-' + clsTag + '-' + stamp + '.csv', Store.exportTotalCSV(fk));
+        toast('已导出总表：' + clsTag + ' 每生一行', 'ok');
+      } else {
+        var wid = Number(String(v).replace(/^w/, ''));
+        var w = weekById(wid);
+        download('第' + wid + '课成绩-' + clsTag + '-' + stamp + '.csv', Store.exportWeekCSV(wid, fk));
+        toast('已导出第' + wid + '课成绩：每生一行', 'ok');
+      }
     } else if (act === 'import-detail') {
       var fi = document.getElementById('import-file'); if (fi) fi.click();
     } else if (act === 'cloud-refresh') {

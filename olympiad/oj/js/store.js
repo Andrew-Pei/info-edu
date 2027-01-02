@@ -386,10 +386,113 @@
     return lines.join('\n');
   }
 
-  function exportDetailCSV() {
+  /* ───────────────── 教师端成绩表（每个学生一行） ─────────────────
+     两种口径：
+       1) exportWeekCSV(weekId)  某一课：一行一个学生，列是该课每道题的得分；
+       2) exportTotalCSV()       总表：一行一个学生，列是每一课的得分 + 总分。
+     都可以传 filterKey（教师端班级下拉的键「年级|班号」），只导当前筛选的班。
+     行序按花名册（班号、学号、姓名），并额外给一列“排名”便于登分。 */
+  function exportKey(klass) {
+    var g = gradeOf(klass) || '其他年级';
+    var c = classNo(klass);
+    return g + '|' + (c === null || c === undefined ? '其他' : c);
+  }
+  function weekFull(w) {
+    return (w.problems || []).reduce(function (a, p) { return a + (Number(p.points) || 0); }, 0);
+  }
+  function exportRows(filterKey) {
+    var list = leaderboard().filter(function (r) { return !filterKey || exportKey(r.klass) === filterKey; });
+    list.sort(function (a, b) {          // 花名册顺序：班号 → 学号 → 姓名
+      var ca = (a.cn === null || a.cn === undefined) ? 9999 : a.cn, cb = (b.cn === null || b.cn === undefined) ? 9999 : b.cn;
+      if (ca !== cb) return ca - cb;
+      var na = (a.no === null || a.no === undefined) ? 9999 : a.no, nb = (b.no === null || b.no === undefined) ? 9999 : b.no;
+      if (na !== nb) return na - nb;
+      return String(a.name).localeCompare(String(b.name), 'zh');
+    });
+    return list;
+  }
+  function pct(a, b) { return b ? Math.round(a / b * 1000) / 10 + '%' : ''; }
+  // 名次：只在这张表里排（并列同名次），表按学号顺序出，便于讲评时对着名单念
+  function ranksOf(list, scoreOfRow) {
+    var sorted = list.slice().sort(function (a, b) { return scoreOfRow(b) - scoreOfRow(a); });
+    var rank = {}, prev = null, cur = 0;
+    sorted.forEach(function (r, i) {
+      var v = scoreOfRow(r);
+      if (prev === null || v !== prev) { cur = i + 1; prev = v; }
+      rank[r.r.id] = cur;
+    });
+    return rank;
+  }
+
+  function exportWeekCSV(weekId, filterKey) {
+    var weeks = window.OJ_DATA.weeks || [];
+    var w = weeks.filter(function (x) { return x.id === Number(weekId); })[0];
+    if (!w) return '';
+    var probs = w.problems || [], max = weekFull(w), byId = {};
+    data.students.forEach(function (s) { byId[s.id] = s; });
+    var list = exportRows(filterKey);
+    var rows = list.map(function (r) {
+      var s = byId[r.id], sub = (s && s.submissions) || {};
+      var sum = 0, done = 0, lastAt = 0;
+      var cells = probs.map(function (p) {
+        var rec = sub[p.id];
+        var sc = rec ? (rec.bestScore || rec.score || 0) : 0;
+        sum += sc;
+        if (rec && (rec.bestStatus === 'AC' || sc >= p.points)) done++;
+        if (rec && (rec.lastAt || 0) > lastAt) lastAt = rec.lastAt;
+        return sc;
+      });
+      return { r: r, cells: cells, sum: sum, done: done, lastAt: lastAt };
+    });
+    var rank = ranksOf(rows, function (x) { return x.sum; });
+    var head = ['名次', '姓名', '年级', '班级', '学号'].concat(probs.map(function (p) {
+      return p.id + '（' + p.points + '分）';
+    })).concat(['本课得分', '本课满分', '完成题数', '得分率', '最近提交']);
+    var lines = [head.map(csvCell).join(',')];
+    rows.forEach(function (x) {
+      lines.push([rank[x.r.id], x.r.name, x.r.grade, classOnly(x.r.klass), x.r.no == null ? '' : x.r.no]
+        .concat(x.cells)
+        .concat([x.sum, max, x.done + '/' + probs.length, pct(x.sum, max),
+          x.lastAt ? new Date(x.lastAt).toLocaleString('zh-CN').replace(/\s+$/, '') : ''])
+        .map(csvCell).join(','));
+    });
+    return lines.join('\n');
+  }
+
+  function exportTotalCSV(filterKey) {
+    var weeks = window.OJ_DATA.weeks || [], byId = {};
+    data.students.forEach(function (s) { byId[s.id] = s; });
+    var list = exportRows(filterKey);
+    var rows = list.map(function (r) {
+      var s = byId[r.id];
+      var pr = s ? progress(s) : { byWeek: [], score: 0, max: 0, solved: 0, total: 0 };
+      var cells = weeks.map(function (w, i) {
+        var bw = (pr.byWeek || [])[i];
+        return bw ? (bw.score || 0) : 0;
+      });
+      return { r: r, cells: cells, score: pr.score || 0, max: pr.max || 0, solved: pr.solved || 0, total: pr.total || 0, lastAt: r.lastAt || 0 };
+    });
+    var rank = ranksOf(rows, function (x) { return x.score; });
+    var head = ['名次', '姓名', '年级', '班级', '学号'].concat(weeks.map(function (w) {
+      return '第' + String(w.id).padStart(2, '0') + '课 ' + (w.title || '') + '（' + weekFull(w) + '分）';
+    })).concat(['总分', '满分', '通过题数', '总题数', '得分率', '最近提交']);
+    var lines = [head.map(csvCell).join(',')];
+    rows.forEach(function (x) {
+      lines.push([rank[x.r.id], x.r.name, x.r.grade, classOnly(x.r.klass), x.r.no == null ? '' : x.r.no]
+        .concat(x.cells)
+        .concat([x.score, x.max, x.solved, x.total, pct(x.score, x.max),
+          x.lastAt ? new Date(x.lastAt).toLocaleString('zh-CN').replace(/\s+$/, '') : ''])
+        .map(csvCell).join(','));
+    });
+    return lines.join('\n');
+  }
+
+  function exportDetailCSV(filterKey) {
     var head = ['姓名', '年级', '班级', '学号', '题目ID', '状态', '最高分', '满分', '尝试次数', '提交时间'];
     var lines = [head.map(csvCell).join(',')];
-    data.students.forEach(function (s) {
+    data.students.filter(function (s) {
+      return !isHiddenName(s.name) && (!filterKey || exportKey(s.klass) === filterKey);
+    }).forEach(function (s) {
       Object.keys(s.submissions).forEach(function (pid) {
         var r = s.submissions[pid];
         lines.push([s.name, gradeOf(s.klass), classOnly(s.klass), studentNo(s) == null ? '' : studentNo(s), pid,
@@ -572,6 +675,7 @@
     grades: GRADES, defaultGrade: DEFAULT_GRADE, gradeOf: gradeOf, makeKlass: makeKlass, canonKlass: canonKlass,
     submit: submit, progress: progress, leaderboard: leaderboard,
     exportSummaryCSV: exportSummaryCSV, exportDetailCSV: exportDetailCSV,
+    exportWeekCSV: exportWeekCSV, exportTotalCSV: exportTotalCSV, exportKey: exportKey,
     importDetailCSV: importDetailCSV, resetAll: resetAll, clearStudents: clearStudents, csvParse: csvParse,
     queuePush: queuePush, pending: pending, dropPending: dropPending,
     mergeCloudRows: mergeCloudRows, updateStudent: updateStudent, deleteStudent: deleteStudent
