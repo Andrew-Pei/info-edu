@@ -664,6 +664,37 @@ window.OJ_DATA = {
       ],
       "problems": [
         {
+          "id": "c4-5",
+          "type": "judge",
+          "title": "= 和 ==",
+          "points": 10,
+          "desc": "要判断 n 是不是 4 的倍数，写成 if (n % 4 = 0) 和写成 if (n % 4 == 0) 效果一样。"
+        },
+        {
+          "id": "c4-6",
+          "type": "output",
+          "title": "读程序：取余与分支",
+          "points": 10,
+          "desc": "写出下面程序的运行结果（每一行输出都要写出来）。",
+          "snippet": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int a = 7, b = 3;\n    cout << a % b << \" \" << a / b << endl;\n    if (a % b == 0) {\n        cout << \"能整除\" << endl;\n    } else {\n        cout << \"不能整除\" << endl;\n    }\n    return 0;\n}"
+        },
+        {
+          "id": "c4-7",
+          "type": "fill",
+          "title": "填空：4 的倍数",
+          "points": 10,
+          "desc": "下面是“21 颗宝石，先手是否必败”的判断程序。把横线处补全，让程序判断 n 是不是 4 的倍数。只填横线里的条件，不要写分号。",
+          "snippet": "int n;\ncin >> n;\nif (____) {                       // 补全：n 是 4 的倍数\n    cout << \"后手必胜\" << endl;\n} else {\n    cout << \"先手先取 \" << n % 4 << \" 颗\" << endl;\n}"
+        },
+        {
+          "id": "c4-8",
+          "type": "fill",
+          "title": "填空：这一格是什么颜色",
+          "points": 10,
+          "desc": "棋盘的格子按行、列编号，左上角 (1,1) 是白格，黑白相间。下面程序要判断第 i 行第 j 列是不是白格，请补全横线处的条件。只填条件，不要写分号。",
+          "snippet": "int i, j;\ncin >> i >> j;\nif (____) {                       // 补全：这一格是白格\n    cout << \"WHITE\" << endl;\n} else {\n    cout << \"BLACK\" << endl;\n}"
+        },
+        {
           "id": "c4-1",
           "type": "choice",
           "title": "猜数最少几次",
@@ -674,6 +705,19 @@ window.OJ_DATA = {
             "7 次",
             "8 次",
             "50 次"
+          ]
+        },
+        {
+          "id": "c4-15",
+          "type": "choice",
+          "title": "天平称 3 次的上限",
+          "points": 10,
+          "desc": "一批硬币里混进了一枚偏轻的假币，其余都一样重。只给你一台天平（每次比较左右两堆，只告诉你“左重 / 右重 / 一样重”），要求称 3 次就一定找出那枚假币。最多能从多少枚硬币里找？",
+          "options": [
+            "6 枚",
+            "8 枚",
+            "9 枚",
+            "27 枚"
           ]
         },
         {
@@ -710,37 +754,6 @@ window.OJ_DATA = {
           "desc": "今天是星期三，想知道 n 天后是星期几，可以用 (3 - 1 + n) % 7 + 1 这个式子算出来。"
         },
         {
-          "id": "c4-5",
-          "type": "judge",
-          "title": "= 和 ==",
-          "points": 10,
-          "desc": "要判断 n 是不是 4 的倍数，写成 if (n % 4 = 0) 和写成 if (n % 4 == 0) 效果一样。"
-        },
-        {
-          "id": "c4-6",
-          "type": "output",
-          "title": "读程序：取余与分支",
-          "points": 10,
-          "desc": "写出下面程序的运行结果（每一行输出都要写出来）。",
-          "snippet": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int a = 7, b = 3;\n    cout << a % b << \" \" << a / b << endl;\n    if (a % b == 0) {\n        cout << \"能整除\" << endl;\n    } else {\n        cout << \"不能整除\" << endl;\n    }\n    return 0;\n}"
-        },
-        {
-          "id": "c4-7",
-          "type": "fill",
-          "title": "填空：4 的倍数",
-          "points": 10,
-          "desc": "下面是“21 颗宝石，先手是否必败”的判断程序。把横线处补全，让程序判断 n 是不是 4 的倍数。只填横线里的条件，不要写分号。",
-          "snippet": "int n;\ncin >> n;\nif (____) {                       // 补全：n 是 4 的倍数\n    cout << \"后手必胜\" << endl;\n} else {\n    cout << \"先手先取 \" << n % 4 << \" 颗\" << endl;\n}"
-        },
-        {
-          "id": "c4-8",
-          "type": "fill",
-          "title": "填空：这一格是什么颜色",
-          "points": 10,
-          "desc": "棋盘的格子按行、列编号，左上角 (1,1) 是白格，黑白相间。下面程序要判断第 i 行第 j 列是不是白格，请补全横线处的条件。只填条件，不要写分号。",
-          "snippet": "int i, j;\ncin >> i >> j;\nif (____) {                       // 补全：这一格是白格\n    cout << \"WHITE\" << endl;\n} else {\n    cout << \"BLACK\" << endl;\n}"
-        },
-        {
           "id": "c4-9",
           "type": "code",
           "title": "先手取几颗",
@@ -775,6 +788,44 @@ window.OJ_DATA = {
             },
             {
               "in": "7\n"
+            }
+          ]
+        },
+        {
+          "id": "c4-16",
+          "type": "code",
+          "title": "猜数最少几次（n 个数）",
+          "points": 10,
+          "desc": "1 到 n 之间有一个整数，你每次报一个数，对方只回答“大了”“小了”或“对了”。问最少问几次，才能保证一定猜中？\n输入格式：一行，一个整数 n（1 ≤ n ≤ 1000000000）。\n输出格式：一个整数，表示最少次数。",
+          "snippet": "输入：100\n输出：7",
+          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int n;\n    cin >> n;\n    int k = 0, p = 1;\n    // 每问一次能区分的情况翻一倍：2 的 k 次方够大就停\n\n    return 0;\n}",
+          "tests": [
+            {
+              "in": "1\n"
+            },
+            {
+              "in": "2\n"
+            },
+            {
+              "in": "3\n"
+            },
+            {
+              "in": "100\n"
+            },
+            {
+              "in": "1000\n"
+            },
+            {
+              "in": "1023\n"
+            },
+            {
+              "in": "1024\n"
+            },
+            {
+              "in": "999999999\n"
+            },
+            {
+              "in": "1000000000\n"
             }
           ]
         },
@@ -953,57 +1004,6 @@ window.OJ_DATA = {
             },
             {
               "in": "80\n"
-            }
-          ]
-        },
-        {
-          "id": "c4-15",
-          "type": "choice",
-          "title": "天平称 3 次的上限",
-          "points": 10,
-          "desc": "一批硬币里混进了一枚偏轻的假币，其余都一样重。只给你一台天平（每次比较左右两堆，只告诉你“左重 / 右重 / 一样重”），要求称 3 次就一定找出那枚假币。最多能从多少枚硬币里找？",
-          "options": [
-            "6 枚",
-            "8 枚",
-            "9 枚",
-            "27 枚"
-          ]
-        },
-        {
-          "id": "c4-16",
-          "type": "code",
-          "title": "猜数最少几次（n 个数）",
-          "points": 10,
-          "desc": "1 到 n 之间有一个整数，你每次报一个数，对方只回答“大了”“小了”或“对了”。问最少问几次，才能保证一定猜中？\n输入格式：一行，一个整数 n（1 ≤ n ≤ 1000000000）。\n输出格式：一个整数，表示最少次数。",
-          "snippet": "输入：100\n输出：7",
-          "starter": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int n;\n    cin >> n;\n    int k = 0, p = 1;\n    // 每问一次能区分的情况翻一倍：2 的 k 次方够大就停\n\n    return 0;\n}",
-          "tests": [
-            {
-              "in": "1\n"
-            },
-            {
-              "in": "2\n"
-            },
-            {
-              "in": "3\n"
-            },
-            {
-              "in": "100\n"
-            },
-            {
-              "in": "1000\n"
-            },
-            {
-              "in": "1023\n"
-            },
-            {
-              "in": "1024\n"
-            },
-            {
-              "in": "999999999\n"
-            },
-            {
-              "in": "1000000000\n"
             }
           ]
         },
